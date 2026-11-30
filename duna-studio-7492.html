@@ -1,110 +1,132 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DunaRecap Studio — Private Admin Console</title>
-  <!-- Google Fonts: Inter, JetBrains Mono, Noto Sans Myanmar (non-blocking if offline) -->
+  <title>DunaRecap Studio — Supabase Auth Admin Console</title>
+
+  <!-- Google Fonts: Inter, JetBrains Mono, Noto Sans Myanmar -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
-    /* Reset & Pure Black + Dark Crimson + Neon Red Theme */
+    /* Pure Black (#050505) + Dark Crimson (#7f1d1d) + Neon Red (#ff1e2d) Design System */
     *, *::before, *::after {
       box-sizing: border-box;
     }
 
     :root {
-      --bg-void: #000000;
-      --bg-panel: #090305;
+      --bg-pure: #050505;
+      --bg-surface: #0b0305;
       --bg-card: #120408;
-      --bg-input: #050203;
-      --crimson-dark: #45050c;
-      --crimson-mid: #7f101d;
-      --neon-red: #ff1e38;
-      --neon-red-soft: rgba(255, 30, 56, 0.22);
-      --neon-border: rgba(255, 30, 56, 0.45);
-      --text-main: #f9fafb;
-      --text-muted: #a1a1aa;
-      --text-crimson: #ff7585;
-      --ok-green: #10b981;
-      --warn-amber: #f59e0b;
+      --bg-input: #070203;
+      --crimson-dark: #450a0a;
+      --crimson-mid: #7f1d1d;
+      --neon-red: #ff1e2d;
+      --neon-red-bright: #ff4757;
+      --neon-glow: rgba(255, 30, 45, 0.24);
+      --border-crimson: rgba(255, 30, 45, 0.42);
+      --border-subtle: rgba(127, 29, 29, 0.55);
+      --text-primary: #f9fafb;
+      --text-secondary: #a1a1aa;
+      --text-accent: #ff6b76;
+      --status-ok: #10b981;
+      --status-warn: #f59e0b;
     }
 
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      background-color: var(--bg-void);
-      color: var(--text-main);
+      background-color: var(--bg-pure);
+      color: var(--text-primary);
       font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
       line-height: 1.5;
       overflow-x: hidden;
     }
 
-    .font-mono, code, pre, input[type="password"], .mono {
+    .font-mono, code, pre, .mono {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     .mm-text {
-      line-height: 1.75;
+      line-height: 1.8;
     }
 
-    /* Glowing Neon Crimson Panels */
-    .studio-panel {
-      background: linear-gradient(160deg, rgba(22, 4, 9, 0.96) 0%, rgba(5, 2, 3, 0.99) 100%);
-      border: 1px solid var(--neon-border);
+    .hidden {
+      display: none !important;
+    }
+
+    .container-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Panels & Cards */
+    .crimson-panel {
+      background: linear-gradient(165deg, rgba(24, 4, 9, 0.96) 0%, rgba(5, 5, 5, 0.99) 100%);
+      border: 1px solid var(--border-crimson);
       border-radius: 20px;
-      box-shadow: 0 0 24px rgba(255, 30, 56, 0.14), inset 0 0 18px rgba(127, 16, 29, 0.22);
+      box-shadow: 0 0 28px rgba(255, 30, 45, 0.14), inset 0 0 20px rgba(127, 29, 29, 0.2);
     }
 
-    .studio-subcard {
-      background: rgba(12, 3, 6, 0.9);
-      border: 1px solid rgba(255, 30, 56, 0.25);
+    .crimson-subcard {
+      background: rgba(10, 3, 5, 0.92);
+      border: 1px solid var(--border-subtle);
       border-radius: 14px;
     }
 
     /* Buttons */
     .btn-neon {
-      background: linear-gradient(135deg, #ff1e38 0%, #990b1c 100%);
+      background: linear-gradient(135deg, var(--neon-red) 0%, #991b1b 100%);
       color: #ffffff;
-      border: 1px solid rgba(255, 117, 133, 0.55);
+      border: 1px solid rgba(255, 107, 118, 0.6);
       border-radius: 12px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 0 16px rgba(255, 30, 56, 0.35);
+      box-shadow: 0 0 16px rgba(255, 30, 45, 0.35);
       transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
 
-    .btn-neon:hover {
-      filter: brightness(1.1);
-      box-shadow: 0 0 22px rgba(255, 30, 56, 0.55);
+    .btn-neon:hover:not(:disabled) {
+      filter: brightness(1.12);
+      box-shadow: 0 0 24px rgba(255, 30, 45, 0.58);
       transform: translateY(-1px);
     }
 
-    .btn-neon:active {
-      transform: translateY(0);
+    .btn-neon:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
-    .btn-ghost {
+    .btn-outline {
       background: rgba(18, 4, 8, 0.85);
-      color: var(--text-main);
-      border: 1px solid rgba(255, 30, 56, 0.35);
+      color: var(--text-primary);
+      border: 1px solid var(--border-crimson);
       border-radius: 12px;
       font-weight: 600;
       cursor: pointer;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .btn-ghost:hover {
+    .btn-outline:hover {
       border-color: var(--neon-red);
-      background: rgba(127, 16, 29, 0.32);
+      background: rgba(127, 29, 29, 0.35);
     }
 
     .btn-danger {
-      background: rgba(127, 16, 29, 0.25);
-      color: #fca5a5;
-      border: 1px solid rgba(255, 30, 56, 0.45);
+      background: rgba(127, 29, 29, 0.28);
+      color: #fecdd3;
+      border: 1px solid rgba(255, 30, 45, 0.45);
       border-radius: 10px;
       font-weight: 600;
       cursor: pointer;
@@ -112,39 +134,37 @@
     }
 
     .btn-danger:hover {
-      background: rgba(255, 30, 56, 0.35);
+      background: rgba(255, 30, 45, 0.38);
       color: #ffffff;
     }
 
-    /* Form Inputs */
-    .studio-input, .studio-select, .studio-textarea {
+    /* Form Controls */
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e4e4e7;
+      margin-bottom: 6px;
+    }
+
+    .field-input, .field-select, .field-textarea {
       width: 100%;
       background: var(--bg-input);
-      color: var(--text-main);
-      border: 1px solid rgba(255, 30, 56, 0.35);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 30, 45, 0.35);
       border-radius: 12px;
       padding: 10px 14px;
       font-size: 13px;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .studio-input:focus, .studio-select:focus, .studio-textarea:focus {
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
       outline: none;
       border-color: var(--neon-red);
-      box-shadow: 0 0 0 3px rgba(255, 30, 56, 0.18);
+      box-shadow: 0 0 0 3px rgba(255, 30, 45, 0.2);
     }
 
     /* Layout Helpers */
-    .container-max {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
     .flex { display: flex; }
     .grid { display: grid; }
     .items-center { align-items: center; }
@@ -167,22 +187,22 @@
       .grid-cols-2 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .sm-span-2 {
+      .col-span-full-sm {
         grid-column: span 2 / span 2;
       }
     }
 
-    /* Top Header */
-    .studio-header {
+    /* Sticky Header */
+    .studio-topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(5, 5, 5, 0.94);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 30, 56, 0.35);
+      border-bottom: 1px solid rgba(255, 30, 45, 0.35);
     }
 
-    .badge-status {
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -190,24 +210,72 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      border: 1px solid rgba(255, 30, 56, 0.4);
-      background: rgba(69, 5, 12, 0.45);
-      color: var(--text-crimson);
+      border: 1px solid rgba(255, 30, 45, 0.4);
+      background: rgba(69, 10, 10, 0.5);
+      color: var(--text-accent);
     }
 
-    .badge-status.live {
+    .status-pill.ok {
       border-color: rgba(16, 185, 129, 0.45);
       background: rgba(16, 185, 129, 0.14);
       color: #6ee7b7;
     }
 
-    /* Toast */
-    #studio-toast {
+    .nav-tab {
+      padding: 9px 15px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 30, 45, 0.28);
+      background: #0b0305;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: #ffffff;
+      border-color: rgba(255, 30, 45, 0.65);
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, var(--neon-red) 0%, #881337 100%);
+      color: #ffffff;
+      border-color: rgba(255, 107, 118, 0.75);
+      box-shadow: 0 0 14px rgba(255, 30, 45, 0.35);
+    }
+
+    .crimson-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 30, 45, 0.16);
+      border: 1px solid rgba(255, 30, 45, 0.38);
+      color: var(--text-accent);
+    }
+
+    pre.sql-block {
+      margin: 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: #050505;
+      border: 1px solid rgba(255, 30, 45, 0.3);
+      color: #fda4af;
+      font-size: 11px;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Toast Banner */
+    #toast-box {
       position: fixed;
       bottom: 20px;
       right: 20px;
       z-index: 60;
-      max-width: 340px;
+      max-width: 360px;
       padding: 12px 16px;
       border-radius: 14px;
       background: #120408;
@@ -215,121 +283,108 @@
       color: #ffffff;
       font-size: 12px;
       font-weight: 600;
-      box-shadow: 0 0 24px rgba(255, 30, 56, 0.45);
+      box-shadow: 0 0 24px rgba(255, 30, 45, 0.45);
       opacity: 0;
       transform: translateY(12px);
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    #studio-toast.show {
+    #toast-box.visible {
       opacity: 1;
       transform: translateY(0);
-    }
-
-    .tab-btn {
-      padding: 9px 16px;
-      font-size: 12px;
-      font-weight: 700;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 30, 56, 0.28);
-      background: #090305;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn:hover {
-      color: #ffffff;
-      border-color: rgba(255, 30, 56, 0.65);
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, #ff1e38 0%, #880818 100%);
-      color: #ffffff;
-      border-color: rgba(255, 117, 133, 0.7);
-      box-shadow: 0 0 14px rgba(255, 30, 56, 0.35);
-    }
-
-    .pill-tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(255, 30, 56, 0.16);
-      border: 1px solid rgba(255, 30, 56, 0.35);
-      color: var(--text-crimson);
     }
   </style>
 </head>
 <body>
-  <!-- Toast Notification -->
-  <div id="studio-toast" role="status" aria-live="polite">
-    <span id="studio-toast-text">Ready</span>
+  <!-- Toast Feedback -->
+  <div id="toast-box" role="status" aria-live="polite">
+    <span id="toast-msg">Ready</span>
   </div>
 
-  <!-- Header Bar -->
-  <header class="studio-header">
-    <div class="container-max flex flex-wrap items-center justify-between gap-3" style="padding-top: 14px; padding-bottom: 14px;">
+  <!-- Top Header -->
+  <header class="studio-topbar">
+    <div class="container-wrap flex flex-wrap items-center justify-between gap-3" style="padding-top: 14px; padding-bottom: 14px;">
       <div class="flex items-center gap-3">
-        <div class="flex items-center justify-center font-mono" style="width: 42px; height: 42px; border-radius: 13px; border: 1px solid rgba(255,30,56,0.65); background: rgba(69,5,12,0.55); box-shadow: 0 0 15px rgba(255,30,56,0.3); color: #ff1e38; font-weight: 800; font-size: 15px;">
+        <div
+          class="flex items-center justify-center font-mono"
+          style="width: 42px; height: 42px; border-radius: 13px; border: 1px solid rgba(255,30,45,0.65); background: rgba(69,10,10,0.55); box-shadow: 0 0 16px rgba(255,30,45,0.35); color: #ff1e2d; font-weight: 800; font-size: 15px;"
+        >
           DR
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span style="font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: #fff;">
-              DUNA<span style="color: #ff1e38;">RECAP</span> STUDIO
+            <span style="font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: #ffffff;">
+              DUNA<span style="color: #ff1e2d;">RECAP</span> STUDIO
             </span>
-            <span class="pill-tag font-mono">CART3R.JAILBREAK</span>
+            <span class="crimson-tag font-mono">SUPABASE AUTH</span>
           </div>
-          <div class="font-mono" style="font-size: 11px; color: var(--text-muted);">
-            STANDALONE OPERATOR CONSOLE • 1M / 2M / 3M KEYS &amp; RECAPS
+          <div id="header-subtext" class="mm-text font-mono" style="font-size: 11px; color: var(--text-secondary);">
+            ADMIN CONSOLE • 1M / 2M / 3M VIP KEYS &amp; MOVIE RECAPS
           </div>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <span id="studio-cloud-badge" class="badge-status font-mono">LOCAL + CLOUD</span>
-        <button id="studio-lock-btn" type="button" class="btn-ghost hidden" style="padding: 7px 12px; font-size: 12px;">
-          Lock PIN
+        <button id="lang-toggle-btn" type="button" class="btn-outline font-mono" style="padding: 7px 12px; font-size: 11px;">
+          မြန်မာ / EN
+        </button>
+        <span id="cloud-status-badge" class="status-pill font-mono">LOCAL FALLBACK</span>
+        <button id="auth-signout-btn" type="button" class="btn-outline hidden" style="padding: 7px 12px; font-size: 12px;">
+          Sign Out
         </button>
       </div>
     </div>
   </header>
 
-  <main class="container-max" style="padding-top: 28px; padding-bottom: 56px;">
-    <!-- PIN Login Gate -->
-    <section id="studio-pin-section" class="studio-panel" style="max-width: 460px; margin: 24px auto; padding: 28px 24px;">
+  <main class="container-wrap" style="padding-top: 28px; padding-bottom: 60px;">
+    <!-- Supabase Auth Login Gate (Email + Password) -->
+    <section id="auth-login-section" class="crimson-panel" style="max-width: 460px; margin: 20px auto; padding: 28px 24px;">
       <div class="space-y-5">
         <div style="text-align: center;">
-          <div class="flex items-center justify-center font-mono" style="width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 16px; border: 1px solid rgba(255,30,56,0.55); background: rgba(69,5,12,0.45); color: #ff1e38; font-size: 18px; font-weight: 800;">
-            PIN
+          <div
+            class="flex items-center justify-center font-mono"
+            style="width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 16px; border: 1px solid rgba(255,30,45,0.6); background: rgba(69,10,10,0.45); color: #ff1e2d; font-size: 16px; font-weight: 800;"
+          >
+            AUTH
           </div>
-          <h1 style="margin: 0; font-size: 20px; font-weight: 800; color: #ffffff;">Operator PIN Authentication</h1>
-          <p class="mm-text" style="margin: 6px 0 0; font-size: 12px; color: var(--text-muted);">
-            Default PIN is <code class="font-mono" style="color: #ff7585;">admin2026</code> (case-insensitive &amp; trimmed). Enter your PIN to open the Studio dashboard.
+          <h1 id="login-title" style="margin: 0; font-size: 20px; font-weight: 800; color: #ffffff;">
+            Admin Sign In (Supabase Auth)
+          </h1>
+          <p id="login-subtitle" class="mm-text" style="margin: 6px 0 0; font-size: 12px; color: var(--text-secondary);">
+            Sign in with your Supabase Authentication admin email and password. No hardcoded PIN is stored in the frontend.
           </p>
         </div>
 
-        <form id="studio-pin-form" class="space-y-4">
+        <form id="auth-login-form" class="space-y-4">
           <div>
-            <label for="studio-pin-input" class="font-mono" style="display: block; font-size: 11px; font-weight: 700; color: var(--text-crimson); margin-bottom: 6px;">
-              ADMIN PIN
-            </label>
+            <label id="label-auth-email" for="auth-email-input" class="field-label">Admin Email</label>
+            <input
+              id="auth-email-input"
+              type="email"
+              required
+              autocomplete="username"
+              placeholder="admin@example.com"
+              class="field-input font-mono"
+            />
+          </div>
+
+          <div>
+            <label id="label-auth-password" for="auth-password-input" class="field-label">Password</label>
             <div style="position: relative;">
               <input
-                id="studio-pin-input"
+                id="auth-password-input"
                 type="password"
+                required
                 autocomplete="current-password"
-                placeholder="Enter PIN (default: admin2026)"
-                class="studio-input"
+                placeholder="••••••••••••"
+                class="field-input font-mono"
                 style="padding-right: 68px;"
               />
               <button
-                id="studio-toggle-pin-btn"
+                id="toggle-pw-visibility-btn"
                 type="button"
-                class="btn-ghost font-mono"
+                class="btn-outline font-mono"
                 style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); padding: 5px 10px; font-size: 11px;"
               >
                 Show
@@ -337,98 +392,108 @@
             </div>
           </div>
 
-          <div id="studio-pin-error" class="hidden" style="padding: 10px 12px; border-radius: 12px; background: rgba(255,30,56,0.14); border: 1px solid rgba(255,30,56,0.5); color: #fecdd3; font-size: 12px;"></div>
+          <div
+            id="auth-error-box"
+            class="hidden"
+            style="padding: 10px 12px; border-radius: 12px; background: rgba(255,30,45,0.14); border: 1px solid rgba(255,30,45,0.5); color: #fecdd3; font-size: 12px;"
+          ></div>
 
-          <button id="studio-unlock-submit-btn" type="submit" class="btn-neon" style="width: 100%; padding: 12px 16px; font-size: 13px;">
-            Unlock Studio Dashboard
+          <button id="auth-signin-submit-btn" type="submit" class="btn-neon" style="width: 100%; padding: 12px 16px; font-size: 13px;">
+            Sign In to Studio
           </button>
         </form>
 
-        <!-- Quick Default PIN Fill + Lockout Recovery -->
-        <div class="studio-subcard space-y-2" style="padding: 12px 14px; font-size: 11px;">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span style="color: var(--text-muted);">Locked out or custom PIN forgotten?</span>
-            <div class="flex flex-wrap gap-2">
-              <button id="studio-fill-default-btn" type="button" class="btn-ghost font-mono" style="padding: 5px 10px; font-size: 11px;">
-                Use admin2026
-              </button>
-              <button id="studio-reset-pin-btn" type="button" class="btn-danger font-mono" style="padding: 5px 10px; font-size: 11px;">
-                Reset PIN to Default
-              </button>
-            </div>
+        <div class="crimson-subcard space-y-1.5" style="padding: 12px 14px; font-size: 11px; color: var(--text-secondary);">
+          <div class="font-mono" style="color: var(--text-accent); font-weight: 700;">SUPABASE AUTH SETUP REMINDER</div>
+          <div class="mm-text">
+            Create your admin user in Supabase Dashboard under <strong style="color: #fff;">Authentication &gt; Users</strong> (with email confirmed), then sign in above.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Authenticated Studio Workspace -->
-    <section id="studio-workspace" class="hidden space-y-6">
-      <!-- Navigation Tabs -->
-      <div class="studio-panel flex flex-wrap items-center justify-between gap-3" style="padding: 14px 18px;">
+    <!-- Authenticated Admin Workspace -->
+    <section id="studio-dashboard" class="hidden space-y-6">
+      <!-- Session Bar & Navigation Tabs -->
+      <div class="crimson-panel flex flex-wrap items-center justify-between gap-3" style="padding: 14px 18px;">
         <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Studio Sections">
-          <button type="button" data-studio-tab="keys" class="tab-btn active">1. Key Generator (1M/2M/3M)</button>
-          <button type="button" data-studio-tab="movies" class="tab-btn">2. Upload Movie Recap</button>
-          <button type="button" data-studio-tab="settings" class="tab-btn">3. Supabase &amp; PIN Settings</button>
+          <button id="tab-btn-keys" type="button" data-studio-tab="keys" class="nav-tab active">
+            1. Key Generator (1M/2M/3M)
+          </button>
+          <button id="tab-btn-movies" type="button" data-studio-tab="movies" class="nav-tab">
+            2. Movie Uploader &amp; Manager
+          </button>
+          <button id="tab-btn-cloud" type="button" data-studio-tab="cloud" class="nav-tab">
+            3. Supabase &amp; RLS SQL Helper
+          </button>
         </div>
-        <div class="font-mono" style="font-size: 11px; color: var(--text-muted);">
-          STATUS: <span style="color: #ff1e38; font-weight: 700;">AUTHENTICATED</span>
+
+        <div class="font-mono" style="font-size: 11px; color: var(--text-secondary);">
+          SESSION: <span id="session-user-email" style="color: #ff6b76; font-weight: 700;">authenticated</span>
         </div>
       </div>
 
-      <!-- TAB 1: VIP KEY GENERATOR (30 / 60 / 90 DAYS) -->
-      <div id="studio-tab-keys" class="space-y-5">
-        <div class="studio-panel space-y-4" style="padding: 22px;">
+      <!-- TAB 1: VIP KEY GENERATOR (1M / 30d, 2M / 60d, 3M / 90d) -->
+      <div id="panel-keys" class="space-y-5">
+        <div class="crimson-panel space-y-4" style="padding: 22px;">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 style="margin: 0; font-size: 17px; font-weight: 800; color: #fff;">VIP Subscription Key Generator</h2>
-              <p class="mm-text" style="margin: 4px 0 0; font-size: 12px; color: var(--text-muted);">
-                Generate 1 Month (30d), 2 Months (60d), or 3 Months (90d) keys. Saved locally and synced to Supabase when available.
+              <h2 id="keys-heading" style="margin: 0; font-size: 17px; font-weight: 800; color: #ffffff;">
+                VIP Subscription Key Generator
+              </h2>
+              <p id="keys-subtitle" class="mm-text" style="margin: 4px 0 0; font-size: 12px; color: var(--text-secondary);">
+                Generate 1 Month (30d), 2 Months (60d), or 3 Months (90d) subscription keys. Syncs with Supabase and falls back safely to localStorage.
               </p>
             </div>
-            <button id="studio-reveal-keys-btn" type="button" class="btn-ghost font-mono" style="padding: 7px 12px; font-size: 11px;">
+            <button id="reveal-keys-btn" type="button" class="btn-outline font-mono" style="padding: 7px 12px; font-size: 11px;">
               Reveal Keys
             </button>
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
-            <select id="studio-key-days" class="studio-select font-mono" style="max-width: 240px; font-weight: 700;">
+            <select id="key-duration-select" class="field-select font-mono" style="max-width: 240px; font-weight: 700;">
               <option value="30">1 Month (30 Days)</option>
               <option value="60">2 Months (60 Days)</option>
               <option value="90">3 Months (90 Days)</option>
             </select>
-            <button id="studio-create-key-btn" type="button" class="btn-neon" style="padding: 10px 18px; font-size: 12px;">
-              + Generate Subscription Key
+            <button id="generate-key-btn" type="button" class="btn-neon" style="padding: 10px 18px; font-size: 12px;">
+              + Generate Key
+            </button>
+            <button id="refresh-keys-btn" type="button" class="btn-outline" style="padding: 10px 14px; font-size: 12px;">
+              Sync Keys
             </button>
           </div>
         </div>
 
-        <div id="studio-keys-container" class="space-y-3"></div>
+        <div id="keys-list-container" class="space-y-3"></div>
       </div>
 
-      <!-- TAB 2: MOVIE RECAP UPLOADER & MANAGER -->
-      <div id="studio-tab-movies" class="hidden space-y-6">
-        <form id="studio-add-movie-form" class="studio-panel space-y-4" style="padding: 22px;">
+      <!-- TAB 2: MOVIE UPLOADER & MANAGER -->
+      <div id="panel-movies" class="hidden space-y-6">
+        <form id="movie-upload-form" class="crimson-panel space-y-4" style="padding: 22px;">
           <div>
-            <h2 style="margin: 0; font-size: 17px; font-weight: 800; color: #fff;">Publish New Movie Recap</h2>
-            <p class="mm-text" style="margin: 4px 0 0; font-size: 12px; color: var(--text-muted);">
-              Add Burmese &amp; English recap details, poster badge, video link, script, and ending explanation.
+            <h2 id="movies-heading" style="margin: 0; font-size: 17px; font-weight: 800; color: #ffffff;">
+              Movie Recap Uploader &amp; Manager
+            </h2>
+            <p id="movies-subtitle" class="mm-text" style="margin: 4px 0 0; font-size: 12px; color: var(--text-secondary);">
+              Publish movie recaps with English &amp; Burmese summaries, poster URL or icon, video/stream URL, genre, and ending explanation.
             </p>
           </div>
 
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label for="sm-title-en" style="display: block; font-size: 12px; font-weight: 600; color: #e4e4e7; margin-bottom: 5px;">English Title *</label>
-              <input id="sm-title-en" type="text" required placeholder="Dune: Messiah" class="studio-input" />
+              <label for="mv-title-en" class="field-label">Movie Title (English) *</label>
+              <input id="mv-title-en" type="text" required placeholder="Dune: Messiah" class="field-input" />
             </div>
 
             <div>
-              <label for="sm-title-my" class="mm-text" style="display: block; font-size: 12px; font-weight: 600; color: #e4e4e7; margin-bottom: 5px;">မြန်မာ ခေါင်းစဉ် *</label>
-              <input id="sm-title-my" type="text" required placeholder="သဲကန္တာရကမ္ဘာ နောက်ဆုံးအခန်း" class="studio-input" />
+              <label for="mv-title-my" class="field-label mm-text">ရုပ်ရှင်အမည် (မြန်မာ)</label>
+              <input id="mv-title-my" type="text" placeholder="သဲကန္တာရကမ္ဘာ နောက်ဆုံးအခန်း" class="field-input" />
             </div>
 
             <div>
-              <label for="sm-genre" style="display: block; font-size: 12px; font-weight: 600; color: #e4e4e7; margin-bottom: 5px;">Genre</label>
-              <select id="sm-genre" class="studio-select">
+              <label for="mv-genre" class="field-label">Genre</label>
+              <select id="mv-genre" class="field-select">
                 <option value="Sci-Fi">Sci-Fi</option>
                 <option value="Thriller">Thriller</option>
                 <option value="Action">Action</option>
@@ -440,44 +505,44 @@
             </div>
 
             <div>
-              <label for="sm-duration" style="display: block; font-size: 12px; font-weight: 600; color: #e4e4e7; margin-bottom: 5px;">Recap Duration</label>
-              <input id="sm-duration" type="text" value="13:00" placeholder="13:00" class="studio-input font-mono" />
+              <label for="mv-duration" class="field-label">Recap Duration</label>
+              <input id="mv-duration" type="text" value="13:30" placeholder="13:30" class="field-input font-mono" />
             </div>
 
             <div>
-              <label for="sm-poster" style="display: block; font-size: 12px; font-weight: 600; color: #e4e4e7; margin-bottom: 5px;">Poster Icon / Badge</label>
-              <input id="sm-poster" type="text" value="🎬" placeholder="🎬" class="studio-input" />
+              <label for="mv-poster" class="field-label">Poster URL or Icon</label>
+              <input id="mv-poster" type="text" value="🎬" placeholder="https://.../poster.jpg or 🎬" class="field-input" />
             </div>
 
             <div>
-              <label for="sm-video-url" style="display: block; font-size: 12px; font-weight: 600; color: #e4e4e7; margin-bottom: 5px;">Video / Stream URL</label>
-              <input id="sm-video-url" type="text" placeholder="https://stream.example.com/recap.mp4" class="studio-input font-mono" />
+              <label for="mv-video-url" class="field-label">Video / Stream URL</label>
+              <input id="mv-video-url" type="text" placeholder="https://stream.example.com/recap.mp4" class="field-input font-mono" />
             </div>
 
-            <div class="sm-span-2">
-              <label for="sm-desc-en" style="display: block; font-size: 12px; font-weight: 600; color: #e4e4e7; margin-bottom: 5px;">Synopsis / Recap Script (English)</label>
-              <textarea id="sm-desc-en" rows="2" placeholder="English synopsis and recap breakdown..." class="studio-textarea"></textarea>
+            <div class="col-span-full-sm">
+              <label for="mv-summary-en" class="field-label">Summary / Recap (English)</label>
+              <textarea id="mv-summary-en" rows="2" placeholder="English recap summary..." class="field-textarea"></textarea>
             </div>
 
-            <div class="sm-span-2">
-              <label for="sm-desc-my" class="mm-text" style="display: block; font-size: 12px; font-weight: 600; color: #e4e4e7; margin-bottom: 5px;">ဇာတ်လမ်းအကျဉ်း (မြန်မာ)</label>
-              <textarea id="sm-desc-my" rows="2" placeholder="မြန်မာဘာသာ ဇာတ်လမ်းအကျဉ်း..." class="studio-textarea"></textarea>
-            </div>
-
-            <div>
-              <label for="sm-ending-en" style="display: block; font-size: 12px; font-weight: 600; color: #e4e4e7; margin-bottom: 5px;">Ending Explained (English)</label>
-              <input id="sm-ending-en" type="text" placeholder="Ending explanation in English..." class="studio-input" />
+            <div class="col-span-full-sm">
+              <label for="mv-summary-my" class="field-label mm-text">ဇာတ်လမ်းအကျဉ်း (မြန်မာ)</label>
+              <textarea id="mv-summary-my" rows="2" placeholder="မြန်မာဘာသာ ဇာတ်လမ်းအကျဉ်း..." class="field-textarea"></textarea>
             </div>
 
             <div>
-              <label for="sm-ending-my" class="mm-text" style="display: block; font-size: 12px; font-weight: 600; color: #e4e4e7; margin-bottom: 5px;">ဇာတ်သိမ်းရှင်းလင်းချက် (မြန်မာ)</label>
-              <input id="sm-ending-my" type="text" placeholder="ဇာတ်သိမ်းရှင်းလင်းချက် မြန်မာလို..." class="studio-input" />
+              <label for="mv-ending-en" class="field-label">Ending Explained (English)</label>
+              <input id="mv-ending-en" type="text" placeholder="Ending explanation in English..." class="field-input" />
+            </div>
+
+            <div>
+              <label for="mv-ending-my" class="field-label mm-text">ဇာတ်သိမ်းရှင်းလင်းချက် (မြန်မာ)</label>
+              <input id="mv-ending-my" type="text" placeholder="မြန်မာဘာသာ ဇာတ်သိမ်းရှင်းလင်းချက်..." class="field-input" />
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3" style="padding-top: 4px;">
-            <label class="flex items-center gap-2" style="cursor: pointer; font-size: 12px; font-weight: 700; color: var(--text-crimson);">
-              <input id="sm-is-vip" type="checkbox" checked style="width: 16px; height: 16px; accent-color: #ff1e38;" />
+            <label class="flex items-center gap-2" style="cursor: pointer; font-size: 12px; font-weight: 700; color: var(--text-accent);">
+              <input id="mv-is-vip" type="checkbox" checked style="width: 16px; height: 16px; accent-color: #ff1e2d;" />
               <span>Require Active VIP Key (1M / 2M / 3M)</span>
             </label>
             <button type="submit" class="btn-neon" style="padding: 11px 20px; font-size: 12px;">
@@ -486,74 +551,105 @@
           </div>
         </form>
 
-        <div id="studio-movies-container" class="space-y-3"></div>
+        <div id="movies-list-container" class="space-y-3"></div>
       </div>
 
-      <!-- TAB 3: SUPABASE & PIN SETTINGS -->
-      <div id="studio-tab-settings" class="hidden space-y-5">
-        <!-- Supabase Credentials & Connection Test -->
-        <div class="studio-panel space-y-4" style="padding: 22px;">
+      <!-- TAB 3: SUPABASE CONNECTION & RLS SQL HELPER -->
+      <div id="panel-cloud" class="hidden space-y-5">
+        <div class="crimson-panel space-y-4" style="padding: 22px;">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 style="margin: 0; font-size: 17px; font-weight: 800; color: #fff;">Supabase Cloud Configuration</h2>
-              <p class="mm-text" style="margin: 4px 0 0; font-size: 12px; color: var(--text-muted);">
-                Preconfigured credentials are loaded automatically. If tables are missing or network is blocked, localStorage fallback keeps Studio working without errors.
+              <h2 style="margin: 0; font-size: 17px; font-weight: 800; color: #ffffff;">Supabase Endpoint &amp; Connection</h2>
+              <p class="mm-text" style="margin: 4px 0 0; font-size: 12px; color: var(--text-secondary);">
+                Preconfigured with your Supabase project URL and anon key. You can also test live connectivity or save custom overrides.
               </p>
             </div>
-            <button id="studio-toggle-sb-key-btn" type="button" class="btn-ghost font-mono" style="padding: 7px 12px; font-size: 11px;">
-              Show Key
+            <button id="toggle-anon-key-btn" type="button" class="btn-outline font-mono" style="padding: 7px 12px; font-size: 11px;">
+              Show Anon Key
             </button>
           </div>
 
           <div class="space-y-3">
             <div>
-              <label for="sb-url-input" class="font-mono" style="display: block; font-size: 11px; color: var(--text-crimson); margin-bottom: 5px;">SUPABASE URL</label>
-              <input id="sb-url-input" type="text" class="studio-input font-mono" />
+              <label for="cfg-sb-url" class="field-label font-mono">SUPABASE URL</label>
+              <input id="cfg-sb-url" type="text" class="field-input font-mono" />
             </div>
             <div>
-              <label for="sb-key-input" class="font-mono" style="display: block; font-size: 11px; color: var(--text-crimson); margin-bottom: 5px;">SUPABASE ANON KEY</label>
-              <input id="sb-key-input" type="password" class="studio-input" />
+              <label for="cfg-sb-key" class="field-label font-mono">SUPABASE ANON KEY</label>
+              <input id="cfg-sb-key" type="password" class="field-input font-mono" />
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
-            <button id="studio-save-sb-btn" type="button" class="btn-neon" style="padding: 10px 16px; font-size: 12px;">
-              Save Credentials
+            <button id="save-sb-cfg-btn" type="button" class="btn-neon" style="padding: 10px 16px; font-size: 12px;">
+              Save Config
             </button>
-            <button id="studio-test-sync-btn" type="button" class="btn-ghost" style="padding: 10px 16px; font-size: 12px;">
-              Test Connection &amp; Sync Now
+            <button id="test-sb-connection-btn" type="button" class="btn-outline" style="padding: 10px 16px; font-size: 12px;">
+              Test Connection &amp; Sync
             </button>
           </div>
 
-          <div id="studio-sync-log" class="studio-subcard font-mono" style="padding: 12px 14px; font-size: 11px; color: var(--text-muted);">
-            Waiting for connection test...
+          <div id="cloud-diagnostics-log" class="crimson-subcard font-mono" style="padding: 12px 14px; font-size: 11px; color: var(--text-secondary);">
+            Ready. Local fallback is always active if tables do not exist yet.
           </div>
         </div>
 
-        <!-- Change Admin PIN -->
-        <div class="studio-panel space-y-4" style="padding: 22px;">
-          <div>
-            <h2 style="margin: 0; font-size: 17px; font-weight: 800; color: #fff;">Admin PIN Security</h2>
-            <p style="margin: 4px 0 0; font-size: 12px; color: var(--text-muted);">
-              Update your custom Admin PIN in localStorage or restore the default <code class="font-mono" style="color: #ff7585;">admin2026</code> PIN at any time.
-            </p>
+        <!-- SQL / RLS Setup Helper -->
+        <div class="crimson-panel space-y-3" style="padding: 22px;">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 style="margin: 0; font-size: 15px; font-weight: 800; color: #ffffff;">Supabase Tables &amp; RLS Policy SQL</h3>
+              <p style="margin: 3px 0 0; font-size: 12px; color: var(--text-secondary);">
+                Run this in Supabase SQL Editor so authenticated admins can manage keys and movies while public users can read movies and validate keys.
+              </p>
+            </div>
+            <button id="copy-sql-btn" type="button" class="btn-outline font-mono" style="padding: 7px 12px; font-size: 11px;">
+              Copy SQL
+            </button>
           </div>
 
-          <form id="studio-change-pin-form" class="flex flex-wrap items-center gap-3">
-            <input
-              id="studio-new-pin-input"
-              type="password"
-              placeholder="New custom PIN (min 4 chars)"
-              class="studio-input"
-              style="max-width: 280px;"
-            />
-            <button type="submit" class="btn-neon" style="padding: 10px 16px; font-size: 12px;">
-              Save New PIN
-            </button>
-            <button id="studio-restore-default-pin-btn" type="button" class="btn-ghost" style="padding: 10px 16px; font-size: 12px;">
-              Restore admin2026
-            </button>
-          </form>
+          <pre id="rls-sql-code" class="sql-block font-mono">CREATE TABLE IF NOT EXISTS public.movies (
+  id text PRIMARY KEY,
+  title text NOT NULL,
+  title_my text,
+  year int DEFAULT 2026,
+  duration text DEFAULT '12:30',
+  rating text DEFAULT '8.5',
+  genre text DEFAULT 'Sci-Fi',
+  is_vip boolean DEFAULT true,
+  poster text DEFAULT '🎬',
+  video_url text,
+  description text,
+  description_my text,
+  ending_explained text,
+  ending_explained_my text,
+  created_at timestamptz DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS public.access_keys (
+  key_code text PRIMARY KEY,
+  duration_days int NOT NULL DEFAULT 30,
+  status text NOT NULL DEFAULT 'unused',
+  device_id text,
+  activated_at timestamptz,
+  expires_at timestamptz,
+  created_at timestamptz DEFAULT now()
+);
+
+ALTER TABLE public.movies ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.access_keys ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public read movies" ON public.movies;
+CREATE POLICY "Public read movies" ON public.movies FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS "Admin manage movies" ON public.movies;
+CREATE POLICY "Admin manage movies" ON public.movies FOR ALL TO authenticated USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Public read keys" ON public.access_keys;
+CREATE POLICY "Public read keys" ON public.access_keys FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS "Admin manage keys" ON public.access_keys;
+CREATE POLICY "Admin manage keys" ON public.access_keys FOR ALL TO authenticated USING (true) WITH CHECK (true);</pre>
         </div>
       </div>
     </section>
@@ -563,17 +659,14 @@
     (function () {
       'use strict';
 
-      // Default Supabase credentials (loaded immediately)
+      // Preconfigured Supabase Project Endpoint & Public Anon Key
       const DEFAULT_SUPABASE = {
         url: 'https://jswfeyslbchokhrixmdg.supabase.co',
         anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impzd2ZleXNsYmNob2tocml4bWRnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMzkxMDIsImV4cCI6MjExMTYxNTEwMn0.rZ4rOsbFx5SPYudsI_6kUWLF5MChrdaf5SwjvOP_tvY',
       };
 
-      const DEFAULT_PIN = 'admin2026';
-
-      const STORAGE_KEYS = {
-        pin: 'dunarecap_admin_pin_v1',
-        supabase: 'dunarecap_supabase_cfg_v1',
+      const STORAGE = {
+        sbConfig: 'dunarecap_sb_cfg_v3',
         keys: 'dunarecap_keys_v2',
         movies: 'dunarecap_movies_v2',
       };
@@ -584,8 +677,7 @@
         { key_code: 'DUNA-3M-9999', duration_days: 90, status: 'unused', device_id: null, activated_at: null, expires_at: null },
       ];
 
-      // Safe localStorage helpers
-      function safeGetItem(key) {
+      function safeGet(key) {
         try {
           return window.localStorage.getItem(key);
         } catch {
@@ -593,18 +685,17 @@
         }
       }
 
-      function safeSetItem(key, value) {
+      function safeSet(key, val) {
         try {
-          window.localStorage.setItem(key, value);
-          return true;
+          window.localStorage.setItem(key, val);
         } catch {
-          return false;
+          // Ignore storage write errors
         }
       }
 
       function loadJson(key, fallback) {
         try {
-          const raw = safeGetItem(key);
+          const raw = safeGet(key);
           if (!raw) return fallback;
           const parsed = JSON.parse(raw);
           return parsed !== null && parsed !== undefined ? parsed : fallback;
@@ -613,12 +704,8 @@
         }
       }
 
-      function saveJson(key, value) {
-        try {
-          safeSetItem(key, JSON.stringify(value));
-        } catch {
-          // Ignore storage quota or private mode errors
-        }
+      function saveJson(key, val) {
+        safeSet(key, JSON.stringify(val));
       }
 
       function escapeHtml(str) {
@@ -630,28 +717,16 @@
           .replace(/'/g, '&#039;');
       }
 
-      function maskValue(val, revealed) {
-        const s = String(val || '');
+      function maskKey(code, revealed) {
+        const s = String(code || '');
         if (!s) return '••••••••';
         if (revealed) return s;
         if (s.length <= 6) return '•'.repeat(s.length);
-        return s.slice(0, 4) + '•'.repeat(Math.min(12, s.length - 6)) + s.slice(-2);
+        return s.slice(0, 4) + '•'.repeat(Math.min(10, s.length - 6)) + s.slice(-2);
       }
 
-      // PIN retrieval & verification (trimmed and case-insensitive)
-      function getStoredPin() {
-        const saved = safeGetItem(STORAGE_KEYS.pin);
-        return saved && saved.trim().length > 0 ? saved.trim() : DEFAULT_PIN;
-      }
-
-      function isPinValid(enteredPin) {
-        const cleanEntered = String(enteredPin || '').trim().toLowerCase();
-        const cleanExpected = getStoredPin().trim().toLowerCase();
-        return Boolean(cleanEntered) && cleanEntered === cleanExpected;
-      }
-
-      function getSupabaseConfig() {
-        const saved = loadJson(STORAGE_KEYS.supabase, null);
+      function getSbConfig() {
+        const saved = loadJson(STORAGE.sbConfig, null);
         if (saved && typeof saved === 'object') {
           return {
             url: (saved.url && String(saved.url).trim()) || DEFAULT_SUPABASE.url,
@@ -661,121 +736,118 @@
         return { ...DEFAULT_SUPABASE };
       }
 
-      const studioState = {
-        unlocked: false,
+      let sbClient = null;
+      function initSupabaseClient() {
+        const cfg = getSbConfig();
+        if (window.supabase && typeof window.supabase.createClient === 'function' && cfg.url && cfg.anonKey) {
+          sbClient = window.supabase.createClient(cfg.url, cfg.anonKey, {
+            auth: {
+              persistSession: true,
+              autoRefreshToken: true,
+              detectSessionInUrl: true,
+            },
+          });
+        } else {
+          sbClient = null;
+        }
+        return sbClient;
+      }
+
+      const state = {
+        lang: 'en',
+        user: null,
         activeTab: 'keys',
         revealKeys: false,
-        revealSbKey: false,
-        sbConfig: getSupabaseConfig(),
-        keys: loadJson(STORAGE_KEYS.keys, DEFAULT_KEYS),
-        movies: loadJson(STORAGE_KEYS.movies, []),
+        revealAnonKey: false,
+        sbConfig: getSbConfig(),
+        keys: loadJson(STORAGE.keys, DEFAULT_KEYS),
+        movies: loadJson(STORAGE.movies, []),
       };
 
-      if (!Array.isArray(studioState.keys) || studioState.keys.length === 0) {
-        studioState.keys = [...DEFAULT_KEYS];
+      if (!Array.isArray(state.keys) || state.keys.length === 0) {
+        state.keys = [...DEFAULT_KEYS];
       }
-      if (!Array.isArray(studioState.movies)) {
-        studioState.movies = [];
+      if (!Array.isArray(state.movies)) {
+        state.movies = [];
       }
 
       let toastTimer = null;
       function showToast(msg) {
-        try {
-          const toast = document.getElementById('studio-toast');
-          const txt = document.getElementById('studio-toast-text');
-          if (!toast || !txt) return;
-          txt.textContent = String(msg || 'Done');
-          toast.classList.add('show');
-          clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => {
-            toast.classList.remove('show');
-          }, 2500);
-        } catch {
-          // Ignore toast errors
-        }
+        const box = document.getElementById('toast-box');
+        const txt = document.getElementById('toast-msg');
+        if (!box || !txt) return;
+        txt.textContent = String(msg || 'Done');
+        box.classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.remove('visible');
+        }, 2500);
       }
 
-      function copyText(text, label) {
-        const value = String(text || '');
-        if (!value) return;
+      function copyToClipboard(text, label) {
+        const val = String(text || '');
+        if (!val) return;
         if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(value).then(
-            () => showToast(label || 'Copied to clipboard'),
-            () => fallbackCopy(value, label)
+          navigator.clipboard.writeText(val).then(
+            () => showToast(label || 'Copied'),
+            () => fallbackCopy(val, label)
           );
         } else {
-          fallbackCopy(value, label);
+          fallbackCopy(val, label);
         }
       }
 
-      function fallbackCopy(value, label) {
+      function fallbackCopy(val, label) {
         try {
-          const ta = document.createElement('textarea');
-          ta.value = value;
-          ta.style.position = 'fixed';
-          ta.style.left = '-9999px';
-          document.body.appendChild(ta);
-          ta.select();
+          const el = document.createElement('textarea');
+          el.value = val;
+          el.style.position = 'fixed';
+          el.style.left = '-9999px';
+          document.body.appendChild(el);
+          el.select();
           document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast(label || 'Copied to clipboard');
+          document.body.removeChild(el);
+          showToast(label || 'Copied');
         } catch {
-          showToast('Copy not supported in this browser');
+          showToast('Copy unavailable');
         }
       }
 
-      // Safe Supabase REST helper with timeout & error handling
-      async function sbRequest(path, options = {}) {
-        const cfg = getSupabaseConfig();
-        if (!cfg.url || !cfg.anonKey) {
-          throw new Error('Missing Supabase URL or Anon Key');
-        }
-
-        const cleanUrl = cfg.url.replace(/\/+$/, '');
-        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timeoutId = controller ? setTimeout(() => controller.abort(), 8000) : null;
-
-        try {
-          const res = await fetch(`${cleanUrl}/rest/v1/${path}`, {
-            ...options,
-            signal: controller ? controller.signal : undefined,
-            headers: {
-              apikey: cfg.anonKey,
-              Authorization: `Bearer ${cfg.anonKey}`,
-              'Content-Type': 'application/json',
-              Prefer: 'return=representation',
-              ...(options.headers || {}),
-            },
-          });
-
-          if (!res.ok) {
-            const errBody = await res.text().catch(() => '');
-            throw new Error(`HTTP ${res.status}${errBody ? ': ' + errBody.slice(0, 120) : ''}`);
-          }
-
-          const rawText = await res.text().catch(() => '');
-          return rawText ? JSON.parse(rawText) : [];
-        } finally {
-          if (timeoutId) clearTimeout(timeoutId);
+      function setCloudBadge(connected) {
+        const badge = document.getElementById('cloud-status-badge');
+        if (!badge) return;
+        if (connected) {
+          badge.textContent = 'SUPABASE CONNECTED';
+          badge.classList.add('ok');
+        } else {
+          badge.textContent = 'LOCAL FALLBACK';
+          badge.classList.remove('ok');
         }
       }
 
-      async function testAndSyncSupabase(showFeedbackLog) {
-        const logEl = document.getElementById('studio-sync-log');
-        const badgeEl = document.getElementById('studio-cloud-badge');
+      async function syncCloudData(logTarget) {
+        if (!sbClient) {
+          setCloudBadge(false);
+          if (logTarget) logTarget.textContent = 'Supabase SDK unavailable — using localStorage fallback.';
+          return false;
+        }
 
         try {
-          const [remoteMovies, remoteKeys] = await Promise.all([
-            sbRequest('movies?select=*&order=created_at.desc'),
-            sbRequest('access_keys?select=*'),
+          const [moviesRes, keysRes] = await Promise.all([
+            sbClient.from('movies').select('*').order('created_at', { ascending: false }),
+            sbClient.from('access_keys').select('*'),
           ]);
 
-          let syncedMoviesCount = 0;
-          let syncedKeysCount = 0;
+          if (moviesRes.error || keysRes.error) {
+            throw new Error((moviesRes.error && moviesRes.error.message) || (keysRes.error && keysRes.error.message) || 'Query error');
+          }
 
-          if (Array.isArray(remoteMovies) && remoteMovies.length > 0) {
-            const mapped = remoteMovies.map((row) => ({
-              id: row.id || 'movie-' + Math.random().toString(36).slice(2, 8),
+          let mCount = 0;
+          let kCount = 0;
+
+          if (Array.isArray(moviesRes.data) && moviesRes.data.length > 0) {
+            const mapped = moviesRes.data.map((row) => ({
+              id: row.id || 'mv-' + Math.random().toString(36).slice(2, 8),
               featured: false,
               trending: true,
               isVip: row.is_vip !== false,
@@ -803,91 +875,134 @@
               cast: ['DunaRecap Studio'],
               director: 'DunaRecap',
             }));
-
             const remoteIds = new Set(mapped.map((m) => m.id));
-            studioState.movies = [...mapped, ...studioState.movies.filter((m) => !remoteIds.has(m.id))];
-            saveJson(STORAGE_KEYS.movies, studioState.movies);
-            syncedMoviesCount = mapped.length;
+            state.movies = [...mapped, ...state.movies.filter((m) => !remoteIds.has(m.id))];
+            saveJson(STORAGE.movies, state.movies);
+            mCount = mapped.length;
           }
 
-          if (Array.isArray(remoteKeys) && remoteKeys.length > 0) {
-            studioState.keys = remoteKeys;
-            saveJson(STORAGE_KEYS.keys, studioState.keys);
-            syncedKeysCount = remoteKeys.length;
+          if (Array.isArray(keysRes.data) && keysRes.data.length > 0) {
+            state.keys = keysRes.data;
+            saveJson(STORAGE.keys, state.keys);
+            kCount = keysRes.data.length;
           }
 
-          if (badgeEl) {
-            badgeEl.textContent = 'SUPABASE LIVE';
-            badgeEl.classList.add('live');
-          }
-          if (logEl && showFeedbackLog) {
-            logEl.textContent = `Connected OK • Synced ${syncedMoviesCount} movies and ${syncedKeysCount} keys from Supabase.`;
+          setCloudBadge(true);
+          if (logTarget) {
+            logTarget.textContent = `Connected OK • Synced ${mCount} movies & ${kCount} keys from Supabase.`;
           }
           return true;
         } catch (err) {
-          if (badgeEl) {
-            badgeEl.textContent = 'LOCAL FALLBACK';
-            badgeEl.classList.remove('live');
-          }
-          if (logEl && showFeedbackLog) {
-            logEl.textContent = `Supabase fallback active (${err && err.message ? err.message : 'offline/table not created'}). Using localStorage safely.`;
+          setCloudBadge(false);
+          if (logTarget) {
+            logTarget.textContent = `Using localStorage fallback (${err && err.message ? err.message : 'offline or table not yet created'}).`;
           }
           return false;
         }
       }
 
-      function renderUI() {
-        const pinSection = document.getElementById('studio-pin-section');
-        const workspace = document.getElementById('studio-workspace');
-        const lockBtn = document.getElementById('studio-lock-btn');
+      function applyLocalization() {
+        const isMm = state.lang === 'my';
+        const sub = document.getElementById('header-subtext');
+        const loginTitle = document.getElementById('login-title');
+        const loginSub = document.getElementById('login-subtitle');
+        const lblEmail = document.getElementById('label-auth-email');
+        const lblPass = document.getElementById('label-auth-password');
+        const signInBtn = document.getElementById('auth-signin-submit-btn');
+        const signOutBtn = document.getElementById('auth-signout-btn');
+        const keysHeading = document.getElementById('keys-heading');
+        const keysSub = document.getElementById('keys-subtitle');
+        const moviesHeading = document.getElementById('movies-heading');
+        const moviesSub = document.getElementById('movies-subtitle');
 
-        if (!studioState.unlocked) {
-          if (pinSection) pinSection.classList.remove('hidden');
-          if (workspace) workspace.classList.add('hidden');
-          if (lockBtn) lockBtn.classList.add('hidden');
+        if (sub) {
+          sub.textContent = isMm
+            ? 'ADMIN STUDIO • ၁ လ / ၂ လ / ၃ လ VIP KEY နှင့် ဇာတ်လမ်းစီမံခန့်ခွဲမှု'
+            : 'ADMIN CONSOLE • 1M / 2M / 3M VIP KEYS & MOVIE RECAPS';
+        }
+        if (loginTitle) {
+          loginTitle.textContent = isMm ? 'Supabase Auth ဖြင့် Admin ဝင်ရန်' : 'Admin Sign In (Supabase Auth)';
+        }
+        if (loginSub) {
+          loginSub.textContent = isMm
+            ? 'Supabase Authentication တွင် ဖန်တီးထားသော Admin Email နှင့် Password ဖြင့် ဝင်ရောက်ပါ။'
+            : 'Sign in with your Supabase Authentication admin email and password. No hardcoded PIN is stored in the frontend.';
+        }
+        if (lblEmail) lblEmail.textContent = isMm ? 'Admin အီးမေးလ် (Email)' : 'Admin Email';
+        if (lblPass) lblPass.textContent = isMm ? 'စကားဝှက် (Password)' : 'Password';
+        if (signInBtn) signInBtn.textContent = isMm ? 'Studio ထဲ ဝင်မည်' : 'Sign In to Studio';
+        if (signOutBtn) signOutBtn.textContent = isMm ? 'ထွက်မည် (Sign Out)' : 'Sign Out';
+        if (keysHeading) keysHeading.textContent = isMm ? 'VIP Subscription Key ထုတ်ပေးရန်' : 'VIP Subscription Key Generator';
+        if (keysSub) {
+          keysSub.textContent = isMm
+            ? '၁ လ (30d)၊ ၂ လ (60d) သို့မဟုတ် ၃ လ (90d) Key များ ထုတ်ပေးနိုင်သည်။ Supabase နှင့် localStorage တွင် သိမ်းဆည်းပါသည်။'
+            : 'Generate 1 Month (30d), 2 Months (60d), or 3 Months (90d) subscription keys. Syncs with Supabase and falls back safely to localStorage.';
+        }
+        if (moviesHeading) moviesHeading.textContent = isMm ? 'ဇာတ်လမ်း Recap တင်ရန်နှင့် စီမံရန်' : 'Movie Recap Uploader & Manager';
+        if (moviesSub) {
+          moviesSub.textContent = isMm
+            ? 'အင်္ဂလိပ်/မြန်မာ ဇာတ်လမ်းအကျဉ်း၊ Poster၊ Video URL၊ Genre နှင့် ဇာတ်သိမ်းရှင်းလင်းချက်များ ထည့်သွင်းနိုင်သည်။'
+            : 'Publish movie recaps with English & Burmese summaries, poster URL or icon, video/stream URL, genre, and ending explanation.';
+        }
+      }
+
+      function renderUI() {
+        applyLocalization();
+
+        const loginSection = document.getElementById('auth-login-section');
+        const dashboard = document.getElementById('studio-dashboard');
+        const signOutBtn = document.getElementById('auth-signout-btn');
+        const sessionEmailEl = document.getElementById('session-user-email');
+
+        const isAuthenticated = Boolean(state.user);
+
+        if (!isAuthenticated) {
+          if (loginSection) loginSection.classList.remove('hidden');
+          if (dashboard) dashboard.classList.add('hidden');
+          if (signOutBtn) signOutBtn.classList.add('hidden');
           return;
         }
 
-        if (pinSection) pinSection.classList.add('hidden');
-        if (workspace) workspace.classList.remove('hidden');
-        if (lockBtn) lockBtn.classList.remove('hidden');
-
-        // Tab active states
-        document.querySelectorAll('.tab-btn').forEach((btn) => {
-          const tabId = btn.getAttribute('data-studio-tab');
-          btn.classList.toggle('active', tabId === studioState.activeTab);
-        });
-
-        document.getElementById('studio-tab-keys')?.classList.toggle('hidden', studioState.activeTab !== 'keys');
-        document.getElementById('studio-tab-movies')?.classList.toggle('hidden', studioState.activeTab !== 'movies');
-        document.getElementById('studio-tab-settings')?.classList.toggle('hidden', studioState.activeTab !== 'settings');
-
-        // Reveal/Mask button label
-        const revealKeysBtn = document.getElementById('studio-reveal-keys-btn');
-        if (revealKeysBtn) {
-          revealKeysBtn.textContent = studioState.revealKeys ? 'Mask Keys' : 'Reveal Keys';
+        if (loginSection) loginSection.classList.add('hidden');
+        if (dashboard) dashboard.classList.remove('hidden');
+        if (signOutBtn) signOutBtn.classList.remove('hidden');
+        if (sessionEmailEl) {
+          sessionEmailEl.textContent = state.user.email || 'authenticated';
         }
 
-        // Render VIP Keys List
-        const keysContainer = document.getElementById('studio-keys-container');
+        // Tabs
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-studio-tab') === state.activeTab);
+        });
+        document.getElementById('panel-keys')?.classList.toggle('hidden', state.activeTab !== 'keys');
+        document.getElementById('panel-movies')?.classList.toggle('hidden', state.activeTab !== 'movies');
+        document.getElementById('panel-cloud')?.classList.toggle('hidden', state.activeTab !== 'cloud');
+
+        const revealKeysBtn = document.getElementById('reveal-keys-btn');
+        if (revealKeysBtn) {
+          revealKeysBtn.textContent = state.revealKeys ? 'Mask Keys' : 'Reveal Keys';
+        }
+
+        // Keys List
+        const keysContainer = document.getElementById('keys-list-container');
         if (keysContainer) {
-          if (!studioState.keys.length) {
-            keysContainer.innerHTML = `<div class="studio-panel" style="padding: 20px; text-align: center; font-size: 12px; color: var(--text-muted);">No keys generated yet. Choose 30, 60, or 90 days above.</div>`;
+          if (!state.keys.length) {
+            keysContainer.innerHTML = `<div class="crimson-panel" style="padding: 20px; text-align: center; font-size: 12px; color: var(--text-secondary);">No VIP keys yet. Generate a 30d, 60d, or 90d key above.</div>`;
           } else {
-            keysContainer.innerHTML = studioState.keys
+            keysContainer.innerHTML = state.keys
               .map((k) => {
                 const days = Number(k.duration_days) || 30;
-                const planLabel = days === 90 ? '3M (90d)' : days === 60 ? '2M (60d)' : '1M (30d)';
-                const displayCode = maskValue(k.key_code, studioState.revealKeys);
+                const badge = days === 90 ? '3M (90d)' : days === 60 ? '2M (60d)' : '1M (30d)';
+                const shownCode = maskKey(k.key_code, state.revealKeys);
                 return `
-                  <div class="studio-panel flex flex-wrap items-center justify-between gap-3" style="padding: 14px 18px;">
+                  <div class="crimson-panel flex flex-wrap items-center justify-between gap-3" style="padding: 14px 18px;">
                     <div class="flex flex-wrap items-center gap-2">
-                      <span class="font-mono" style="font-size: 13px; font-weight: 700; color: #ffffff;">${escapeHtml(displayCode)}</span>
-                      <span class="pill-tag font-mono">${planLabel}</span>
+                      <span class="font-mono" style="font-size: 13px; font-weight: 700; color: #ffffff;">${escapeHtml(shownCode)}</span>
+                      <span class="crimson-tag font-mono">${badge}</span>
                       <span class="font-mono" style="padding: 2px 8px; border-radius: 6px; font-size: 11px; background: rgba(255,255,255,0.06); color: #d4d4d8;">${escapeHtml(k.status || 'unused')}</span>
                     </div>
                     <div class="flex items-center gap-2">
-                      <button type="button" data-copy-key="${escapeHtml(k.key_code)}" class="btn-ghost font-mono" style="padding: 6px 12px; font-size: 11px;">Copy</button>
+                      <button type="button" data-copy-key="${escapeHtml(k.key_code)}" class="btn-outline font-mono" style="padding: 6px 12px; font-size: 11px;">Copy</button>
                       <button type="button" data-delete-key="${escapeHtml(k.key_code)}" class="btn-danger font-mono" style="padding: 6px 12px; font-size: 11px;">Revoke / Del</button>
                     </div>
                   </div>
@@ -897,143 +1012,164 @@
           }
         }
 
-        // Render Movies List
-        const moviesContainer = document.getElementById('studio-movies-container');
+        // Movies List
+        const moviesContainer = document.getElementById('movies-list-container');
         if (moviesContainer) {
-          if (!studioState.movies.length) {
-            moviesContainer.innerHTML = `<div class="studio-panel" style="padding: 20px; text-align: center; font-size: 12px; color: var(--text-muted);">No custom movies published yet. Use the form above to add one.</div>`;
+          if (!state.movies.length) {
+            moviesContainer.innerHTML = `<div class="crimson-panel" style="padding: 20px; text-align: center; font-size: 12px; color: var(--text-secondary);">No published movies yet. Use the uploader form above.</div>`;
           } else {
-            moviesContainer.innerHTML = studioState.movies
-              .map((m) => `
-                <div class="studio-panel flex flex-wrap items-center justify-between gap-3" style="padding: 14px 18px;">
-                  <div>
-                    <div style="font-size: 14px; font-weight: 700; color: #fff;">
-                      ${escapeHtml(m.icon || '🎬')} ${escapeHtml(m.titleEn)}
-                      <span class="mm-text" style="color: var(--text-crimson); font-size: 12px; margin-left: 6px;">(${escapeHtml(m.titleMy || '')})</span>
+            moviesContainer.innerHTML = state.movies
+              .map((m) => {
+                const posterVal = String(m.icon || '🎬');
+                const isUrl = /^https?:\/\//i.test(posterVal);
+                const thumbHtml = isUrl
+                  ? `<img src="${escapeHtml(posterVal)}" alt="${escapeHtml(m.titleEn)}" style="width: 44px; height: 44px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,30,45,0.45);" />`
+                  : `<span style="font-size: 24px;">${escapeHtml(posterVal)}</span>`;
+
+                return `
+                  <div class="crimson-panel flex flex-wrap items-center justify-between gap-3" style="padding: 14px 18px;">
+                    <div class="flex items-center gap-3">
+                      ${thumbHtml}
+                      <div>
+                        <div style="font-size: 14px; font-weight: 700; color: #ffffff;">
+                          ${escapeHtml(m.titleEn)}
+                          ${m.titleMy ? `<span class="mm-text" style="color: var(--text-accent); font-size: 12px; margin-left: 6px;">(${escapeHtml(m.titleMy)})</span>` : ''}
+                        </div>
+                        <div class="font-mono" style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">
+                          ${escapeHtml(m.genre || 'Sci-Fi')} • ${escapeHtml(m.recapDuration || '12:30')} • ${m.isVip !== false ? 'VIP KEY' : 'FREE'}
+                        </div>
+                      </div>
                     </div>
-                    <div class="font-mono" style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
-                      ${escapeHtml(m.genre || 'Sci-Fi')} • ${escapeHtml(m.recapDuration || '12:30')} • ${m.isVip !== false ? 'VIP LOCKED' : 'FREE PREVIEW'}
-                    </div>
+                    <button type="button" data-delete-movie="${escapeHtml(m.id)}" class="btn-danger font-mono" style="padding: 7px 12px; font-size: 11px;">Delete</button>
                   </div>
-                  <button type="button" data-delete-movie="${escapeHtml(m.id)}" class="btn-danger font-mono" style="padding: 7px 12px; font-size: 11px;">Delete</button>
-                </div>
-              `)
+                `;
+              })
               .join('');
           }
         }
 
-        // Render Supabase Settings inputs
-        const sbUrlInput = document.getElementById('sb-url-input');
-        const sbKeyInput = document.getElementById('sb-key-input');
-        const toggleSbBtn = document.getElementById('studio-toggle-sb-key-btn');
-        if (sbUrlInput) sbUrlInput.value = studioState.sbConfig.url;
-        if (sbKeyInput) {
-          sbKeyInput.value = studioState.sbConfig.anonKey;
-          sbKeyInput.type = studioState.revealSbKey ? 'text' : 'password';
+        // Cloud tab inputs
+        const urlInput = document.getElementById('cfg-sb-url');
+        const keyInput = document.getElementById('cfg-sb-key');
+        const toggleKeyBtn = document.getElementById('toggle-anon-key-btn');
+        if (urlInput) urlInput.value = state.sbConfig.url;
+        if (keyInput) {
+          keyInput.value = state.sbConfig.anonKey;
+          keyInput.type = state.revealAnonKey ? 'text' : 'password';
         }
-        if (toggleSbBtn) {
-          toggleSbBtn.textContent = studioState.revealSbKey ? 'Hide Key' : 'Show Key';
+        if (toggleKeyBtn) {
+          toggleKeyBtn.textContent = state.revealAnonKey ? 'Hide Anon Key' : 'Show Anon Key';
         }
       }
 
-      function bindAllEvents() {
-        // Toggle PIN visibility on login gate
-        const togglePinBtn = document.getElementById('studio-toggle-pin-btn');
-        const pinInput = document.getElementById('studio-pin-input');
-        if (togglePinBtn && pinInput) {
-          togglePinBtn.addEventListener('click', () => {
-            const nextText = pinInput.type === 'password';
-            pinInput.type = nextText ? 'text' : 'password';
-            togglePinBtn.textContent = nextText ? 'Hide' : 'Show';
+      function bindEvents() {
+        // Language toggle
+        document.getElementById('lang-toggle-btn')?.addEventListener('click', () => {
+          state.lang = state.lang === 'en' ? 'my' : 'en';
+          renderUI();
+        });
+
+        // Password visibility toggle
+        const pwInput = document.getElementById('auth-password-input');
+        const togglePwBtn = document.getElementById('toggle-pw-visibility-btn');
+        if (pwInput && togglePwBtn) {
+          togglePwBtn.addEventListener('click', () => {
+            const nextText = pwInput.type === 'password';
+            pwInput.type = nextText ? 'text' : 'password';
+            togglePwBtn.textContent = nextText ? 'Hide' : 'Show';
           });
         }
 
-        // Quick fill default PIN
-        document.getElementById('studio-fill-default-btn')?.addEventListener('click', () => {
-          if (pinInput) {
-            pinInput.value = DEFAULT_PIN;
-            pinInput.focus();
-          }
-          showToast('Filled default PIN');
-        });
-
-        // Reset PIN to default if forgotten
-        document.getElementById('studio-reset-pin-btn')?.addEventListener('click', () => {
-          safeSetItem(STORAGE_KEYS.pin, DEFAULT_PIN);
-          if (pinInput) {
-            pinInput.value = DEFAULT_PIN;
-          }
-          const errEl = document.getElementById('studio-pin-error');
-          if (errEl) errEl.classList.add('hidden');
-          showToast('PIN reset to default');
-        });
-
-        // PIN Login Form Submit
-        document.getElementById('studio-pin-form')?.addEventListener('submit', async (e) => {
+        // Supabase Auth Email + Password Login
+        document.getElementById('auth-login-form')?.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const errEl = document.getElementById('studio-pin-error');
-          const rawVal = pinInput ? pinInput.value : '';
+          const emailInput = document.getElementById('auth-email-input');
+          const submitBtn = document.getElementById('auth-signin-submit-btn');
+          const errBox = document.getElementById('auth-error-box');
 
-          if (!isPinValid(rawVal)) {
-            if (errEl) {
-              errEl.textContent = 'Incorrect PIN. Try "admin2026" or click "Reset PIN to Default".';
-              errEl.classList.remove('hidden');
+          const email = (emailInput ? emailInput.value : '').trim();
+          const password = pwInput ? pwInput.value : '';
+
+          if (errBox) errBox.classList.add('hidden');
+          if (!sbClient) initSupabaseClient();
+
+          if (!sbClient || !sbClient.auth) {
+            if (errBox) {
+              errBox.textContent = 'Supabase Auth SDK failed to load. Check your network connection and reload.';
+              errBox.classList.remove('hidden');
             }
             return;
           }
 
-          if (errEl) errEl.classList.add('hidden');
-          if (pinInput) {
-            pinInput.type = 'password';
-            pinInput.value = '';
+          if (submitBtn) submitBtn.disabled = true;
+          try {
+            const { data, error } = await sbClient.auth.signInWithPassword({
+              email,
+              password,
+            });
+            if (error) {
+              throw error;
+            }
+            state.user = (data && data.user) || null;
+            if (pwInput) {
+              pwInput.type = 'password';
+              pwInput.value = '';
+            }
+            renderUI();
+            showToast('Signed in via Supabase Auth');
+            await syncCloudData(document.getElementById('cloud-diagnostics-log'));
+            renderUI();
+          } catch (err) {
+            if (errBox) {
+              errBox.textContent = (err && err.message) || 'Sign in failed. Verify your Supabase Auth email & password.';
+              errBox.classList.remove('hidden');
+            }
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
           }
-
-          studioState.unlocked = true;
-          renderUI();
-          showToast('Studio unlocked');
-
-          // Background cloud sync (never blocks dashboard access)
-          await testAndSyncSupabase(true);
-          renderUI();
         });
 
-        // Lock PIN button
-        document.getElementById('studio-lock-btn')?.addEventListener('click', () => {
-          studioState.unlocked = false;
-          studioState.revealKeys = false;
-          studioState.revealSbKey = false;
-          if (pinInput) pinInput.type = 'password';
+        // Sign Out via Supabase Auth
+        document.getElementById('auth-signout-btn')?.addEventListener('click', async () => {
+          try {
+            if (sbClient && sbClient.auth) {
+              await sbClient.auth.signOut();
+            }
+          } catch {
+            // Ignore signOut network errors
+          }
+          state.user = null;
+          state.revealKeys = false;
+          state.revealAnonKey = false;
           renderUI();
-          showToast('Studio locked');
+          showToast('Signed out');
         });
 
-        // Tab switching
-        document.querySelectorAll('.tab-btn').forEach((btn) => {
+        // Tabs
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
           btn.addEventListener('click', () => {
             const tab = btn.getAttribute('data-studio-tab');
             if (tab) {
-              studioState.activeTab = tab;
+              state.activeTab = tab;
               renderUI();
             }
           });
         });
 
-        // Reveal / Mask generated keys
-        document.getElementById('studio-reveal-keys-btn')?.addEventListener('click', () => {
-          studioState.revealKeys = !studioState.revealKeys;
+        // Reveal/Mask keys
+        document.getElementById('reveal-keys-btn')?.addEventListener('click', () => {
+          state.revealKeys = !state.revealKeys;
           renderUI();
         });
 
         // Generate 30 / 60 / 90 day key
-        document.getElementById('studio-create-key-btn')?.addEventListener('click', async () => {
-          const daysSelect = document.getElementById('studio-key-days');
-          const days = Number(daysSelect ? daysSelect.value : 30) || 30;
+        document.getElementById('generate-key-btn')?.addEventListener('click', async () => {
+          const sel = document.getElementById('key-duration-select');
+          const days = Number(sel ? sel.value : 30) || 30;
           const prefix = days === 90 ? 'DUNA-3M-' : days === 60 ? 'DUNA-2M-' : 'DUNA-1M-';
-          const suffix = String(Math.floor(1000 + Math.random() * 9000));
-          const code = prefix + suffix;
-
+          const rand = String(Math.floor(1000 + Math.random() * 9000));
           const newKey = {
-            key_code: code,
+            key_code: prefix + rand,
             duration_days: days,
             status: 'unused',
             device_id: null,
@@ -1041,67 +1177,72 @@
             expires_at: null,
           };
 
-          studioState.keys.unshift(newKey);
-          saveJson(STORAGE_KEYS.keys, studioState.keys);
+          state.keys.unshift(newKey);
+          saveJson(STORAGE.keys, state.keys);
           renderUI();
-          showToast(`Created ${days}-day key`);
+          showToast(`Generated ${days}-day key`);
 
-          try {
-            await sbRequest('access_keys', {
-              method: 'POST',
-              body: JSON.stringify(newKey),
-            });
-          } catch {
-            // Saved locally safely
+          if (sbClient) {
+            try {
+              await sbClient.from('access_keys').insert([newKey]);
+            } catch {
+              // Saved locally
+            }
           }
         });
 
-        // Copy / Delete key actions
-        document.getElementById('studio-keys-container')?.addEventListener('click', async (e) => {
+        document.getElementById('refresh-keys-btn')?.addEventListener('click', async () => {
+          await syncCloudData(document.getElementById('cloud-diagnostics-log'));
+          renderUI();
+          showToast('Keys synced');
+        });
+
+        // Key Copy / Revoke / Delete
+        document.getElementById('keys-list-container')?.addEventListener('click', async (e) => {
           const copyBtn = e.target.closest('[data-copy-key]');
           if (copyBtn) {
-            copyText(copyBtn.getAttribute('data-copy-key'), 'Key copied');
+            copyToClipboard(copyBtn.getAttribute('data-copy-key'), 'VIP key copied');
             return;
           }
 
           const delBtn = e.target.closest('[data-delete-key]');
           if (delBtn) {
             const code = delBtn.getAttribute('data-delete-key');
-            studioState.keys = studioState.keys.filter((k) => k.key_code !== code);
-            saveJson(STORAGE_KEYS.keys, studioState.keys);
+            state.keys = state.keys.filter((k) => k.key_code !== code);
+            saveJson(STORAGE.keys, state.keys);
             renderUI();
             showToast('Key removed');
 
-            try {
-              await sbRequest(`access_keys?key_code=eq.${encodeURIComponent(code)}`, {
-                method: 'DELETE',
-              });
-            } catch {
-              // Ignore remote error
+            if (sbClient) {
+              try {
+                await sbClient.from('access_keys').delete().eq('key_code', code);
+              } catch {
+                // Ignore remote error
+              }
             }
           }
         });
 
-        // Add Movie Recap form
-        document.getElementById('studio-add-movie-form')?.addEventListener('submit', async (e) => {
+        // Add Movie Recap
+        document.getElementById('movie-upload-form')?.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const titleEn = (document.getElementById('sm-title-en')?.value || '').trim();
-          const titleMy = (document.getElementById('sm-title-my')?.value || '').trim();
+          const titleEn = (document.getElementById('mv-title-en')?.value || '').trim();
+          const titleMy = (document.getElementById('mv-title-my')?.value || '').trim();
           if (!titleEn && !titleMy) return;
 
           const finalEn = titleEn || titleMy;
           const finalMy = titleMy || titleEn;
-          const genre = document.getElementById('sm-genre')?.value || 'Sci-Fi';
-          const duration = (document.getElementById('sm-duration')?.value || '13:00').trim();
-          const poster = (document.getElementById('sm-poster')?.value || '🎬').trim();
-          const videoUrl = (document.getElementById('sm-video-url')?.value || '').trim();
-          const descEn = (document.getElementById('sm-desc-en')?.value || '').trim() || `${finalEn} full story recap.`;
-          const descMy = (document.getElementById('sm-desc-my')?.value || '').trim() || `${finalMy} ဇာတ်လမ်းအကျဉ်း။`;
-          const endEn = (document.getElementById('sm-ending-en')?.value || '').trim() || descEn;
-          const endMy = (document.getElementById('sm-ending-my')?.value || '').trim() || descMy;
-          const isVip = Boolean(document.getElementById('sm-is-vip')?.checked);
+          const genre = document.getElementById('mv-genre')?.value || 'Sci-Fi';
+          const duration = (document.getElementById('mv-duration')?.value || '13:30').trim();
+          const poster = (document.getElementById('mv-poster')?.value || '🎬').trim();
+          const videoUrl = (document.getElementById('mv-video-url')?.value || '').trim();
+          const sumEn = (document.getElementById('mv-summary-en')?.value || '').trim() || `${finalEn} recap summary.`;
+          const sumMy = (document.getElementById('mv-summary-my')?.value || '').trim() || `${finalMy} ဇာတ်လမ်းအကျဉ်း။`;
+          const endEn = (document.getElementById('mv-ending-en')?.value || '').trim() || sumEn;
+          const endMy = (document.getElementById('mv-ending-my')?.value || '').trim() || sumMy;
+          const isVip = Boolean(document.getElementById('mv-is-vip')?.checked);
 
-          const slug = finalEn.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'recap';
+          const slug = finalEn.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'movie';
           const id = `${slug}-${Date.now().toString(36)}`;
 
           const newMovie = {
@@ -1116,34 +1257,33 @@
             rating: '8.7',
             fullRuntime: '2h 15m',
             recapDuration: duration,
-            recapSeconds: 780,
+            recapSeconds: 810,
             icon: poster,
             videoUrl,
             gradient: 'from-amber-700/80 via-stone-900 to-[#0B0D12]',
-            synopsisEn: descEn,
-            synopsisMy: descMy,
+            synopsisEn: sumEn,
+            synopsisMy: sumMy,
             chapters: [
-              { time: '00:00', seconds: 0, titleEn: 'Story Recap', titleMy: 'ဇာတ်လမ်းအကျဉ်း', captionEn: descEn, captionMy: descMy },
+              { time: '00:00', seconds: 0, titleEn: 'Story Recap', titleMy: 'ဇာတ်လမ်းအကျဉ်း', captionEn: sumEn, captionMy: sumMy },
               { time: '05:00', seconds: 300, titleEn: 'Ending Explained', titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်', captionEn: endEn, captionMy: endMy },
             ],
-            scriptEn: [descEn],
-            scriptMy: [descMy],
+            scriptEn: [sumEn],
+            scriptMy: [sumMy],
             endingEn: endEn,
             endingMy: endMy,
             cast: ['DunaRecap Studio'],
             director: 'DunaRecap',
           };
 
-          studioState.movies.unshift(newMovie);
-          saveJson(STORAGE_KEYS.movies, studioState.movies);
+          state.movies.unshift(newMovie);
+          saveJson(STORAGE.movies, state.movies);
           e.target.reset();
           renderUI();
           showToast(`Published "${finalEn}"`);
 
-          try {
-            await sbRequest('movies', {
-              method: 'POST',
-              body: JSON.stringify({
+          if (sbClient) {
+            try {
+              await sbClient.from('movies').insert([{
                 id: newMovie.id,
                 title: newMovie.titleEn,
                 title_my: newMovie.titleMy,
@@ -1153,98 +1293,99 @@
                 genre: newMovie.genre,
                 is_vip: newMovie.isVip,
                 poster: newMovie.icon,
-                video_url: newMovie.videoUrl || 'https://example.com/recap.mp4',
+                video_url: newMovie.videoUrl || '',
                 description: newMovie.synopsisEn,
                 description_my: newMovie.synopsisMy,
                 ending_explained: newMovie.endingEn,
                 ending_explained_my: newMovie.endingMy,
-              }),
-            });
-          } catch {
-            // Saved locally safely
+              }]);
+            } catch {
+              // Saved locally
+            }
           }
         });
 
-        // Delete movie
-        document.getElementById('studio-movies-container')?.addEventListener('click', async (e) => {
+        // Delete Movie
+        document.getElementById('movies-list-container')?.addEventListener('click', async (e) => {
           const delBtn = e.target.closest('[data-delete-movie]');
           if (!delBtn) return;
-          const movieId = delBtn.getAttribute('data-delete-movie');
-          studioState.movies = studioState.movies.filter((m) => m.id !== movieId);
-          saveJson(STORAGE_KEYS.movies, studioState.movies);
+          const id = delBtn.getAttribute('data-delete-movie');
+          state.movies = state.movies.filter((m) => m.id !== id);
+          saveJson(STORAGE.movies, state.movies);
           renderUI();
           showToast('Movie deleted');
 
-          try {
-            await sbRequest(`movies?id=eq.${encodeURIComponent(movieId)}`, {
-              method: 'DELETE',
-            });
-          } catch {
-            // Ignore remote error
+          if (sbClient) {
+            try {
+              await sbClient.from('movies').delete().eq('id', id);
+            } catch {
+              // Ignore remote error
+            }
           }
         });
 
-        // Supabase settings events
-        document.getElementById('studio-toggle-sb-key-btn')?.addEventListener('click', () => {
-          studioState.revealSbKey = !studioState.revealSbKey;
+        // Cloud config controls
+        document.getElementById('toggle-anon-key-btn')?.addEventListener('click', () => {
+          state.revealAnonKey = !state.revealAnonKey;
           renderUI();
         });
 
-        document.getElementById('studio-save-sb-btn')?.addEventListener('click', () => {
-          const nextUrl = (document.getElementById('sb-url-input')?.value || '').trim() || DEFAULT_SUPABASE.url;
-          const nextKey = (document.getElementById('sb-key-input')?.value || '').trim() || DEFAULT_SUPABASE.anonKey;
-          studioState.sbConfig = { url: nextUrl, anonKey: nextKey };
-          saveJson(STORAGE_KEYS.supabase, studioState.sbConfig);
+        document.getElementById('save-sb-cfg-btn')?.addEventListener('click', () => {
+          const nextUrl = (document.getElementById('cfg-sb-url')?.value || '').trim() || DEFAULT_SUPABASE.url;
+          const nextKey = (document.getElementById('cfg-sb-key')?.value || '').trim() || DEFAULT_SUPABASE.anonKey;
+          state.sbConfig = { url: nextUrl, anonKey: nextKey };
+          saveJson(STORAGE.sbConfig, state.sbConfig);
+          initSupabaseClient();
           renderUI();
-          showToast('Supabase settings saved');
+          showToast('Supabase config saved');
         });
 
-        document.getElementById('studio-test-sync-btn')?.addEventListener('click', async () => {
-          const logEl = document.getElementById('studio-sync-log');
+        document.getElementById('test-sb-connection-btn')?.addEventListener('click', async () => {
+          const logEl = document.getElementById('cloud-diagnostics-log');
           if (logEl) logEl.textContent = 'Testing Supabase connection...';
-          await testAndSyncSupabase(true);
+          await syncCloudData(logEl);
           renderUI();
         });
 
-        // Change PIN form
-        document.getElementById('studio-change-pin-form')?.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const newPinInput = document.getElementById('studio-new-pin-input');
-          const nextPin = (newPinInput ? newPinInput.value : '').trim();
-          if (nextPin.length < 4) {
-            showToast('Enter at least 4 characters for new PIN');
-            return;
-          }
-          safeSetItem(STORAGE_KEYS.pin, nextPin);
-          if (newPinInput) newPinInput.value = '';
-          showToast('Custom Admin PIN saved');
-        });
-
-        document.getElementById('studio-restore-default-pin-btn')?.addEventListener('click', () => {
-          safeSetItem(STORAGE_KEYS.pin, DEFAULT_PIN);
-          const newPinInput = document.getElementById('studio-new-pin-input');
-          if (newPinInput) newPinInput.value = '';
-          showToast('Restored default PIN');
+        document.getElementById('copy-sql-btn')?.addEventListener('click', () => {
+          const sql = document.getElementById('rls-sql-code')?.textContent || '';
+          copyToClipboard(sql, 'SQL policies copied');
         });
       }
 
-      function initStudio() {
-        try {
-          bindAllEvents();
+      async function boot() {
+        bindEvents();
+        initSupabaseClient();
+
+        if (sbClient && sbClient.auth) {
+          sbClient.auth.onAuthStateChange((_event, session) => {
+            state.user = (session && session.user) || null;
+            renderUI();
+          });
+
+          try {
+            const { data } = await sbClient.auth.getSession();
+            state.user = (data && data.session && data.session.user) || null;
+          } catch {
+            state.user = null;
+          }
+        }
+
+        renderUI();
+
+        if (state.user) {
+          await syncCloudData(document.getElementById('cloud-diagnostics-log'));
           renderUI();
-        } catch {
-          // Ensure PIN gate remains usable even if an unexpected error occurs
-          const pinSection = document.getElementById('studio-pin-section');
-          if (pinSection) pinSection.classList.remove('hidden');
         }
       }
 
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initStudio);
+        document.addEventListener('DOMContentLoaded', boot);
       } else {
-        initStudio();
+        boot();
       }
     })();
   </script>
 </body>
 </html>
+```
