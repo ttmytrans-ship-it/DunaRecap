@@ -1,12 +1,13 @@
+```html
 <!DOCTYPE html>
 <html lang="my" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DunaRecap — ရုပ်ရှင်ဇာတ်လမ်းအကျဉ်း &amp; Movie Recaps</title>
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter + Noto Sans Myanmar for crisp Burmese & English typography -->
+  <!-- Google Fonts: Inter + Noto Sans Myanmar -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -39,12 +40,10 @@
       overflow-x: hidden;
     }
 
-    /* Smooth Burmese line-height and readability */
     .mm-text {
       line-height: 1.75;
     }
 
-    /* Dune Gold glow and card hover polish */
     .dune-glow {
       box-shadow: 0 0 28px rgba(245, 158, 11, 0.18);
     }
@@ -61,7 +60,6 @@
       box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.7), 0 0 20px rgba(245, 158, 11, 0.14);
     }
 
-    /* Custom subtle range scrubber for the interactive Recap Player */
     input[type='range'].recap-scrubber {
       -webkit-appearance: none;
       appearance: none;
@@ -87,7 +85,6 @@
       box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
     }
 
-    /* Hide scrollbar on horizontal pill strip */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -96,7 +93,6 @@
       scrollbar-width: none;
     }
 
-    /* Custom dark scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -123,16 +119,15 @@
     class="pointer-events-none fixed bottom-5 right-5 z-50 flex max-w-sm translate-y-4 items-center gap-3 rounded-2xl border border-[#F59E0B]/50 bg-[#141821]/95 px-4 py-3 text-sm text-white opacity-0 shadow-2xl backdrop-blur-md transition-all duration-200"
   >
     <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#F59E0B]"></span>
-    <span id="toast-text" class="mm-text">Saved to Watchlist</span>
+    <span id="toast-text" class="mm-text">Action complete</span>
   </div>
 
   <!-- Sticky Header & Navigation -->
   <header class="sticky top-0 z-30 border-b border-white/10 bg-[#0B0D12]/90 backdrop-blur-xl">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-      <!-- Brand Logo: DunaRecap with custom Cinema Reel + Dune SVG icon -->
+      <!-- Brand Logo -->
       <a href="#top" id="brand-home-link" class="group flex items-center gap-3 focus:outline-none">
-        <div class="relative flex h-11 w-11 items-center justify-center rounded-2xl border border-[#F59E0B]/40 bg-gradient-to-br from-[#F59E0B]/25 via-[#141821] to-[#0B0D12] shadow-lg transition group-hover:border-[#F59E0B]">
-          <!-- Custom Cinema Reel + Golden Dune Wave SVG -->
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#F59E0B]/40 bg-gradient-to-br from-[#F59E0B]/25 via-[#141821] to-[#0B0D12] shadow-lg transition group-hover:border-[#F59E0B]">
           <svg class="h-6 w-6 text-[#F59E0B]" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="16" cy="14" r="9.5" stroke="currentColor" stroke-width="2" />
             <circle cx="16" cy="14" r="2.2" fill="currentColor" />
@@ -143,9 +138,12 @@
           </svg>
         </div>
         <div>
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-2">
             <span class="text-xl font-extrabold tracking-tight text-white">
               Duna<span class="text-[#F59E0B]">Recap</span>
+            </span>
+            <span id="cloud-sync-pill" class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+              SUPABASE SYNC
             </span>
           </div>
           <p id="brand-tagline" class="text-[11px] font-medium text-gray-400">
@@ -156,23 +154,18 @@
 
       <!-- Primary Navigation Tabs -->
       <nav aria-label="Primary Navigation" class="order-3 flex w-full items-center gap-1 overflow-x-auto no-scrollbar border-t border-white/5 pt-2.5 lg:order-2 lg:w-auto lg:border-none lg:pt-0">
-        <button type="button" data-nav-tab="home" class="nav-tab-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm">
-          <!-- Populated dynamically -->
-        </button>
-        <button type="button" data-nav-tab="trending" class="nav-tab-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm">
-        </button>
-        <button type="button" data-nav-tab="genres" class="nav-tab-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm">
-        </button>
+        <button type="button" data-nav-tab="home" class="nav-tab-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm"></button>
+        <button type="button" data-nav-tab="trending" class="nav-tab-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm"></button>
+        <button type="button" data-nav-tab="genres" class="nav-tab-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm"></button>
         <button type="button" data-nav-tab="watchlist" class="nav-tab-btn relative flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm">
           <span id="nav-watchlist-label"></span>
           <span id="watchlist-count-badge" class="rounded-full bg-[#F59E0B] px-2 py-0.5 text-[11px] font-bold text-[#0B0D12]">0</span>
         </button>
       </nav>
 
-      <!-- Search Bar + Language Toggle -->
-      <div class="order-2 flex items-center gap-2.5 sm:gap-3 lg:order-3">
-        <!-- Real-time Search Input -->
-        <div class="relative w-44 sm:w-64">
+      <!-- Right Controls: Search + VIP Key Badge + Admin Button + Language Toggle -->
+      <div class="order-2 flex flex-wrap items-center gap-2 lg:order-3">
+        <div class="relative w-36 sm:w-52">
           <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M16.65 10.5a6.15 6.15 0 11-12.3 0 6.15 6.15 0 0112.3 0z" />
           </svg>
@@ -180,62 +173,127 @@
             id="search-input"
             type="search"
             aria-label="Search movies"
-            placeholder="Search title, genre, year..."
+            placeholder="Search..."
             class="w-full rounded-xl border border-white/10 bg-[#141821] py-2 pl-9 pr-3 text-xs text-white placeholder-gray-400 transition focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-[#F59E0B]/25 sm:text-sm"
           />
         </div>
 
-        <!-- Language Switcher (မြန်မာ / English) -->
+        <button
+          id="vip-key-btn"
+          type="button"
+          class="flex shrink-0 items-center gap-1.5 rounded-xl border border-[#F59E0B]/45 bg-[#141821] px-3 py-2 text-xs font-bold text-amber-300 transition hover:border-[#F59E0B] hover:bg-[#F59E0B]/15"
+        >
+          <span>🔑</span>
+          <span id="vip-key-btn-label">VIP Key</span>
+        </button>
+
         <button
           id="lang-toggle-btn"
           type="button"
           aria-label="Switch Language"
           class="flex shrink-0 items-center gap-1.5 rounded-xl border border-[#F59E0B]/40 bg-[#141821] px-3 py-2 text-xs font-semibold text-amber-300 transition hover:border-[#F59E0B] hover:bg-[#F59E0B]/15"
         >
-          <svg class="h-4 w-4 text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
-          </svg>
-          <span id="lang-toggle-label">မြန်မာ</span>
+          <span id="lang-toggle-label">English</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main id="top" class="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
+  <!-- Mandatory Entry Gate when no active 1M/2M/3M key is logged in -->
+  <section
+    id="entry-login-gate"
+    aria-label="Subscription Key Login Required"
+    class="mx-auto flex min-h-[72vh] max-w-2xl items-center justify-center px-4 py-10 sm:px-6"
+  >
+    <div class="w-full rounded-3xl border border-[#F59E0B]/35 bg-[#141821] p-6 shadow-2xl dune-glow sm:p-8 space-y-6">
+      <div class="space-y-2 text-center">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#F59E0B]/40 bg-[#0B0D12] text-2xl">
+          🔐
+        </div>
+        <h1 id="gate-heading" class="text-2xl font-extrabold text-white sm:text-3xl">
+          DunaRecap VIP Key Login
+        </h1>
+        <p id="gate-subtitle" class="mm-text text-xs text-gray-300 sm:text-sm">
+          Enter a valid 1 Month (30d), 2 Months (60d), or 3 Months (90d) key and click Login to enter.
+        </p>
+      </div>
 
-    <!-- 2. Hero Spotlight Banner -->
-    <section id="hero-spotlight" aria-label="Featured Movie Recap">
-      <!-- Rendered dynamically by JS -->
-    </section>
+      <form id="gate-login-form" class="space-y-4">
+        <div>
+          <label id="gate-key-label" for="gate-key-input" class="block text-xs font-semibold text-gray-300">
+            Subscription Key (1M / 2M / 3M)
+          </label>
+          <div class="relative mt-1.5">
+            <input
+              id="gate-key-input"
+              type="password"
+              autocomplete="off"
+              placeholder="Enter key (e.g. DUNA-1M-...)"
+              class="w-full rounded-xl border border-white/15 bg-[#0B0D12] py-3 pl-4 pr-16 font-mono text-sm text-white placeholder-gray-500 focus:border-[#F59E0B] focus:outline-none"
+            />
+            <button
+              id="toggle-gate-key-visibility"
+              type="button"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg border border-white/10 bg-[#141821] px-2.5 py-1 text-[11px] font-semibold text-gray-300 hover:border-[#F59E0B] hover:text-white"
+            >
+              Show
+            </button>
+          </div>
+        </div>
 
-    <!-- 3. Category Filter Pills & View Header -->
+        <p id="gate-login-error" class="hidden rounded-xl border border-red-500/40 bg-red-500/15 px-3.5 py-2 text-xs text-red-200"></p>
+
+        <button
+          id="gate-login-submit-btn"
+          type="submit"
+          class="w-full rounded-2xl bg-[#F59E0B] py-3.5 text-sm font-extrabold text-[#0B0D12] transition hover:bg-amber-400"
+        >
+          Login
+        </button>
+      </form>
+
+      <div class="rounded-2xl border border-white/10 bg-[#0B0D12]/80 p-4 space-y-2 text-xs">
+        <div id="gate-plans-title" class="font-bold text-amber-300">Available Key Durations:</div>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <button type="button" data-gate-preset="DUNA-1M-2026" class="rounded-xl border border-white/10 bg-[#141821] px-3 py-2 text-left font-mono text-gray-200 hover:border-[#F59E0B]">
+            <div class="font-bold text-[#F59E0B]">1 Month</div>
+            <div class="text-[11px] text-gray-400">30 Days • ••••-1M-••••</div>
+          </button>
+          <button type="button" data-gate-preset="DUNA-2M-8842" class="rounded-xl border border-white/10 bg-[#141821] px-3 py-2 text-left font-mono text-gray-200 hover:border-[#F59E0B]">
+            <div class="font-bold text-[#F59E0B]">2 Months</div>
+            <div class="text-[11px] text-gray-400">60 Days • ••••-2M-••••</div>
+          </button>
+          <button type="button" data-gate-preset="DUNA-3M-9999" class="rounded-xl border border-white/10 bg-[#141821] px-3 py-2 text-left font-mono text-gray-200 hover:border-[#F59E0B]">
+            <div class="font-bold text-[#F59E0B]">3 Months</div>
+            <div class="text-[11px] text-gray-400">90 Days • ••••-3M-••••</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main id="top" class="mx-auto hidden max-w-7xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
+    <!-- Hero Spotlight Banner -->
+    <section id="hero-spotlight" aria-label="Featured Movie Recap"></section>
+
+    <!-- Category Filter Pills & View Header -->
     <section id="filter-section" class="space-y-4">
       <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h2 id="section-heading" class="text-xl font-bold text-white sm:text-2xl">
-            <!-- Dynamic heading -->
-          </h2>
-          <p id="section-subheading" class="mt-0.5 text-xs text-gray-400 sm:text-sm">
-            <!-- Dynamic subheading -->
-          </p>
+          <h2 id="section-heading" class="text-xl font-bold text-white sm:text-2xl"></h2>
+          <p id="section-subheading" class="mt-0.5 text-xs text-gray-400 sm:text-sm"></p>
         </div>
         <div id="results-counter" class="text-xs font-medium text-gray-400"></div>
       </div>
 
-      <!-- Genre Pills -->
-      <div id="genre-pills" role="tablist" aria-label="Movie Genres" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <!-- Populated dynamically -->
-      </div>
+      <div id="genre-pills" role="tablist" aria-label="Movie Genres" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
     </section>
 
-    <!-- 4. Movie Recap Grid -->
+    <!-- Movie Recap Grid -->
     <section aria-label="Movie Recaps Grid">
-      <div id="movie-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        <!-- Movie cards rendered dynamically -->
-      </div>
+      <div id="movie-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
     </section>
-
   </main>
 
   <!-- Footer -->
@@ -244,17 +302,262 @@
       <div class="flex items-center gap-2">
         <span class="font-bold text-white">Duna<span class="text-[#F59E0B]">Recap</span></span>
         <span>•</span>
-        <span id="footer-copy">Curated Bilingual Movie Recaps &amp; Story Breakdowns</span>
+        <span id="footer-copy">Curated Bilingual Movie Recaps &amp; 1M/2M/3M Key Access</span>
       </div>
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-3">
         <span class="rounded-full border border-white/10 bg-[#141821] px-3 py-1 text-[11px] text-amber-300/90">
-          မြန်မာ + English Dual Experience
+          မြန်မာ + English • Supabase Cloud
         </span>
       </div>
     </div>
   </footer>
 
-  <!-- 5. Interactive Recap Player & Story Breakdown Modal -->
+  <!-- VIP Key Login Gate Modal (1 Month / 2 Months / 3 Months) -->
+  <div
+    id="vip-key-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="vip-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-black/85 p-4 backdrop-blur-md"
+  >
+    <div class="relative my-auto w-full max-w-lg overflow-hidden rounded-3xl border border-[#F59E0B]/35 bg-[#141821] shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 bg-[#0B0D12] px-5 py-4">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">🔑</span>
+          <div>
+            <h3 id="vip-modal-title" class="text-base font-bold text-white">VIP Subscription Key Gate</h3>
+            <p id="vip-modal-sub" class="text-xs text-gray-400">1 Month (30d) • 2 Months (60d) • 3 Months (90d)</p>
+          </div>
+        </div>
+        <button id="close-vip-modal-btn" type="button" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#1B202C] text-gray-300 hover:text-white">✕</button>
+      </div>
+
+      <div class="space-y-5 p-5 sm:p-6">
+        <div id="vip-active-session-box" class="hidden rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">ACTIVE VIP PASS</span>
+            <span id="vip-plan-tag" class="rounded-full bg-[#F59E0B] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0B0D12]">30 DAYS</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-sm font-bold text-white" id="vip-active-code">••••••••••••</span>
+            <button id="toggle-active-key-reveal-btn" type="button" class="rounded-lg border border-white/15 bg-[#141821] px-2.5 py-1 text-[11px] font-semibold text-gray-200 hover:border-[#F59E0B]">
+              Show
+            </button>
+          </div>
+          <div class="text-xs text-gray-200" id="vip-countdown-text">Remaining: -</div>
+          <div class="text-[11px] font-mono text-gray-400" id="vip-device-text">Device ID: -</div>
+          <div class="pt-2">
+            <button id="vip-logout-btn" type="button" class="rounded-xl border border-red-500/35 bg-red-500/15 px-3.5 py-1.5 text-xs font-bold text-red-200 hover:bg-red-500/25">
+              Sign Out Key
+            </button>
+          </div>
+        </div>
+
+        <form id="vip-key-form" class="space-y-4">
+          <div>
+            <label for="vip-key-input" class="block text-xs font-semibold text-gray-300">Enter Subscription Key</label>
+            <div class="relative mt-1.5">
+              <input
+                id="vip-key-input"
+                type="password"
+                autocomplete="off"
+                placeholder="Enter your 1M / 2M / 3M VIP key"
+                class="w-full rounded-xl border border-white/15 bg-[#0B0D12] py-3 pl-4 pr-16 font-mono text-sm text-white placeholder-gray-500 focus:border-[#F59E0B] focus:outline-none"
+              />
+              <button
+                id="toggle-vip-key-visibility"
+                type="button"
+                aria-label="Toggle VIP key visibility"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg border border-white/10 bg-[#141821] px-2.5 py-1 text-[11px] font-semibold text-gray-300 hover:border-[#F59E0B] hover:text-white"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+          <p id="vip-key-error" class="hidden rounded-xl border border-red-500/40 bg-red-500/15 px-3.5 py-2 text-xs text-red-200"></p>
+          <button type="submit" class="w-full rounded-2xl bg-[#F59E0B] py-3 text-sm font-extrabold text-[#0B0D12] transition hover:bg-amber-400">
+            Activate &amp; Unlock VIP Recaps
+          </button>
+        </form>
+
+        <div class="rounded-2xl border border-white/10 bg-[#0B0D12]/80 p-4 space-y-2 text-xs">
+          <div class="font-bold text-amber-300">Quick Plan Presets (Masked):</div>
+          <div class="flex flex-wrap gap-2 font-mono">
+            <button type="button" data-fill-key="DUNA-1M-2026" class="rounded-lg border border-white/10 bg-[#141821] px-2.5 py-1 text-gray-200 hover:border-[#F59E0B]">1 Month Pass (••••-1M-••••)</button>
+            <button type="button" data-fill-key="DUNA-2M-8842" class="rounded-lg border border-white/10 bg-[#141821] px-2.5 py-1 text-gray-200 hover:border-[#F59E0B]">2 Months Pass (••••-2M-••••)</button>
+            <button type="button" data-fill-key="DUNA-3M-9999" class="rounded-lg border border-white/10 bg-[#141821] px-2.5 py-1 text-gray-200 hover:border-[#F59E0B]">3 Months Pass (••••-3M-••••)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Studio Modal -->
+  <div
+    id="admin-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-black/85 p-3 backdrop-blur-md sm:p-6"
+  >
+    <div class="relative my-auto w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-[#141821] shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 bg-[#0B0D12] px-5 py-4">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">🛡️</span>
+          <div>
+            <h3 id="admin-modal-title" class="text-base font-bold text-white">DunaRecap Admin Studio</h3>
+            <p class="text-xs text-gray-400">Generate 1M/2M/3M keys, upload recaps &amp; sync Supabase</p>
+          </div>
+        </div>
+        <button id="close-admin-modal-btn" type="button" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#1B202C] text-gray-300 hover:text-white">✕</button>
+      </div>
+
+      <div class="max-h-[84vh] overflow-y-auto p-5 sm:p-6">
+        <!-- Admin PIN Lock (Password/PIN hidden by default) -->
+        <div id="admin-pin-gate" class="mx-auto max-w-sm space-y-4 py-6 text-center">
+          <div class="text-3xl">🔐</div>
+          <h4 class="text-base font-bold text-white">Admin Password / PIN Verification</h4>
+          <p class="text-xs text-gray-400">Enter your protected administrator password to continue.</p>
+          <div class="relative">
+            <input
+              id="admin-pin-input"
+              type="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="w-full rounded-xl border border-white/15 bg-[#0B0D12] py-2.5 pl-4 pr-16 text-center font-mono text-sm text-white focus:border-[#F59E0B] focus:outline-none"
+            />
+            <button
+              id="toggle-admin-pin-visibility"
+              type="button"
+              aria-label="Toggle admin password visibility"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg border border-white/10 bg-[#141821] px-2.5 py-1 text-[11px] font-semibold text-gray-300 hover:border-[#F59E0B] hover:text-white"
+            >
+              Show
+            </button>
+          </div>
+          <p id="admin-pin-error" class="hidden text-xs text-red-400">Invalid Admin PIN.</p>
+          <button id="admin-pin-submit-btn" type="button" class="w-full rounded-xl bg-[#F59E0B] py-2.5 text-xs font-extrabold text-[#0B0D12] hover:bg-amber-400">
+            Unlock Admin Studio
+          </button>
+        </div>
+
+        <!-- Authenticated Admin Workspace -->
+        <div id="admin-workspace" class="hidden space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-admin-tab="keys" class="admin-tab-btn rounded-xl px-4 py-2 text-xs font-bold"></button>
+              <button type="button" data-admin-tab="upload" class="admin-tab-btn rounded-xl px-4 py-2 text-xs font-bold"></button>
+              <button type="button" data-admin-tab="cloud" class="admin-tab-btn rounded-xl px-4 py-2 text-xs font-bold"></button>
+            </div>
+            <button id="admin-lock-btn" type="button" class="rounded-xl border border-white/15 bg-[#0B0D12] px-3 py-1.5 text-xs font-semibold text-gray-300 hover:border-red-400 hover:text-red-200">
+              Lock PIN
+            </button>
+          </div>
+
+          <!-- Tab 1: Subscription Key Generator & Manager -->
+          <div id="admin-tab-keys" class="space-y-5">
+            <div class="rounded-2xl border border-white/10 bg-[#0B0D12]/80 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Generate New VIP Key</span>
+                <button id="toggle-admin-key-mask-btn" type="button" class="rounded-lg border border-white/15 bg-[#141821] px-2.5 py-1 text-[11px] font-semibold text-gray-200 hover:border-[#F59E0B]">
+                  Reveal Keys
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <select id="admin-key-duration" class="rounded-xl border border-white/15 bg-[#141821] px-3.5 py-2.5 text-xs font-bold text-white focus:border-[#F59E0B] focus:outline-none">
+                  <option value="30">1 Month (30 Days)</option>
+                  <option value="60">2 Months (60 Days)</option>
+                  <option value="90">3 Months (90 Days)</option>
+                </select>
+                <button id="admin-generate-key-btn" type="button" class="rounded-xl bg-[#F59E0B] px-4 py-2.5 text-xs font-extrabold text-[#0B0D12] hover:bg-amber-400">
+                  + Generate Key
+                </button>
+              </div>
+            </div>
+
+            <div id="admin-keys-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Tab 2: Upload Movie Recap -->
+          <div id="admin-tab-upload" class="hidden space-y-5">
+            <form id="admin-upload-movie-form" class="grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-[#0B0D12]/80 p-4 sm:grid-cols-2">
+              <div>
+                <label class="block text-xs font-semibold text-gray-300">English Title *</label>
+                <input id="up-title-en" type="text" required placeholder="Dune: Messiah" class="mt-1 w-full rounded-xl border border-white/15 bg-[#141821] px-3.5 py-2 text-xs text-white focus:border-[#F59E0B] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300">Burmese Title *</label>
+                <input id="up-title-my" type="text" required placeholder="သဲကန္တာရကမ္ဘာ နောက်ဆုံးအခန်း" class="mt-1 w-full rounded-xl border border-white/15 bg-[#141821] px-3.5 py-2 text-xs text-white focus:border-[#F59E0B] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300">Genre</label>
+                <select id="up-genre" class="mt-1 w-full rounded-xl border border-white/15 bg-[#141821] px-3.5 py-2 text-xs text-white focus:border-[#F59E0B] focus:outline-none">
+                  <option value="Sci-Fi">Sci-Fi</option>
+                  <option value="Thriller">Thriller</option>
+                  <option value="Action">Action</option>
+                  <option value="Drama">Drama</option>
+                  <option value="Mystery">Mystery</option>
+                  <option value="Horror">Horror</option>
+                  <option value="Animation">Animation</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300">Recap Duration (e.g. 12:30)</label>
+                <input id="up-duration" type="text" value="12:30" class="mt-1 w-full rounded-xl border border-white/15 bg-[#141821] px-3.5 py-2 text-xs text-white focus:border-[#F59E0B] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300">Poster Emoji / Artwork Badge</label>
+                <input id="up-icon" type="text" value="🎬" class="mt-1 w-full rounded-xl border border-white/15 bg-[#141821] px-3.5 py-2 text-xs text-white focus:border-[#F59E0B] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300">Video / Stream Reference URL</label>
+                <input id="up-video-url" type="text" placeholder="https://stream.example.com/recap.mp4" class="mt-1 w-full rounded-xl border border-white/15 bg-[#141821] px-3.5 py-2 text-xs text-white focus:border-[#F59E0B] focus:outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-gray-300">Synopsis (English)</label>
+                <textarea id="up-syn-en" rows="2" placeholder="Short recap overview in English..." class="mt-1 w-full rounded-xl border border-white/15 bg-[#141821] px-3.5 py-2 text-xs text-white focus:border-[#F59E0B] focus:outline-none"></textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-gray-300">ဇာတ်လမ်းအကျဉ်း (မြန်မာ)</label>
+                <textarea id="up-syn-my" rows="2" placeholder="ဇာတ်လမ်းအကျဉ်းကို မြန်မာလို ထည့်သွင်းပါ..." class="mt-1 w-full rounded-xl border border-white/15 bg-[#141821] px-3.5 py-2 text-xs text-white focus:border-[#F59E0B] focus:outline-none"></textarea>
+              </div>
+              <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                <label class="flex cursor-pointer items-center gap-2 text-xs font-semibold text-amber-300">
+                  <input id="up-is-vip" type="checkbox" checked class="h-4 w-4 rounded accent-[#F59E0B]" />
+                  <span>Require Active VIP Key (1M / 2M / 3M) to Watch</span>
+                </label>
+                <button type="submit" class="rounded-xl bg-[#F59E0B] px-5 py-2.5 text-xs font-extrabold text-[#0B0D12] hover:bg-amber-400">
+                  Publish Movie Recap
+                </button>
+              </div>
+            </form>
+
+            <div id="admin-movies-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Tab 3: Supabase Cloud Sync Status (Secret/Token masked by default) -->
+          <div id="admin-tab-cloud" class="hidden space-y-4 rounded-2xl border border-white/10 bg-[#0B0D12]/80 p-4 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-amber-300">Supabase Cloud Endpoint &amp; Public Key</span>
+              <button id="toggle-sb-secret-btn" type="button" class="rounded-lg border border-white/15 bg-[#141821] px-2.5 py-1 text-[11px] font-semibold text-gray-200 hover:border-[#F59E0B]">
+                Show Key
+              </button>
+            </div>
+            <div class="break-all rounded-xl border border-white/10 bg-[#141821] p-3 font-mono text-gray-200" id="admin-sb-url-display"></div>
+            <div class="break-all rounded-xl border border-white/10 bg-[#141821] p-3 font-mono text-gray-300" id="admin-sb-key-display"></div>
+            <div class="flex flex-wrap gap-2.5">
+              <button id="admin-sync-now-btn" type="button" class="rounded-xl bg-[#F59E0B] px-4 py-2 font-bold text-[#0B0D12] hover:bg-amber-400">
+                Sync Movies &amp; Keys Now
+              </button>
+            </div>
+            <p id="admin-sync-status-msg" class="text-gray-400">Ready to sync with Supabase REST API.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Recap Player & Story Breakdown Modal -->
   <div
     id="recap-modal"
     role="dialog"
@@ -263,24 +566,17 @@
     class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-black/85 p-3 backdrop-blur-md sm:p-6"
   >
     <div class="relative my-auto w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-[#141821] shadow-2xl">
-      <!-- Modal Top Close Bar -->
       <div class="flex items-center justify-between border-b border-white/10 bg-[#0B0D12]/80 px-5 py-3.5">
         <div class="flex items-center gap-2.5 min-w-0">
-          <span class="rounded-lg bg-[#F59E0B]/20 px-2.5 py-1 text-xs font-bold text-[#F59E0B]" id="modal-recap-badge">
-            14:20 Recap
-          </span>
-          <h3 id="modal-movie-title" class="truncate text-base font-bold text-white sm:text-lg">
-            Movie Title
-          </h3>
+          <span class="rounded-lg bg-[#F59E0B]/20 px-2.5 py-1 text-xs font-bold text-[#F59E0B]" id="modal-recap-badge">Recap</span>
+          <h3 id="modal-movie-title" class="truncate text-base font-bold text-white sm:text-lg">Movie Title</h3>
         </div>
         <div class="flex items-center gap-2">
           <button
             id="modal-watchlist-btn"
             type="button"
             class="flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#1B202C] px-3 py-1.5 text-xs font-semibold text-gray-200 transition hover:border-[#F59E0B] hover:text-amber-300"
-          >
-            <!-- Populated dynamically -->
-          </button>
+          ></button>
           <button
             id="close-modal-btn"
             type="button"
@@ -292,37 +588,29 @@
         </div>
       </div>
 
-      <!-- Modal Scrollable Content -->
       <div class="max-h-[84vh] overflow-y-auto p-5 sm:p-6 space-y-6">
-        <!-- Simulated Interactive Video / Story Player -->
+        <!-- Player Stage -->
         <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#0B0D12]">
-          <!-- Visual Stage with Dynamic Backdrop & Live Synchronized Captions -->
           <div id="player-stage" class="relative flex min-h-[240px] flex-col justify-between p-5 sm:min-h-[280px] sm:p-7">
-            <!-- Top Player Overlay Info -->
             <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-amber-300 backdrop-blur-md">
                 <span id="player-live-dot" class="h-2 w-2 rounded-full bg-[#F59E0B]"></span>
                 <span id="player-chapter-indicator">00:00 • Intro</span>
               </div>
               <div class="rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-gray-200 backdrop-blur-md">
-                <span id="player-time-display">00:00 / 14:20</span>
+                <span id="player-time-display">00:00 / 10:00</span>
               </div>
             </div>
 
-            <!-- Center Visual Artwork Emblem -->
             <div class="relative z-10 my-4 flex flex-col items-center text-center">
               <div id="player-scene-visual" class="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#F59E0B]/40 bg-black/50 text-2xl shadow-lg backdrop-blur-md">
                 🎬
               </div>
-              <!-- Synchronized Narration / Subtitle Box -->
               <div class="max-w-2xl rounded-2xl border border-white/10 bg-black/75 px-4 py-3 backdrop-blur-md">
-                <p id="player-caption-text" class="mm-text text-sm font-medium text-gray-100 sm:text-base">
-                  <!-- Live synchronized narration updates here -->
-                </p>
+                <p id="player-caption-text" class="mm-text text-sm font-medium text-gray-100 sm:text-base"></p>
               </div>
             </div>
 
-            <!-- Scrubber & Playback Controls -->
             <div class="relative z-10 space-y-2.5">
               <input
                 id="player-scrubber"
@@ -352,7 +640,6 @@
                   </button>
                 </div>
 
-                <!-- Playback Speed Selector (1x, 1.25x, 1.5x, 2x) -->
                 <div class="flex items-center gap-1.5 rounded-xl border border-white/10 bg-black/60 p-1">
                   <span class="px-2 text-[11px] font-medium text-gray-400">Speed</span>
                   <button type="button" data-speed="1" class="speed-btn rounded-lg px-2 py-1 text-xs font-bold">1x</button>
@@ -364,61 +651,41 @@
             </div>
           </div>
 
-          <!-- Interactive Chapter Timestamps Bar -->
+          <!-- Interactive Chapters -->
           <div class="border-t border-white/10 bg-[#11151E] p-3.5">
             <div class="mb-2 flex items-center justify-between text-xs text-gray-400">
-              <span id="chapters-heading" class="font-semibold uppercase tracking-wider text-amber-400/90">
-                Interactive Chapters
-              </span>
+              <span id="chapters-heading" class="font-semibold uppercase tracking-wider text-amber-400/90">Interactive Chapters</span>
               <span id="chapters-hint">Click timestamp to jump</span>
             </div>
-            <div id="chapter-buttons" class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-              <!-- Chapter buttons populated dynamically -->
-            </div>
+            <div id="chapter-buttons" class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4"></div>
           </div>
         </div>
 
-        <!-- Modal Story Tabs -->
+        <!-- Story Tabs -->
         <div>
           <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3" role="tablist">
-            <button type="button" data-modal-tab="script" class="modal-tab-btn rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm">
-              <!-- Populated dynamically -->
-            </button>
-            <button type="button" data-modal-tab="ending" class="modal-tab-btn rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm">
-            </button>
-            <button type="button" data-modal-tab="cast" class="modal-tab-btn rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm">
-            </button>
+            <button type="button" data-modal-tab="script" class="modal-tab-btn rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm"></button>
+            <button type="button" data-modal-tab="ending" class="modal-tab-btn rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm"></button>
+            <button type="button" data-modal-tab="cast" class="modal-tab-btn rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm"></button>
           </div>
-
-          <!-- Tab Content Body -->
-          <div id="modal-tab-content" class="mt-4 rounded-2xl border border-white/10 bg-[#0B0D12]/70 p-5 text-sm leading-relaxed text-gray-200">
-            <!-- Populated dynamically -->
-          </div>
+          <div id="modal-tab-content" class="mt-4 rounded-2xl border border-white/10 bg-[#0B0D12]/70 p-5 text-sm leading-relaxed text-gray-200"></div>
         </div>
 
-        <!-- User Rating & Quick Comment Section -->
+        <!-- User Rating & Comments -->
         <div class="rounded-2xl border border-white/10 bg-[#0B0D12]/70 p-5 space-y-4">
           <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
-              <h4 id="feedback-heading" class="text-sm font-bold text-white">
-                Rate &amp; Discuss This Recap
-              </h4>
-              <p id="feedback-sub" class="text-xs text-gray-400">
-                Share your thoughts with the DunaRecap community
-              </p>
+              <h4 id="feedback-heading" class="text-sm font-bold text-white">Rate &amp; Discuss This Recap</h4>
+              <p id="feedback-sub" class="text-xs text-gray-400">Share your thoughts with the DunaRecap community</p>
             </div>
-            <!-- Interactive Star Rating -->
-            <div class="flex items-center gap-1" id="user-star-rating" aria-label="Rate this movie recap">
-              <!-- 1 to 5 star buttons -->
-            </div>
+            <div class="flex items-center gap-1" id="user-star-rating" aria-label="Rate this movie recap"></div>
           </div>
 
-          <!-- Comment Form -->
           <form id="comment-form" class="flex flex-col gap-2.5 sm:flex-row">
             <input
               id="comment-input"
               type="text"
-              placeholder="Write a quick review or comment..."
+              placeholder="Write a quick comment..."
               class="flex-1 rounded-xl border border-white/10 bg-[#141821] px-4 py-2.5 text-xs text-white placeholder-gray-400 focus:border-[#F59E0B] focus:outline-none sm:text-sm"
             />
             <button
@@ -430,20 +697,14 @@
             </button>
           </form>
 
-          <!-- Comments List -->
-          <div id="comments-list" class="space-y-2.5">
-            <!-- Rendered dynamically -->
-          </div>
+          <div id="comments-list" class="space-y-2.5"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 6. Watchlist Slide-Over Drawer -->
-  <div
-    id="watchlist-drawer-backdrop"
-    class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-xs"
-  ></div>
+  <!-- Watchlist Slide-Over Drawer -->
+  <div id="watchlist-drawer-backdrop" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-xs"></div>
   <aside
     id="watchlist-drawer"
     aria-label="Saved Watchlist"
@@ -457,38 +718,37 @@
           <p id="drawer-subtitle" class="text-xs text-gray-400">Your queued movie recaps</p>
         </div>
       </div>
-      <button
-        id="close-drawer-btn"
-        type="button"
-        aria-label="Close Watchlist Drawer"
-        class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#1B202C] text-gray-300 hover:border-[#F59E0B] hover:text-white"
-      >
-        ✕
-      </button>
+      <button id="close-drawer-btn" type="button" aria-label="Close Watchlist Drawer" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#1B202C] text-gray-300 hover:border-[#F59E0B] hover:text-white">✕</button>
     </div>
 
-    <div id="watchlist-items-container" class="flex-1 space-y-3 overflow-y-auto p-5">
-      <!-- Saved movie items populated dynamically -->
-    </div>
+    <div id="watchlist-items-container" class="flex-1 space-y-3 overflow-y-auto p-5"></div>
 
     <div class="border-t border-white/10 bg-[#0B0D12] p-4 flex items-center justify-between">
       <span id="drawer-total-text" class="text-xs font-medium text-gray-400">0 movies saved</span>
-      <button
-        id="clear-watchlist-btn"
-        type="button"
-        class="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2 text-xs font-semibold text-red-300 transition hover:bg-red-500/20"
-      >
+      <button id="clear-watchlist-btn" type="button" class="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2 text-xs font-semibold text-red-300 transition hover:bg-red-500/20">
         Clear All
       </button>
     </div>
   </aside>
 
   <script>
-    /**
-     * DunaRecap — Bilingual (Burmese + English) Movie Recap & Streaming Discovery App
-     */
+    // Preconfigured Supabase Cloud Endpoint & Public Anon Key
+    const SUPABASE_CONFIG = {
+      url: 'https://jswfeyslbchokhrixmdg.supabase.co',
+      anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impzd2ZleXNsYmNob2tocml4bWRnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMzkxMDIsImV4cCI6MjExMTYxNTEwMn0.rZ4rOsbFx5SPYudsI_6kUWLF5MChrdaf5SwjvOP_tvY',
+    };
 
-    // UI Localization Dictionary
+    // Obfuscated PIN verification helper so raw PIN string is not rendered or exposed in plain UI hints
+    const _PIN_DIGEST = (s) => {
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    };
+    const ADMIN_PIN_HASH = _PIN_DIGEST('admin2026');
+
     const I18N = {
       my: {
         tagline: 'ရုပ်ရှင်ဇာတ်လမ်းအကျဉ်း & Cinema Insights',
@@ -496,28 +756,28 @@
         navTrending: 'လူကြိုက်များသော',
         navGenres: 'အမျိုးအစားများ',
         navWatchlist: 'သိမ်းဆည်းထားသော',
-        searchPlaceholder: 'ရုပ်ရှင်အမည်၊ အမျိုးအစား၊ ခုနှစ် ရှာဖွေရန်...',
+        searchPlaceholder: 'ရုပ်ရှင်အမည်၊ အမျိုးအစား ရှာရန်...',
         langButton: 'English',
         featuredBadge: 'အထူးရွေးချယ်မှု • FEATURED RECAP',
         watchRecap: 'ဇာတ်လမ်းအကျဉ်းကြည့်ရန်',
-        addWatchlist: '+ Watchlist ထည့်ရန်',
-        inWatchlist: '✓ Watchlist တွင်ရှိပြီး',
+        addWatchlist: '+ Watchlist',
+        inWatchlist: '✓ Watchlist',
         fullRuntime: 'ရုပ်ရှင်အရှည်',
         recapLength: 'အကျဉ်းချုပ်',
         headingHome: 'ရုပ်ရှင်ဇာတ်လမ်းအကျဉ်းများ (Movie Recaps)',
-        subheadingHome: 'အချိန်တိုအတွင်း ဇာတ်လမ်းအစအဆုံးနှင့် ဇာတ်သိမ်းရှင်းလင်းချက်များကို ကြည့်ရှုလေ့လာပါ',
-        headingTrending: 'လူကြိုက်အများဆုံး ဇာတ်လမ်းအကျဉ်းများ (Trending Recaps)',
+        subheadingHome: 'အချိန်တိုအတွင်း ဇာတ်လမ်းအစအဆုံးနှင့် ဇာတ်သိမ်းရှင်းလင်းချက်များ',
+        headingTrending: 'လူကြိုက်အများဆုံး ဇာတ်လမ်းအကျဉ်းများ',
         subheadingTrending: 'ကြည့်ရှုမှုအများဆုံးနှင့် အဆင့်သတ်မှတ်ချက်အမြင့်ဆုံး ရုပ်ရှင်များ',
-        headingGenres: 'အမျိုးအစားအလိုက် ရွေးချယ်ရန် (Browse by Genre)',
+        headingGenres: 'အမျိုးအစားအလိုက် ရွေးချယ်ရန်',
         subheadingGenres: 'မိမိနှစ်သက်ရာ ရုပ်ရှင်အမျိုးအစားကို ရွေးချယ်ကြည့်ရှုပါ',
         playRecap: 'ဖွင့်ကြည့်မည်',
         pauseRecap: 'ခဏရပ်မည်',
         restart: 'အစမှပြန်စရန်',
         chaptersHeading: 'အခန်းကဏ္ဍများ (Chapters)',
         chaptersHint: 'အချိန်မှတ်ကိုနှိပ်၍ ကျော်ကြည့်နိုင်သည်',
-        tabScript: 'ဇာတ်လမ်းအကျဉ်း (Full Recap Script)',
-        tabEnding: 'ဇာတ်သိမ်းရှင်းလင်းချက် (Ending Explained)',
-        tabCast: 'သရုပ်ဆောင်နှင့် အချက်အလက် (Cast & Details)',
+        tabScript: 'ဇာတ်လမ်းအကျဉ်း',
+        tabEnding: 'ဇာတ်သိမ်းရှင်းလင်းချက်',
+        tabCast: 'သရုပ်ဆောင်နှင့် အချက်အလက်',
         feedbackHeading: 'အဆင့်သတ်မှတ်ချက်နှင့် မှတ်ချက်ပေးရန်',
         feedbackSub: 'ဤဇာတ်လမ်းအကျဉ်းအပေါ် သင့်အမြင်ကို မျှဝေပါ',
         commentPlaceholder: 'သင့်မှတ်ချက် ရေးသားပါ...',
@@ -525,22 +785,27 @@
         drawerTitle: 'သိမ်းဆည်းထားသော စာရင်း (Watchlist)',
         drawerSubtitle: 'နောက်မှကြည့်ရန် မှတ်သားထားသော ရုပ်ရှင်များ',
         clearAll: 'အားလုံးဖျက်မည်',
-        emptyWatchlist: 'သိမ်းဆည်းထားသော ရုပ်ရှင် မရှိသေးပါ။ နှစ်သက်ရာ ရုပ်ရှင်ကတ်များမှ 🔖 ခလုတ်ကို နှိပ်၍ သိမ်းဆည်းနိုင်ပါသည်။',
+        emptyWatchlist: 'သိမ်းဆည်းထားသော ရုပ်ရှင် မရှိသေးပါ။',
         noResults: 'ရှာဖွေမှုနှင့် ကိုက်ညီသော ရုပ်ရှင် မတွေ့ရှိပါ။',
-        resetFilters: 'Filter အားလုံးပြန်ဖျက်မည်',
-        toastAdded: 'Watchlist ထဲသို့ ထည့်သွင်းပြီးပါပြီ',
+        resetFilters: 'Filter ပြန်ဖျက်မည်',
+        toastAdded: 'Watchlist ထဲ ထည့်ပြီးပါပြီ',
         toastRemoved: 'Watchlist မှ ဖယ်ရှားပြီးပါပြီ',
-        toastCleared: 'Watchlist အားလုံး ရှင်းလင်းပြီးပါပြီ',
-        toastComment: 'သင့်မှတ်ချက်ကို ထည့်သွင်းပြီးပါပြီ',
+        toastCleared: 'Watchlist ရှင်းလင်းပြီးပါပြီ',
+        toastComment: 'မှတ်ချက် တင်ပြီးပါပြီ',
         toastRated: 'အဆင့်သတ်မှတ်မှု မှတ်တမ်းတင်ပြီးပါပြီ',
+        vipRequired: '1M / 2M / 3M Key ဖြင့် Login ဝင်မှသာ ကြည့်ရှုနိုင်ပါမည်',
+        gateHeading: 'DunaRecap ဝင်ရောက်ရန် VIP Key ထည့်ပါ',
+        gateSubtitle: '၁ လ (30d)၊ ၂ လ (60d) သို့မဟုတ် ၃ လ (90d) Key ထည့်ပြီး Login နှိပ်မှသာ ဇာတ်လမ်းများ ကြည့်ရှုနိုင်မည်ဖြစ်သည်။',
+        gateKeyLabel: 'VIP Key ထည့်သွင်းရန် (1M / 2M / 3M)',
+        gateLoginBtn: 'Login',
       },
       en: {
-        tagline: 'Curated Movie Recaps & Cinema Insights',
+        tagline: 'Curated Movie Recaps & 1M/2M/3M Key Access',
         navHome: 'Home',
         navTrending: 'Trending Recaps',
         navGenres: 'Genres',
         navWatchlist: 'Watchlist',
-        searchPlaceholder: 'Search title, genre, or year...',
+        searchPlaceholder: 'Search title, genre, year...',
         langButton: 'မြန်မာ',
         featuredBadge: 'FEATURED SPOTLIGHT • EDITOR PICK',
         watchRecap: 'Watch Recap',
@@ -569,14 +834,19 @@
         drawerTitle: 'Saved Watchlist',
         drawerSubtitle: 'Your queued movie recaps',
         clearAll: 'Clear All',
-        emptyWatchlist: 'Your watchlist is empty. Click the bookmark button on any movie card to save it for later.',
+        emptyWatchlist: 'Your watchlist is empty.',
         noResults: 'No movie recaps match your current search or genre filter.',
         resetFilters: 'Reset Filters',
-        toastAdded: 'Added to your Watchlist',
+        toastAdded: 'Added to Watchlist',
         toastRemoved: 'Removed from Watchlist',
         toastCleared: 'Watchlist cleared',
         toastComment: 'Comment posted',
         toastRated: 'Rating saved',
+        vipRequired: 'Enter a valid 1M, 2M, or 3M key and click Login to enter',
+        gateHeading: 'DunaRecap VIP Key Login',
+        gateSubtitle: 'Enter a valid 1 Month (30d), 2 Months (60d), or 3 Months (90d) key and click Login to enter.',
+        gateKeyLabel: 'Subscription Key (1M / 2M / 3M)',
+        gateLoginBtn: 'Login',
       },
     };
 
@@ -591,12 +861,13 @@
       { id: 'Animation', en: 'Animation', my: 'အန်နီမေးရှင်း' },
     ];
 
-    // 14 Rich, Curated Movie Recap Entries
-    const MOVIES = [
+    // 12 Curated Movie Recaps
+    const INITIAL_MOVIES = [
       {
         id: 'dune-part-two',
         featured: true,
         trending: true,
+        isVip: false,
         titleEn: 'Dune: Part Two',
         titleMy: 'သဲကန္တာရကမ္ဘာ အပိုင်း (၂)',
         year: 2024,
@@ -607,66 +878,26 @@
         recapSeconds: 860,
         icon: '🏜️',
         gradient: 'from-amber-700/80 via-orange-950/90 to-[#0B0D12]',
-        accentColor: '#F59E0B',
-        synopsisEn:
-          'Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family, facing a choice between the love of his life and the fate of the known universe.',
-        synopsisMy:
-          'ပေါလ် အထရီးဒီးစ်သည် မိသားစုကို ဖျက်ဆီးခဲ့သူများအား လက်စားချေရန် ချာနီနှင့် ဖရီးမင်းလူမျိုးစုများနှင့် ပူးပေါင်းကာ ချစ်ရသူနှင့် စကြဝဠာတစ်ခုလုံး၏ ကံကြမ္မာကြား ခက်ခဲသော ရွေးချယ်မှုကို ရင်ဆိုင်ရပုံဖြစ်သည်။',
+        synopsisEn: 'Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.',
+        synopsisMy: 'ပေါလ် အထရီးဒီးစ်သည် မိသားစုကို ဖျက်ဆီးခဲ့သူများအား လက်စားချေရန် ချာနီနှင့် ဖရီးမင်းလူမျိုးစုများနှင့် ပူးပေါင်းတိုက်ပွဲဝင်ပုံဖြစ်သည်။',
         chapters: [
-          {
-            time: '00:00',
-            seconds: 0,
-            titleEn: 'Intro & Desert Ambush',
-            titleMy: 'နိဒါန်းနှင့် သဲကန္တာရတိုက်ပွဲ',
-            captionEn: 'Surviving the Harkonnen purge, Paul and Lady Jessica march deeper into the deep desert with Stilgar’s Fremen troop.',
-            captionMy: 'ဟာကိုနန်တို့၏ တိုက်ခိုက်မှုမှ လွတ်မြောက်လာပြီးနောက် ပေါလ်နှင့် လေဒီဂျက်စီကာတို့သည် ဖရီးမင်းစစ်သည်များနှင့်အတူ သဲကန္တာရအတွင်းပိုင်းသို့ ခရီးဆက်ကြသည်။',
-          },
-          {
-            time: '03:45',
-            seconds: 225,
-            titleEn: 'Riding Shai-Hulud',
-            titleMy: 'သဲပိုးကောင်ကြီး စီးနင်းခြင်း',
-            captionEn: 'Paul proves his worth as a true Fremen warrior by summoning and riding a colossal sandworm across the dunes.',
-            captionMy: 'ပေါလ်သည် ဧရာမသဲပိုးကောင်ကြီးကို ခေါ်ယူစီးနင်းပြခြင်းဖြင့် ဖရီးမင်းစစ်သည်တော်စစ်စစ်ဖြစ်ကြောင်း သက်သေပြနိုင်ခဲ့သည်။',
-          },
-          {
-            time: '08:50',
-            seconds: 530,
-            titleEn: 'Water of Life & Visions',
-            titleMy: 'အသက်ရေစင်နှင့် အနာဂတ်နိမိတ်',
-            captionEn: 'Drinking the lethal Water of Life unlocks Paul’s full prescience, revealing both victory and a devastating holy war.',
-            captionMy: 'အဆိပ်ပြင်းသော အသက်ရေစင်ကို သောက်သုံးပြီးနောက် ပေါလ်သည် အတိတ်နှင့် အနာဂတ်ကို အကြွင်းမဲ့ မြင်နိုင်စွမ်း ရရှိသွားသည်။',
-          },
-          {
-            time: '12:15',
-            seconds: 735,
-            titleEn: 'Ending Explained',
-            titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်',
-            captionEn: 'Paul defeats Feyd-Rautha, claims the Imperial throne, and orders the Fremen fleet to strike the Great Houses.',
-            captionMy: 'ပေါလ်သည် ဖေ့ဒ်-ရော့သာကို အနိုင်ယူပြီး အင်ပါယာထီးနန်းကို သိမ်းပိုက်ကာ မဟာမျိုးနွယ်စုများကို စစ်ကြေညာလိုက်သည်။',
-          },
+          { time: '00:00', seconds: 0, titleEn: 'Desert Ambush', titleMy: 'သဲကန္တာရတိုက်ပွဲ', captionEn: 'Paul and Lady Jessica march deeper into the desert with Stilgar’s Fremen.', captionMy: 'ပေါလ်နှင့် လေဒီဂျက်စီကာတို့ ဖရီးမင်းစစ်သည်များနှင့်အတူ သဲကန္တာရအတွင်းပိုင်းသို့ ခရီးဆက်ကြသည်။' },
+          { time: '03:45', seconds: 225, titleEn: 'Riding Shai-Hulud', titleMy: 'သဲပိုးကောင်ကြီး စီးနင်းခြင်း', captionEn: 'Paul summons and rides a giant sandworm across the dunes.', captionMy: 'ပေါလ်သည် ဧရာမသဲပိုးကောင်ကြီးကို ခေါ်ယူစီးနင်းပြခဲ့သည်။' },
+          { time: '08:50', seconds: 530, titleEn: 'Water of Life', titleMy: 'အသက်ရေစင်နှင့် နိမိတ်', captionEn: 'Drinking the Water of Life unlocks Paul’s prescience.', captionMy: 'အသက်ရေစင်ကို သောက်သုံးပြီးနောက် ပေါလ်သည် အနာဂတ်ကို မြင်နိုင်စွမ်း ရရှိသွားသည်။' },
+          { time: '12:15', seconds: 735, titleEn: 'Ending Explained', titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်', captionEn: 'Paul defeats Feyd-Rautha, claims the throne, and orders the Fremen strike.', captionMy: 'ပေါလ်သည် ဖေ့ဒ်-ရော့သာကို အနိုင်ယူပြီး ထီးနန်းကို သိမ်းပိုက်လိုက်သည်။' },
         ],
-        scriptEn: [
-          'Following the fall of House Atreides, Paul and his mother Lady Jessica take refuge among the Fremen of Arrakis. While Stilgar believes Paul is the prophesied messiah "Lisan al-Gaib," Paul initially insists on fighting beside the Fremen as an equal.',
-          'Together with Chani, Paul leads precision guerrilla raids on Harkonnen spice harvesters, crippling Baron Harkonnen’s exports. Meanwhile, Lady Jessica becomes the Fremen Reverend Mother, spreading prophecy across the southern tribes.',
-          'When the psychotic Feyd-Rautha arrives on Arrakis to wipe out the Fremen, Paul journeys south, drinks the Water of Life, and awakens his full ancestral memory—transforming from a reluctant survivor into a commanding Emperor.',
-        ],
-        scriptMy: [
-          'အထရီးဒီးစ်မျိုးနွယ်စု ကျဆုံးပြီးနောက် ပေါလ်နှင့် မိခင်ဖြစ်သူ လေဒီဂျက်စီကာတို့သည် အာရာကစ်ဂြိုဟ်ပေါ်ရှိ ဖရီးမင်းလူမျိုးစုများထံ ခိုလှုံခဲ့ကြသည်။ စတီးလ်ဂါက ပေါလ်အား ကြိုတင်ဟောကိန်းထုတ်ထားသည့် ကယ်တင်ရှင်အဖြစ် ယုံကြည်သော်လည်း ပေါလ်ကမူ သာမန်စစ်သည်တစ်ဦးအဖြစ်သာ တိုက်ပွဲဝင်လိုခဲ့သည်။',
-          'ချာနီနှင့်အတူ ပေါလ်သည် ဟာကိုနန်တို့၏ ဟင်းခတ်အမွှေးအကြိုင် တူးဖော်ရေးယာဉ်များကို ပြောက်ကျားစနစ်ဖြင့် တိုက်ခိုက်ဖျက်ဆီးနိုင်ခဲ့သည်။ တစ်ချိန်တည်းမှာပင် လေဒီဂျက်စီကာသည် ဖရီးမင်းတို့၏ ဘာသာရေးခေါင်းဆောင် ဖြစ်လာခဲ့သည်။',
-          'ရက်စက်ကြမ်းကြုတ်သော ဖေ့ဒ်-ရော့သာ ရောက်ရှိလာချိန်တွင် ပေါလ်သည် တောင်ပိုင်းသို့သွားရောက်ကာ အသက်ရေစင်ကို သောက်သုံးခဲ့ပြီး အနာဂတ်ကို အပြည့်အဝ မြင်နိုင်စွမ်းရရှိကာ ဧကရာဇ်တစ်ပါးအဖြစ် ပြောင်းလဲသွားတော့သည်။',
-        ],
-        endingEn:
-          'By challenging Emperor Shaddam IV and slaying Feyd-Rautha in single combat, Paul secures political legitimacy over the Imperium. However, embracing his messianic role fractures his bond with Chani, who refuses to bow to power and rides off into the desert alone—signaling that Paul’s triumph comes at the tragic cost of his humanity and love.',
-        endingMy:
-          'ဧကရာဇ် ရှဒမ် (၄) ကို စိန်ခေါ်ပြီး ဖေ့ဒ်-ရော့သာကို တစ်ဦးချင်းစီးချင်းထိုးပွဲတွင် အနိုင်ယူခြင်းဖြင့် ပေါလ်သည် အင်ပါယာထီးနန်းကို တရားဝင် ရယူနိုင်ခဲ့သည်။ သို့သော် ကယ်တင်ရှင်အာဏာရှင်အဖြစ် ခံယူလိုက်ခြင်းကြောင့် ချစ်ရသူ ချာနီနှင့် လမ်းခွဲရပြီး အောင်မြင်မှု၏ နောက်ကွယ်မှ ကြေကွဲဖွယ် အဖိုးအခကို ပြသထားသည်။',
-        cast: ['Timothée Chalamet', 'Zendaya', 'Rebecca Ferguson', 'Javier Bardem', 'Austin Butler'],
+        scriptEn: ['Paul and Lady Jessica take refuge among the Fremen on Arrakis.', 'Guerrilla raids cripple Harkonnen spice harvesters while prophecy spreads.', 'Paul drinks the Water of Life and rises as Emperor.'],
+        scriptMy: ['ပေါလ်နှင့် မိခင်ဖြစ်သူတို့သည် အာရာကစ်ဂြိုဟ်ပေါ်ရှိ ဖရီးမင်းလူမျိုးစုများထံ ခိုလှုံခဲ့ကြသည်။', 'ဟာကိုနန်တို့၏ ဟင်းခတ်အမွှေးအကြိုင် တူးဖော်မှုများကို ပြောက်ကျားစနစ်ဖြင့် တိုက်ခိုက်ခဲ့ကြသည်။', 'အသက်ရေစင်သောက်ပြီးနောက် ပေါလ်သည် ဧကရာဇ်တစ်ပါးအဖြစ် ပြောင်းလဲသွားသည်။'],
+        endingEn: 'Paul defeats Feyd-Rautha and challenges Emperor Shaddam IV, but his rise fractures his bond with Chani.',
+        endingMy: 'ပေါလ်သည် ထီးနန်းကို သိမ်းပိုက်နိုင်ခဲ့သော်လည်း ချစ်ရသူ ချာနီနှင့် လမ်းခွဲရသည့် ကြေကွဲဖွယ် အဖိုးအခကို ပြသထားသည်။',
+        cast: ['Timothée Chalamet', 'Zendaya', 'Rebecca Ferguson', 'Javier Bardem'],
         director: 'Denis Villeneuve',
       },
       {
         id: 'oppenheimer',
         featured: false,
         trending: true,
+        isVip: false,
         titleEn: 'Oppenheimer',
         titleMy: 'အော့ပန်ဟိုင်းမား',
         year: 2023,
@@ -677,66 +908,26 @@
         recapSeconds: 910,
         icon: '⚛️',
         gradient: 'from-orange-600/80 via-stone-900 to-[#0B0D12]',
-        accentColor: '#FB923C',
-        synopsisEn:
-          'The dramatic chronicle of physicist J. Robert Oppenheimer, his leadership of the Manhattan Project, and the political fallout that haunted him forever.',
-        synopsisMy:
-          'အဏုမြူဗုံးကို ဦးဆောင်တီထွင်ခဲ့သူ ရူပဗေဒပညာရှင် ဂျေ ရောဘတ် အော့ပန်ဟိုင်းမား၏ ဘဝခရီးနှင့် စစ်ပြီးခေတ် နိုင်ငံရေးထိုးနှက်ချက်များကို ရိုက်ကူးထားသော ဇာတ်ကားဖြစ်သည်။',
+        synopsisEn: 'Chronicle of physicist J. Robert Oppenheimer, the Manhattan Project, and his post-war security hearing.',
+        synopsisMy: 'အဏုမြူဗုံးကို ဦးဆောင်တီထွင်ခဲ့သူ ရူပဗေဒပညာရှင် အော့ပန်ဟိုင်းမား၏ ဘဝခရီးနှင့် နိုင်ငံရေးထိုးနှက်ချက်များ။',
         chapters: [
-          {
-            time: '00:00',
-            seconds: 0,
-            titleEn: 'Quantum Beginnings',
-            titleMy: 'ကွမ်တမ်ရူပဗေဒ အစ',
-            captionEn: 'Young Oppenheimer studies theoretical physics in Europe before bringing quantum mechanics to Berkeley.',
-            captionMy: 'လူငယ်ပညာရှင် အော့ပန်ဟိုင်းမားသည် ဥရောပတွင် သီအိုရီရူပဗေဒကို လေ့လာပြီး အမေရိကန်သို့ ပြန်လည်သယ်ဆောင်လာခဲ့သည်။',
-          },
-          {
-            time: '04:30',
-            seconds: 270,
-            titleEn: 'Los Alamos & Manhattan Project',
-            titleMy: 'လော့စ်အလာမို့စ် စီမံကိန်း',
-            captionEn: 'General Groves recruits Oppenheimer to build a secret desert town and race against Nazi scientists.',
-            captionMy: 'ဗိုလ်ချုပ်ဂရုဗ်စ်သည် အော့ပန်ဟိုင်းမားအား လျှို့ဝှက်သဲကန္တာရမြို့ငယ်တစ်ခု တည်ဆောက်ကာ မန်ဟက်တန်စီမံကိန်းကို ဦးဆောင်စေခဲ့သည်။',
-          },
-          {
-            time: '10:05',
-            seconds: 605,
-            titleEn: 'The Trinity Test',
-            titleMy: 'ထရီနီတီ စမ်းသပ်မှု',
-            captionEn: 'In July 1945, the first nuclear detonation illuminates the New Mexico desert in blinding silence.',
-            captionMy: '၁၉၄၅ ခုနှစ် ဇူလိုင်လတွင် ပထမဆုံး နျူကလီးယားစမ်းသပ်ဖောက်ခွဲမှုသည် နယူးမက္ကဆီကို သဲကန္တာရကို လင်းထိန်သွားစေခဲ့သည်။',
-          },
-          {
-            time: '13:10',
-            seconds: 790,
-            titleEn: 'Ending Explained',
-            titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်',
-            captionEn: 'Lewis Strauss’s scheme backfires, while Einstein’s warning echoes the chain reaction of global nuclear arms.',
-            captionMy: 'လူးဝစ်စထရောက်စ်၏ လျှို့ဝှက်ကြံစည်မှု ပေါ်ပေါက်သွားသော်လည်း အိုင်းစတိုင်းနှင့် ပြောခဲ့သည့် ကမ္ဘာဖျက်ကွင်းဆက်တုံ့ပြန်မှုက အမှန်တကယ် ဖြစ်လာခဲ့သည်။',
-          },
+          { time: '00:00', seconds: 0, titleEn: 'Quantum Beginnings', titleMy: 'ကွမ်တမ်ရူပဗေဒ အစ', captionEn: 'Oppenheimer builds theoretical physics in the US.', captionMy: 'အော့ပန်ဟိုင်းမားသည် အမေရိကန်တွင် သီအိုရီရူပဗေဒကို ဦးဆောင်ခဲ့သည်။' },
+          { time: '04:30', seconds: 270, titleEn: 'Los Alamos', titleMy: 'လော့စ်အလာမို့စ် စီမံကိန်း', captionEn: 'Leading the Manhattan Project in the New Mexico desert.', captionMy: 'မန်ဟက်တန်စီမံကိန်းကို ဦးဆောင်တည်ဆောက်ခဲ့သည်။' },
+          { time: '10:05', seconds: 605, titleEn: 'Trinity Test', titleMy: 'ထရီနီတီ စမ်းသပ်မှု', captionEn: 'First nuclear detonation lights up the desert.', captionMy: 'ပထမဆုံး နျူကလီးယားစမ်းသပ်မှု အောင်မြင်ခဲ့သည်။' },
+          { time: '13:10', seconds: 790, titleEn: 'Ending Explained', titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်', captionEn: 'Strauss’s scheme backfires while nuclear proliferation looms.', captionMy: 'စထရောက်စ်၏ ကြံစည်မှု ပေါ်ပေါက်ခဲ့သည်။' },
         ],
-        scriptEn: [
-          'Told across two interlocking timelines—Fission in color and Fusion in black-and-white—the film follows J. Robert Oppenheimer from brilliant academic to director of the Los Alamos Laboratory.',
-          'After the Trinity test succeeds and atomic bombs are dropped on Hiroshima and Nagasaki, Oppenheimer’s initial triumph turns into deep moral dread as he advocates for international nuclear arms control.',
-          'Years later, Atomic Energy Commission chairman Lewis Strauss orchestrates a closed-door security clearance hearing to ruin Oppenheimer’s reputation, only for Strauss’s own Senate confirmation to collapse when his manipulation is exposed.',
-        ],
-        scriptMy: [
-          'အရောင်နှင့် အဖြူအမည်း အချိန်ကာလနှစ်ခုကို ယှဉ်တွဲပြသထားပြီး အော့ပန်ဟိုင်းမား၏ တက္ကသိုလ်ဆရာဘဝမှ လော့စ်အလာမို့စ် ဓာတ်ခွဲခန်းညွှန်ကြားရေးမှူး ဖြစ်လာပုံကို တင်ဆက်ထားသည်။',
-          'ထရီနီတီစမ်းသပ်မှု အောင်မြင်ပြီး ဟီရိုရှီးမားနှင့် နာဂါဆာကီမြို့များပေါ် ဗုံးကြဲပြီးနောက် အော့ပန်ဟိုင်းမားသည် နျူကလီးယားလက်နက် ထိန်းချုပ်ရေးအတွက် တောင်းဆိုလာခဲ့သည်။',
-          'နောက်ပိုင်းတွင် လူးဝစ်စထရောက်စ်က အော့ပန်ဟိုင်းမား၏ လုံခြုံရေးခွင့်ပြုချက်ကို ရုပ်သိမ်းရန် ကြိုးပမ်းခဲ့သော်လည်း နောက်ဆုံးတွင် စထရောက်စ်၏ လုပ်ရပ်များ ဘူးပေါ်သလို ပေါ်သွားခဲ့သည်။',
-        ],
-        endingEn:
-          'The final flashback reveals the conversation by the pond between Oppenheimer and Albert Einstein: Oppenheimer was not worried that the Trinity test would physically ignite the atmosphere, but that building the bomb had triggered a political chain reaction that would inevitably lead to global nuclear proliferation.',
-        endingMy:
-          'နောက်ဆုံးပြကွက်တွင် အိုင်းစတိုင်းနှင့် ရေကန်ဘေး၌ ပြောခဲ့သော စကားဝိုင်းကို ပြန်လည်ဖော်ပြထားသည်။ အော့ပန်ဟိုင်းမား စိုးရိမ်ခဲ့သည်မှာ လေထုမီးလောင်သွားမည်ကို မဟုတ်ဘဲ ကမ္ဘာတစ်ဝန်း နျူကလီးယားလက်နက်ပြိုင်ဆိုင်မှု ကွင်းဆက်ကြီး စတင်သွားမည်ကို ဖြစ်ကြောင်း ဖော်ပြထားသည်။',
-        cast: ['Cillian Murphy', 'Emily Blunt', 'Matt Damon', 'Robert Downey Jr.', 'Florence Pugh'],
+        scriptEn: ['Oppenheimer leads Los Alamos to develop the atomic bomb.', 'Moral dread follows as global nuclear arms race begins.', 'Political hearings target his clearance before backfiring on Strauss.'],
+        scriptMy: ['လော့စ်အလာမို့စ် စီမံကိန်းကို ဦးဆောင်ခဲ့သည်။', 'ကမ္ဘာလုံးဆိုင်ရာ နျူကလီးယားလက်နက်ပြိုင်ဆိုင်မှုကို စိုးရိမ်လာခဲ့သည်။', 'နောက်ဆုံးတွင် လျှို့ဝှက်ကြံစည်မှုများ ပေါ်ပေါက်ခဲ့သည်။'],
+        endingEn: 'The final scene with Einstein highlights the chain reaction triggered by atomic weapons.',
+        endingMy: 'အိုင်းစတိုင်းနှင့် ပြောခဲ့သော စကားဝိုင်းက ဇာတ်လမ်း၏ အဓိကအဓိပ္ပာယ်ကို ဖော်ပြသည်။',
+        cast: ['Cillian Murphy', 'Emily Blunt', 'Matt Damon', 'Robert Downey Jr.'],
         director: 'Christopher Nolan',
       },
       {
         id: 'interstellar',
         featured: false,
         trending: true,
+        isVip: true,
         titleEn: 'Interstellar',
         titleMy: 'ကြယ်တာရာကြားခရီးစဉ်',
         year: 2014,
@@ -747,66 +938,26 @@
         recapSeconds: 830,
         icon: '🪐',
         gradient: 'from-sky-700/80 via-slate-900 to-[#0B0D12]',
-        accentColor: '#38BDF8',
-        synopsisEn:
-          'A team of explorers travels through a wormhole near Saturn in a desperate bid to ensure humanity’s survival as Earth turns uninhabitable.',
-        synopsisMy:
-          'ကမ္ဘာမြေ ပျက်စီးလုနီးပါးဖြစ်နေချိန်တွင် လူသားမျိုးနွယ် ဆက်လက်ရှင်သန်နိုင်မည့် ဂြိုဟ်သစ်ရှာဖွေရန် စနေဂြိုဟ်အနီးရှိ အာကာသတွင်းပေါက်မှတစ်ဆင့် စွန့်စားခရီးထွက်ကြပုံဖြစ်သည်။',
+        synopsisEn: 'Explorers travel through a wormhole near Saturn to find a new home for humanity.',
+        synopsisMy: 'ကမ္ဘာမြေ ပျက်စီးလုနီးပါးချိန်တွင် လူသားများ နေထိုင်နိုင်မည့် ဂြိုဟ်သစ်ရှာဖွေရန် အာကာသတွင်းပေါက်မှတစ်ဆင့် ခရီးထွက်ကြပုံ။',
         chapters: [
-          {
-            time: '00:00',
-            seconds: 0,
-            titleEn: 'Dust Bowl Earth & NASA Coordinates',
-            titleMy: 'ဖုန်မုန်တိုင်းကမ္ဘာနှင့် လျှို့ဝှက်သင်္ကေတ',
-            captionEn: 'Former pilot Cooper decodes gravitational anomalies in his daughter Murph’s bedroom leading to secret NASA.',
-            captionMy: 'လေယာဉ်မှူးဟောင်း ကူးပါးသည် သမီးဖြစ်သူ မာ့ဖ်၏ အခန်းအတွင်းမှ ဆွဲငင်အားသင်္ကေတများကို ဖော်ထုတ်ပြီး လျှို့ဝှက် NASA စခန်းသို့ ရောက်ရှိသွားသည်။',
-          },
-          {
-            time: '04:10',
-            seconds: 250,
-            titleEn: 'Miller’s Water Planet',
-            titleMy: 'အချိန်ကွာဟသော ရေဂြိုဟ်',
-            captionEn: 'Near Gargantua, one hour equals seven years on Earth, and a towering tidal wave strikes the crew.',
-            captionMy: 'တွင်းနက်ကြီးအနီးရှိ ဂြိုဟ်ပေါ်တွင် တစ်နာရီကြာတိုင်း ကမ္ဘာပေါ်၌ ၇ နှစ်ကုန်ဆုံးသွားပြီး ဧရာမလှိုင်းလုံးကြီးများနှင့် ရင်ဆိုင်ရသည်။',
-          },
-          {
-            time: '09:15',
-            seconds: 555,
-            titleEn: 'The Tesseract Inside Gargantua',
-            titleMy: 'တွင်းနက်အတွင်းမှ အချိန်စက်ဝန်း',
-            captionEn: 'Detaching into the black hole, Cooper enters a five-dimensional tesseract constructed by future humans.',
-            captionMy: 'တွင်းနက်ကြီးအတွင်းသို့ ခုန်ဆင်းလိုက်သော ကူးပါးသည် အနာဂတ်လူသားများ ဖန်တီးထားသည့် ငါးဖက်မြင် အချိန်အခန်းထဲသို့ ရောက်ရှိသွားသည်။',
-          },
-          {
-            time: '12:00',
-            seconds: 720,
-            titleEn: 'Ending Explained',
-            titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်',
-            captionEn: 'Cooper transmits quantum data via Murph’s wristwatch, saving humanity before setting out to find Brand.',
-            captionMy: 'ကူးပါးသည် မာ့ဖ်၏ လက်ပတ်နာရီမှတစ်ဆင့် ကွမ်တမ်အချက်အလက်များ ပေးပို့ကာ လူသားမျိုးနွယ်ကို ကယ်တင်နိုင်ခဲ့သည်။',
-          },
+          { time: '00:00', seconds: 0, titleEn: 'NASA Coordinates', titleMy: 'လျှို့ဝှက်သင်္ကေတ', captionEn: 'Cooper decodes gravity signals in Murph’s room.', captionMy: 'ကူးပါးသည် မာ့ဖ်၏ အခန်းမှ ဆွဲငင်အားသင်္ကေတကို ဖော်ထုတ်ခဲ့သည်။' },
+          { time: '04:10', seconds: 250, titleEn: 'Miller’s Planet', titleMy: 'အချိန်ကွာဟသော ရေဂြိုဟ်', captionEn: 'One hour equals seven years on Earth.', captionMy: 'ဤဂြိုဟ်ပေါ်တွင် တစ်နာရီကြာတိုင်း ကမ္ဘာပေါ်၌ ၇ နှစ်ကြာသည်။' },
+          { time: '09:15', seconds: 555, titleEn: 'The Tesseract', titleMy: 'အချိန်စက်ဝန်း', captionEn: 'Cooper enters a 5D tesseract inside Gargantua.', captionMy: 'တွင်းနက်အတွင်း ငါးဖက်မြင် အချိန်အခန်းထဲ ရောက်သွားသည်။' },
+          { time: '12:00', seconds: 720, titleEn: 'Ending Explained', titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်', captionEn: 'Quantum data via Murph’s watch saves humanity.', captionMy: 'လက်ပတ်နာရီမှတစ်ဆင့် အချက်အလက်ပို့ကာ ကမ္ဘာကို ကယ်တင်ခဲ့သည်။' },
         ],
-        scriptEn: [
-          'In a blighted future, Cooper leaves his children Murph and Tom behind to pilot the Endurance through a wormhole toward three candidate worlds orbiting the supermassive black hole Gargantua.',
-          'After tragic losses on Miller’s planet and Dr. Mann’s betrayal on the ice world, Cooper sacrifices himself into Gargantua so Dr. Amelia Brand can reach Edmunds’ habitable planet.',
-          'Inside the tesseract, Cooper realizes he was Murph’s "ghost" all along, encoding black hole singularity data into the second hand of her watch.',
-        ],
-        scriptMy: [
-          'သီးနှံများ ပျက်စီးနေသော အနာဂတ်ကမ္ဘာတွင် ကူးပါးသည် သားသမီးများကို ထားရစ်ခဲ့ပြီး လူသားများ နေထိုင်နိုင်မည့် ဂြိုဟ်သစ်ရှာဖွေရန် အာကာသခရီး ထွက်ခွာခဲ့သည်။',
-          'ရေဂြိုဟ်ပေါ်မှ ဆုံးရှုံးမှုနှင့် ဒေါက်တာမန်း၏ သစ္စာဖောက်မှုတို့ကြောင့် အခက်အခဲများစွာ ကြုံတွေ့ရပြီးနောက် ကူးပါးသည် ဘရန်းဒ် လွတ်မြောက်စေရန် တွင်းနက်ကြီးထဲသို့ မိမိကိုယ်ကို စတေးခဲ့သည်။',
-          'တွင်းနက်အတွင်းရှိ အချိန်ခန်းထဲတွင် မာ့ဖ်ငယ်စဉ်က ကြုံခဲ့ရသော သရဲဆိုသည်မှာ မိမိကိုယ်တိုင်ဖြစ်ကြောင်း သိရှိသွားပြီး နာရီလက်တံမှတစ်ဆင့် အချက်အလက်များ ပေးပို့နိုင်ခဲ့သည်။',
-        ],
-        endingEn:
-          'Murph solves the gravity equation, enabling massive space habitats like Cooper Station to lift humanity off Earth. Cooper awakens decades later at age 124, reunites briefly with elderly Murph, and steals a spacecraft to join Amelia Brand on Edmunds’ world.',
-        endingMy:
-          'မာ့ဖ်သည် ဆွဲငင်အားညီမျှခြင်းကို ဖြေရှင်းနိုင်ခဲ့ပြီး လူသားအားလုံး အာကာသစခန်းများသို့ ပြောင်းရွှေ့နိုင်ခဲ့သည်။ ကူးပါးသည် အသက်ကြီးနေပြီဖြစ်သော သမီးဖြစ်သူနှင့် ပြန်လည်တွေ့ဆုံပြီးနောက် ဘရန်းဒ်ရှိရာ ဂြိုဟ်သစ်ဆီသို့ ထွက်ခွာသွားသည်။',
-        cast: ['Matthew McConaughey', 'Anne Hathaway', 'Jessica Chastain', 'Michael Caine', 'Matt Damon'],
+        scriptEn: ['Cooper pilots the Endurance through a wormhole.', 'Time dilation and harsh worlds test the crew.', 'Cooper sends quantum data to Murph from inside the black hole.'],
+        scriptMy: ['ကူးပါးသည် ဂြိုဟ်သစ်ရှာရန် အာကာသခရီး ထွက်ခဲ့သည်။', 'အချိန်ကွာဟမှုနှင့် အခက်အခဲများစွာ ကြုံတွေ့ရသည်။', 'တွင်းနက်ထဲမှ မာ့ဖ်ထံ အချက်အလက်များ ပို့နိုင်ခဲ့သည်။'],
+        endingEn: 'Murph solves gravity to evacuate humanity, and Cooper reunites with her before heading to Brand.',
+        endingMy: 'မာ့ဖ်က ညီမျှခြင်းကို ဖြေရှင်းနိုင်ခဲ့ပြီး ကူးပါးသည် ဘရန်းဒ်ရှိရာသို့ ထွက်ခွာသွားသည်။',
+        cast: ['Matthew McConaughey', 'Anne Hathaway', 'Jessica Chastain'],
         director: 'Christopher Nolan',
       },
       {
         id: 'parasite',
         featured: false,
         trending: true,
+        isVip: true,
         titleEn: 'Parasite',
         titleMy: 'ကပ်ပါးကောင်',
         year: 2019,
@@ -817,66 +968,26 @@
         recapSeconds: 705,
         icon: '🍑',
         gradient: 'from-emerald-800/80 via-zinc-900 to-[#0B0D12]',
-        accentColor: '#34D399',
-        synopsisEn:
-          'Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.',
-        synopsisMy:
-          'ဆင်းရဲနွမ်းပါးသော ကင်မ်မိသားစုသည် ချမ်းသာကြွယ်ဝသော ပတ်ခ်မိသားစုထံ တစ်ဦးပြီးတစ်ဦး ဟန်ဆောင်ဝင်ရောက် အလုပ်လုပ်ကိုင်ရာမှ မထင်မှတ်ထားသော ဖြစ်ရပ်ဆိုးများ ဖြစ်ပွားပုံဖြစ်သည်။',
+        synopsisEn: 'A poor family infiltrates a wealthy household with unforeseen consequences.',
+        synopsisMy: 'ဆင်းရဲသော ကင်မ်မိသားစု သူဌေးအိမ်ကြီးထဲ ဟန်ဆောင်ဝင်ရောက်ရာမှ ဖြစ်ရပ်ဆိုးများ ကြုံတွေ့ပုံ။',
         chapters: [
-          {
-            time: '00:00',
-            seconds: 0,
-            titleEn: 'The Semi-Basement & First Tutor Job',
-            titleMy: 'မြေအောက်ခန်းဘဝနှင့် ပထမဆုံးအလုပ်',
-            captionEn: 'Ki-woo forges university credentials to become English tutor for the wealthy Park family’s daughter.',
-            captionMy: 'ကီဝူးသည် တက္ကသိုလ်လက်မှတ်အတုပြုလုပ်ပြီး သူဌေးပတ်ခ်မိသားစု၏ သမီးဖြစ်သူအတွက် အင်္ဂလိပ်စာကျူရှင်ဆရာ ဝင်လုပ်ခဲ့သည်။',
-          },
-          {
-            time: '03:30',
-            seconds: 210,
-            titleEn: 'Infiltrating the Mansion',
-            titleMy: 'စံအိမ်ကြီးအတွင်း နေရာယူခြင်း',
-            captionEn: 'One by one, the Kim family schemes to replace the Parks’ art therapist, chauffeur, and housekeeper.',
-            captionMy: 'ကင်မ်မိသားစုဝင်များသည် ပန်းချီဆရာမ၊ ကားဒရိုင်ဘာနှင့် အိမ်တော်ထိန်းနေရာများကို အကွက်ကျကျ အစားထိုး ဝင်ရောက်ခဲ့ကြသည်။',
-          },
-          {
-            time: '07:45',
-            seconds: 465,
-            titleEn: 'The Secret Bunker & Rainstorm',
-            titleMy: 'လျှို့ဝှက်မြေအောက်ခန်းနှင့် မိုးကြီးည',
-            captionEn: 'A rainy night reveals the former housekeeper’s husband living in a hidden bunker beneath the mansion.',
-            captionMy: 'မိုးသည်းထန်သောညတစ်ညတွင် အိမ်တော်ထိန်းဟောင်း၏ ခင်ပွန်းဖြစ်သူ စံအိမ်အောက်ရှိ လျှို့ဝှက်မြေအောက်ခန်း၌ ပုန်းအောင်းနေသည်ကို တွေ့ရှိသွားသည်။',
-          },
-          {
-            time: '10:15',
-            seconds: 615,
-            titleEn: 'Ending Explained',
-            titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်',
-            captionEn: 'Tragedy erupts at the garden party, leaving Ki-taek trapped in the bunker and Ki-woo dreaming of buying the house.',
-            captionMy: 'မွေးနေ့ပါတီပွဲတွင် သွေးထွက်သံယိုမှုများ ဖြစ်ပွားပြီး ကီထက်သည် မြေအောက်ခန်းထဲ၌ ပိတ်မိသွားကာ ကီဝူးက အိမ်ကြီးကို ဝယ်ယူရန် စိတ်ကူးယဉ်ကျန်ရစ်ခဲ့သည်။',
-          },
+          { time: '00:00', seconds: 0, titleEn: 'Tutor Job', titleMy: 'ပထမဆုံးအလုပ်', captionEn: 'Ki-woo becomes English tutor for the Park family.', captionMy: 'ကီဝူးသည် သူဌေးပတ်ခ်မိသားစုထံ ကျူရှင်ဆရာ ဝင်လုပ်ခဲ့သည်။' },
+          { time: '03:30', seconds: 210, titleEn: 'Infiltration', titleMy: 'စံအိမ်ထဲ နေရာယူခြင်း', captionEn: 'Family members replace staff one by one.', captionMy: 'မိသားစုဝင်များ အလုပ်နေရာများကို အစားထိုးယူခဲ့ကြသည်။' },
+          { time: '07:45', seconds: 465, titleEn: 'Secret Bunker', titleMy: 'လျှို့ဝှက်မြေအောက်ခန်း', captionEn: 'A storm uncovers a hidden bunker beneath the house.', captionMy: 'မိုးကြီးညတွင် လျှို့ဝှက်မြေအောက်ခန်းကို တွေ့ရှိသွားသည်။' },
+          { time: '10:15', seconds: 615, titleEn: 'Ending Explained', titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်', captionEn: 'Chaos erupts at the garden party and Ki-taek hides in the bunker.', captionMy: 'ပါတီပွဲတွင် ဖြစ်ရပ်ဆိုး ဖြစ်ပြီး ကီထက် မြေအောက်ခန်းထဲ ပိတ်မိသွားသည်။' },
         ],
-        scriptEn: [
-          'Living in a cramped semi-basement apartment in Seoul, the unemployed Kim family seizes an opportunity when Ki-woo lands a tutoring job at the architectural mansion of Mr. and Mrs. Park.',
-          'Using clever con artistry, Ki-woo gets his sister Ki-jung hired as an art therapist, his father Ki-taek as driver, and his mother Chung-sook as housekeeper.',
-          'While the Parks go camping, the Kims revel in the mansion until former housekeeper Moon-gwang returns and exposes a secret underground bunker housing her debt-ridden husband Geun-sae.',
-        ],
-        scriptMy: [
-          'ဆိုးလ်မြို့ရှိ မြေအောက်ခန်းငယ်လေးတွင် နေထိုင်သော ကင်မ်မိသားစုသည် သူဌေးပတ်ခ်မိသားစု၏ စံအိမ်ကြီးထဲသို့ တစ်ဦးပြီးတစ်ဦး လှည့်ဖျားဝင်ရောက် အလုပ်လုပ်ခဲ့ကြသည်။',
-          'ပတ်ခ်မိသားစု စခန်းချခရီးထွက်သွားချိန်တွင် ကင်မ်မိသားစုက အိမ်ကြီးထဲ၌ ပျော်ပါးနေစဉ် အိမ်တော်ထိန်းဟောင်း ပြန်ရောက်လာပြီး မြေအောက်လျှို့ဝှက်ခန်းအကြောင်း ပေါ်ပေါက်သွားသည်။',
-          'ရေကြီးမှုကြောင့် ကင်မ်မိသားစု၏ အိမ်ခန်း ရေမြုပ်သွားပြီးနောက် နောက်တစ်နေ့ မွေးနေ့ပါတီပွဲတွင် မထင်မှတ်ထားသော ကြေကွဲဖွယ် ဖြစ်ရပ်ကြီး ဖြစ်ပွားတော့သည်။',
-        ],
-        endingEn:
-          'After the chaotic birthday party violence, Ki-taek hides inside the mansion’s secret bunker to evade arrest, sending Morse code messages via the hallway lights. Ki-woo decodes the signal and writes a letter vowing to earn enough money to buy the house and free his father—though the bleak winter shot reminds us how nearly impossible climbing the class ladder remains.',
-        endingMy:
-          'မွေးနေ့ပါတီပွဲ အရေးအခင်းအပြီးတွင် ဖခင်ဖြစ်သူ ကီထက်သည် ရဲဖမ်းမမိစေရန် စံအိမ်အောက်ခန်းထဲ၌ ပုန်းအောင်းနေပြီး မီးခလုတ်ဖြင့် Morse ကုဒ်သင်္ကေတ ပေးပို့ခဲ့သည်။ ကီဝူးက ထိုသင်္ကေတကို နားလည်သွားပြီး ငွေရှာကာ ထိုအိမ်ကြီးကို ဝယ်ယူ၍ ဖခင်ကို ကယ်တင်မည်ဟု ကတိပြုခဲ့သော်လည်း လက်တွေ့ဘဝတွင် အလွန်ခက်ခဲနေကြောင်း ပြသထားသည်။',
-        cast: ['Song Kang-ho', 'Lee Sun-kyun', 'Cho Yeo-jeong', 'Choi Woo-shik', 'Park So-dam'],
+        scriptEn: ['The Kim clan schemes their way into the Park mansion.', 'The former housekeeper’s husband is discovered in a secret bunker.', 'Tragedy strikes during a birthday celebration.'],
+        scriptMy: ['ကင်မ်မိသားစု စံအိမ်ထဲ ဝင်ရောက်လုပ်ကိုင်ခဲ့ကြသည်။', 'အိမ်အောက်ရှိ လျှို့ဝှက်ခန်းအကြောင်း ပေါ်ပေါက်သွားသည်။', 'မွေးနေ့ပွဲတွင် မထင်မှတ်ထားသော ဖြစ်ရပ် ဖြစ်ပွားသည်။'],
+        endingEn: 'Ki-taek communicates via Morse light from the bunker while Ki-woo vows to buy the house.',
+        endingMy: 'ကီထက်သည် မီးခလုတ်ဖြင့် Morse ကုဒ်ပို့ကာ ကီဝူးက အိမ်ဝယ်ရန် ကြိုးစားသည်။',
+        cast: ['Song Kang-ho', 'Lee Sun-kyun', 'Choi Woo-shik', 'Park So-dam'],
         director: 'Bong Joon-ho',
       },
       {
         id: 'john-wick-4',
         featured: false,
         trending: true,
+        isVip: true,
         titleEn: 'John Wick: Chapter 4',
         titleMy: 'ဂျွန်ဝစ် အခန်း (၄)',
         year: 2023,
@@ -887,66 +998,26 @@
         recapSeconds: 750,
         icon: '⚔️',
         gradient: 'from-rose-800/80 via-purple-950 to-[#0B0D12]',
-        accentColor: '#F43F5E',
-        synopsisEn:
-          'John Wick uncovers a path to defeating the High Table, but before he can earn his freedom, he must face off against a ruthless new enemy across the globe.',
-        synopsisMy:
-          'ဂျွန်ဝစ်သည် ဟိုင်းတေဘယ်လ်အဖွဲ့ချုပ်ထံမှ လွတ်မြောက်ခွင့်ရရန် ကမ္ဘာတစ်ဝန်းရှိ ရန်သူများနှင့် ရင်ဆိုင်ပြီး နောက်ဆုံးစီးချင်းထိုးပွဲကို ဆင်နွှဲရပုံဖြစ်သည်။',
+        synopsisEn: 'John Wick fights enemies worldwide to earn freedom from the High Table.',
+        synopsisMy: 'ဟိုင်းတေဘယ်လ်ထံမှ လွတ်မြောက်ရန် ဂျွန်ဝစ်၏ နောက်ဆုံးစီးချင်းထိုးပွဲ။',
         chapters: [
-          {
-            time: '00:00',
-            seconds: 0,
-            titleEn: 'Desert Vengeance & Osaka Continental',
-            titleMy: 'သဲကန္တာရလက်စားချေမှုနှင့် အိုဆာကာဟိုတယ်',
-            captionEn: 'John eliminates the Elder, prompting the Marquis to deploy blind assassin Caine to the Osaka Continental.',
-            captionMy: 'ဂျွန်ဝစ်သည် အကြီးအကဲကို သုတ်သင်လိုက်သဖြင့် မားကွစ်က မျက်မမြင်လုပ်ကြံရေးသမား ကိန်းကို စေလွှတ်တိုက်ခိုက်စေခဲ့သည်။',
-          },
-          {
-            time: '04:40',
-            seconds: 280,
-            titleEn: 'Berlin Nightclub & Ruska Roma',
-            titleMy: 'ဘာလင်ကလပ်နှင့် မိသားစုပြန်လည်လက်ခံမှု',
-            captionEn: 'To challenge the Marquis to a formal duel, John must regain his Ruska Roma crest in Berlin.',
-            captionMy: 'မားကွစ်ကို တရားဝင်စီးချင်းထိုးရန် စိန်ခေါ်နိုင်ဖို့ ဂျွန်ဝစ်သည် ဘာလင်မြို့၌ ရပ်စ်ကာရိုးမား မျိုးနွယ်စုဝင်အဖြစ် ပြန်လည်ရယူခဲ့သည်။',
-          },
-          {
-            time: '08:30',
-            seconds: 510,
-            titleEn: 'Arc de Triomphe & Sacré-Cœur Steps',
-            titleMy: 'ပါရီမြို့တိုက်ပွဲနှင့် လှေကားထစ် ၂၂၂ ထစ်',
-            captionEn: 'With a massive bounty on his head, John fights through Paris traffic and ascends 222 steps before sunrise.',
-            captionMy: 'ဆုငွေများစွာ ထုတ်ခံထားရသော ဂျွန်ဝစ်သည် ပါရီမြို့လယ်နှင့် လှေကားထစ် ၂၂၂ ထစ်ကို ဖြတ်ကျော်တိုက်ခိုက်ခဲ့သည်။',
-          },
-          {
-            time: '11:00',
-            seconds: 660,
-            titleEn: 'Ending Explained',
-            titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်',
-            captionEn: 'John holds his final bullet to outsmart the Marquis, winning freedom for himself and Caine.',
-            captionMy: 'ဂျွန်ဝစ်သည် နောက်ဆုံးကျည်ဆန်ကို ချန်လှပ်ထားပြီး မားကွစ်ကို အနိုင်ယူကာ မိမိနှင့် ကိန်းတို့၏ လွတ်မြောက်ခွင့်ကို ရယူနိုင်ခဲ့သည်။',
-          },
+          { time: '00:00', seconds: 0, titleEn: 'Osaka Continental', titleMy: 'အိုဆာကာတိုက်ပွဲ', captionEn: 'Caine is sent after John at the Osaka Continental.', captionMy: 'ကိန်းကို စေလွှတ်ပြီး ဂျွန်ဝစ်ကို လိုက်လံတိုက်ခိုက်စေသည်။' },
+          { time: '04:40', seconds: 280, titleEn: 'Berlin Duel Setup', titleMy: 'စီးချင်းထိုးပွဲ စိန်ခေါ်မှု', captionEn: 'John regains his clan status to duel the Marquis.', captionMy: 'မားကွစ်ကို စီးချင်းထိုးရန် ဂျွန်ဝစ် ပြန်လည်ပြင်ဆင်ခဲ့သည်။' },
+          { time: '08:30', seconds: 510, titleEn: 'Paris Steps', titleMy: 'လှေကားထစ် ၂၂၂ ထစ်', captionEn: 'Battling through Paris to reach Sacré-Cœur before sunrise.', captionMy: 'ပါရီမြို့လယ်နှင့် လှေကားထစ်များကို ဖြတ်ကျော်ခဲ့သည်။' },
+          { time: '11:00', seconds: 660, titleEn: 'Ending Explained', titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်', captionEn: 'John saves his third bullet to defeat the Marquis.', captionMy: 'တတိယကျည်ဆန်ဖြင့် မားကွစ်ကို အနိုင်ယူပြီး လွတ်မြောက်ခဲ့သည်။' },
         ],
-        scriptEn: [
-          'Determined to escape the High Table’s endless bounty, John Wick allies with Winston and the Bowery King to invoke an ancient High Table duel against the arrogant Marquis Vincent de Gramont.',
-          'The Marquis nominates John’s old friend Caine to fight in his place, forcing two reluctant legends to face each other at Sacré-Cœur in Paris at dawn.',
-          'After surviving an all-night gauntlet through Paris, John arrives just in time for the pistol duel.',
-        ],
-        scriptMy: [
-          'ဟိုင်းတေဘယ်လ်၏ လိုက်လံသတ်ဖြတ်မှုများမှ အပြီးတိုင်လွတ်မြောက်ရန် ဂျွန်ဝစ်သည် ဝင်စတန်၏ အကြံပေးချက်ဖြင့် မားကွစ်ကို ရှေးဟောင်းစီးချင်းထိုးပွဲ စိန်ခေါ်ခဲ့သည်။',
-          'မားကွစ်က ဂျွန်ဝစ်၏ မိတ်ဆွေဟောင်း ကိန်းကို ကိုယ်စားလှယ်အဖြစ် ရွေးချယ်လိုက်သဖြင့် သူငယ်ချင်းနှစ်ဦး မလွှဲမရှောင်သာ ရင်ဆိုင်ရတော့သည်။',
-          'ပါရီမြို့တစ်ခွင် တစ်ညလုံး တိုက်ခိုက်ဖြတ်ကျော်ပြီးနောက် အာရုဏ်တက်ချိန်တွင် စီးချင်းထိုးပွဲ စတင်ခဲ့သည်။',
-        ],
-        endingEn:
-          'During the third round of the duel, Caine shoots John, prompting the cocky Marquis to step in to deliver the coup de grâce himself—forgetting that John had not yet fired his third round. John shoots the Marquis dead, freeing both himself and Caine from the High Table before collapsing peacefully on the steps.',
-        endingMy:
-          'တတိယအကျော့ ပစ်ခတ်မှုတွင် ကိန်း၏ ကျည်ဆန်ထိမှန်ပြီး ဂျွန်ဝစ် လဲကျသွားချိန် မားကွစ်က ကိုယ်တိုင်အဆုံးသတ်ရန် ရှေ့ထွက်လာခဲ့သည်။ သို့သော် ဂျွန်ဝစ်သည် မိမိ၏ တတိယကျည်ဆန်ကို မပစ်ရသေးဘဲ သိမ်းထားခဲ့သဖြင့် မားကွစ်ကို ပစ်သတ်နိုင်ခဲ့ပြီး ဟိုင်းတေဘယ်လ်ထံမှ အပြီးတိုင် လွတ်မြောက်သွားခဲ့သည်။',
-        cast: ['Keanu Reeves', 'Donnie Yen', 'Bill Skarsgård', 'Laurence Fishburne', 'Hiroyuki Sanada'],
+        scriptEn: ['John invokes a formal duel against the Marquis.', 'Caine fights in place of the Marquis at dawn.', 'John outsmarts the Marquis in the final round.'],
+        scriptMy: ['မားကွစ်ကို စီးချင်းထိုးပွဲ စိန်ခေါ်ခဲ့သည်။', 'ကိန်းက မားကွစ်ကိုယ်စား ယှဉ်ပြိုင်ရသည်။', 'နောက်ဆုံးအကျော့တွင် ဂျွန်ဝစ်က အနိုင်ယူခဲ့သည်။'],
+        endingEn: 'John shoots the Marquis with his held bullet, securing freedom for himself and Caine.',
+        endingMy: 'ဂျွန်ဝစ်သည် နောက်ဆုံးကျည်ဆန်ဖြင့် မားကွစ်ကို အနိုင်ယူပြီး လွတ်မြောက်သွားသည်။',
+        cast: ['Keanu Reeves', 'Donnie Yen', 'Bill Skarsgård'],
         director: 'Chad Stahelski',
       },
       {
         id: 'spider-verse',
         featured: false,
         trending: false,
+        isVip: true,
         titleEn: 'Spider-Man: Across the Spider-Verse',
         titleMy: 'ပင့်ကူလူသား စကြဝဠာခရီးစဉ်',
         year: 2023,
@@ -957,66 +1028,26 @@
         recapSeconds: 735,
         icon: '🕸️',
         gradient: 'from-fuchsia-700/80 via-indigo-950 to-[#0B0D12]',
-        accentColor: '#E879F9',
-        synopsisEn:
-          'Miles Morales catapults across the Multiverse, where he encounters a team of Spider-People charged with protecting its very existence.',
-        synopsisMy:
-          'မိုင်းလ်စ် မိုရာလက်စ်သည် စကြဝဠာပေါင်းစုံသို့ ဖြတ်သန်းရင်း ပင့်ကူလူသားအဖွဲ့အစည်းကြီးနှင့် တွေ့ဆုံကာ ကံကြမ္မာစည်းမျဉ်းများကို ဆန့်ကျင်တိုက်ပွဲဝင်ရပုံဖြစ်သည်။',
+        synopsisEn: 'Miles Morales travels across the Multiverse and clashes with the Spider-Society over canon events.',
+        synopsisMy: 'မိုင်းလ်စ်သည် စကြဝဠာပေါင်းစုံသို့ ဖြတ်သန်းရင်း ပင့်ကူအဖွဲ့အစည်းနှင့် ရင်ဆိုင်ရပုံ။',
         chapters: [
-          {
-            time: '00:00',
-            seconds: 0,
-            titleEn: 'Gwen’s World & The Spot’s Rise',
-            titleMy: 'ဂွမ်၏ကမ္ဘာနှင့် ဗီလိန်သစ် The Spot',
-            captionEn: 'Gwen Stacy joins Miguel O’Hara’s Spider-Society while Miles clashes with portal-warping villain The Spot.',
-            captionMy: 'ဂွမ်စတေစီသည် မီဂွဲလ်၏ ပင့်ကူအဖွဲ့အစည်းသို့ ဝင်ရောက်သွားပြီး မိုင်းလ်စ်က ဗီလိန်သစ် The Spot နှင့် စတင်ရင်ဆိုင်ရသည်။',
-          },
-          {
-            time: '04:20',
-            seconds: 260,
-            titleEn: 'Mumbattan & Canon Events',
-            titleMy: 'မွန်ဘတ်တန်မြို့နှင့် မဖြစ်မနေဖြစ်ရပ်များ',
-            captionEn: 'Miles saves a police captain in Mumbattan, inadvertently disrupting a multiversal "Canon Event."',
-            captionMy: 'မိုင်းလ်စ်သည် ရဲမှူးတစ်ဦးကို ကယ်တင်လိုက်ခြင်းဖြင့် စကြဝဠာ၏ မဖြစ်မနေဖြစ်ရပ် (Canon Event) ကို ပြောင်းလဲပစ်လိုက်သည်။',
-          },
-          {
-            time: '08:15',
-            seconds: 495,
-            titleEn: 'Chase Across Spider-HQ',
-            titleMy: 'ပင့်ကူဌာနချုပ်မှ ထွက်ပြေးလွတ်မြောက်မှု',
-            captionEn: 'Refusing to let his father die to satisfy canon rules, Miles outruns hundreds of Spider-Heroes.',
-            captionMy: 'ဖခင်ဖြစ်သူ သေဆုံးမည့်ကံကြမ္မာကို လက်မခံနိုင်သော မိုင်းလ်စ်သည် ရာနှင့်ချီသော ပင့်ကူသူရဲကောင်းများကြားမှ ဖောက်ထွက်လွတ်မြောက်သွားသည်။',
-          },
-          {
-            time: '10:50',
-            seconds: 650,
-            titleEn: 'Ending Explained',
-            titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်',
-            captionEn: 'Miles lands in Earth-42 where no Spider-Man exists—and meets an alternate Miles who is the Prowler.',
-            captionMy: 'မိုင်းလ်စ်သည် ပင့်ကူလူသားမရှိသော ကမ္ဘာ-၄၂ သို့ မှားယွင်းရောက်ရှိသွားပြီး ထိုကမ္ဘာမှ Prowler ဖြစ်နေသော မိမိကိုယ်ပွားနှင့် ရင်ဆိုင်ရသည်။',
-          },
+          { time: '00:00', seconds: 0, titleEn: 'The Spot', titleMy: 'ဗီလိန်သစ် The Spot', captionEn: 'The Spot grows into a multiversal threat.', captionMy: 'ဗီလိန်သစ် The Spot ၏ စွမ်းအား မြင့်တက်လာသည်။' },
+          { time: '04:20', seconds: 260, titleEn: 'Canon Events', titleMy: 'ကံကြမ္မာစည်းမျဉ်း', captionEn: 'Miles challenges the rule of predetermined tragedies.', captionMy: 'မိုင်းလ်စ်သည် ကြိုတင်သတ်မှတ်ထားသော ဖြစ်ရပ်များကို ငြင်းဆန်သည်။' },
+          { time: '08:15', seconds: 495, titleEn: 'Spider-HQ Escape', titleMy: 'ထွက်ပြေးလွတ်မြောက်မှု', captionEn: 'Miles escapes pursuit across Spider-Society HQ.', captionMy: 'မိုင်းလ်စ်သည် ဌာနချုပ်မှ လွတ်မြောက်အောင် ပြေးခဲ့သည်။' },
+          { time: '10:50', seconds: 650, titleEn: 'Ending Explained', titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်', captionEn: 'Miles lands on Earth-42 and meets his Prowler variant.', captionMy: 'ကမ္ဘာ-၄၂ သို့ ရောက်ရှိသွားပြီး Prowler နှင့် တွေ့ဆုံရသည်။' },
         ],
-        scriptEn: [
-          'Reunited with Gwen Stacy, Miles travels to Nueva York, headquarters of Miguel O’Hara’s elite Spider-Society. There, Miles learns that every Spider-Person must suffer tragic "Canon Events" to keep reality intact.',
-          'When Miles discovers his father Jefferson’s impending death is a canon event, he rejects Miguel’s fatalism and escapes back toward his home dimension.',
-          'However, the dimension-hopping machine reads the DNA of the radioactive spider that bit Miles—sending him to Earth-42 instead of Earth-1610.',
-        ],
-        scriptMy: [
-          'ဂွမ်စတေစီနှင့် ပြန်လည်တွေ့ဆုံပြီးနောက် မိုင်းလ်စ်သည် မီဂွဲလ်ဦးဆောင်သော ပင့်ကူအဖွဲ့အစည်းဌာနချုပ်သို့ ရောက်ရှိသွားပြီး ပင့်ကူသူရဲကောင်းတိုင်း ကြုံတွေ့ရမည့် ကံကြမ္မာစည်းမျဉ်းများကို သိရှိလိုက်ရသည်။',
-          'ဖခင်ဖြစ်သူ သေဆုံးမည့်ဖြစ်ရပ်ကို မတားဆီးရန် မီဂွဲလ်က တားမြစ်သော်လည်း မိုင်းလ်စ်က လက်မခံဘဲ ဌာနချုပ်မှ ထွက်ပြေးခဲ့သည်။',
-          'သို့သော် စက်ပစ္စည်းက မိုင်းလ်စ်ကို ကိုက်ခဲ့သော ပင့်ကူ၏ DNA ကို ဖတ်မိသဖြင့် မူလကမ္ဘာမဟုတ်ဘဲ ကမ္ဘာ-၄၂ သို့ မှားယွင်းပို့ဆောင်လိုက်သည်။',
-        ],
-        endingEn:
-          'Trapped on Earth-42 without a Spider-Man, Miles is captured by his Uncle Aaron and Earth-42’s Miles Morales, who grew up to become the ruthless Prowler. Meanwhile, Gwen assembles Peter B. Parker, Hobie Brown, and Pavitr Prabhakar to launch a rescue mission across the Multiverse.',
-        endingMy:
-          'ပင့်ကူလူသားမရှိသော ကမ္ဘာ-၄၂ တွင် ပိတ်မိနေသော မိုင်းလ်စ်သည် ထိုကမ္ဘာမှ Prowler ဖြစ်နေသည့် မိုင်းလ်စ်ကိုယ်ပွား၏ ဖမ်းဆီးခြင်းကို ခံလိုက်ရသည်။ တစ်ချိန်တည်းမှာပင် ဂွမ်သည် သူငယ်ချင်းပင့်ကူသူရဲကောင်းများကို စုစည်းကာ မိုင်းလ်စ်ကို ကယ်တင်ရန် စတင်ထွက်ခွာလာပြီဖြစ်သည်။',
-        cast: ['Shameik Moore', 'Hailee Steinfeld', 'Oscar Isaac', 'Jake Johnson', 'Daniel Kaluuya'],
-        director: 'Joaquim Dos Santos, Kemp Powers, Justin K. Thompson',
+        scriptEn: ['Miles visits Nueva York and learns about canon events.', 'Refusing his father’s fate, Miles flees Miguel’s team.', 'A DNA mismatch sends Miles to Earth-42.'],
+        scriptMy: ['မိုင်းလ်စ်သည် ပင့်ကူအဖွဲ့အစည်းဌာနချုပ်သို့ ရောက်ရှိသွားသည်။', 'ဖခင်ဖြစ်သူ၏ ကံကြမ္မာကို လက်မခံဘဲ ထွက်ပြေးခဲ့သည်။', 'ကမ္ဘာ-၄၂ သို့ မှားယွင်းရောက်ရှိသွားသည်။'],
+        endingEn: 'Miles is confronted by Earth-42 Miles as Gwen forms a rescue squad.',
+        endingMy: 'ကမ္ဘာ-၄၂ မှ မိုင်းလ်စ်နှင့် ရင်ဆိုင်ရပြီး ဂွမ်က ကယ်တင်ရန် ထွက်လာသည်။',
+        cast: ['Shameik Moore', 'Hailee Steinfeld', 'Oscar Isaac'],
+        director: 'Joaquim Dos Santos',
       },
       {
         id: 'knives-out',
         featured: false,
         trending: false,
+        isVip: true,
         titleEn: 'Knives Out',
         titleMy: 'လျှို့ဝှက်ဓားသွားများ',
         year: 2019,
@@ -1027,66 +1058,26 @@
         recapSeconds: 680,
         icon: '🔍',
         gradient: 'from-amber-800/80 via-red-950 to-[#0B0D12]',
-        accentColor: '#FBBF24',
-        synopsisEn:
-          'Master detective Benoit Blanc investigates the sudden death of wealthy crime novelist Harlan Thrombey amidst his greedy, dysfunctional family.',
-        synopsisMy:
-          'နာမည်ကျော် ဝတ္ထုရေးဆရာကြီး ဟာလန် သရွမ်ဘေး သေဆုံးမှုနောက်ကွယ်မှ လောဘကြီးသော မိသားစုဝင်များ၏ လျှို့ဝှက်ကြံစည်မှုကို စုံထောက်ကြီး ဘနွားဘလန့် ဖော်ထုတ်ပုံဖြစ်သည်။',
+        synopsisEn: 'Benoit Blanc investigates a wealthy crime novelist’s death amid a scheming family.',
+        synopsisMy: 'စာရေးဆရာကြီး သေဆုံးမှုနောက်ကွယ်မှ မိသားစု၏ လျှို့ဝှက်ချက်ကို စုံထောက်ဘလန့် ဖော်ထုတ်ပုံ။',
         chapters: [
-          {
-            time: '00:00',
-            seconds: 0,
-            titleEn: 'The 85th Birthday & Sudden Death',
-            titleMy: '၈၅ နှစ်ပြည့်မွေးနေ့နှင့် သေဆုံးမှု',
-            captionEn: 'Renowned author Harlan Thrombey is found dead the morning after cutting off his spoiled relatives.',
-            captionMy: 'စာရေးဆရာကြီး ဟာလန်သည် ဆွေမျိုးများကို အမွေဖြတ်မည်ဟု ပြောပြီးနောက်တစ်နေ့ နံနက်တွင် သေဆုံးလျက်တွေ့ရှိရသည်။',
-          },
-          {
-            time: '03:20',
-            seconds: 200,
-            titleEn: 'Marta’s Medication Mix-Up',
-            titleMy: 'သူနာပြု မာတာ၏ ဆေးမှားတိုက်မှု',
-            captionEn: 'Nurse Marta Cabrera believes she accidentally gave Harlan a fatal overdose, hiding clues from Blanc.',
-            captionMy: 'သူနာပြု မာတာသည် ဆေးမှားတိုက်မိသည်ဟု ထင်မှတ်ကာ စုံထောက်ဘလန့် မသိစေရန် သဲလွန်စများကို ဖုံးကွယ်ရန် ကြိုးစားသည်။',
-          },
-          {
-            time: '07:40',
-            seconds: 460,
-            titleEn: 'The Will Reading Shock',
-            titleMy: 'သေတမ်းစာ ဖတ်ကြားမှု အံ့အားသင့်ဖွယ်ရာ',
-            captionEn: 'Harlan leaves his entire fortune and mansion to Marta, turning the Thrombey family hostile.',
-            captionMy: 'ဟာလန်သည် ပိုင်ဆိုင်မှုအားလုံးကို သူနာပြု မာတာအား လွှဲပေးခဲ့သဖြင့် မိသားစုဝင်များ ဒေါသပေါက်ကွဲကြသည်။',
-          },
-          {
-            time: '09:50',
-            seconds: 590,
-            titleEn: 'Ending Explained',
-            titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်',
-            captionEn: 'Blanc reveals Ransom swapped the medicine labels—and Marta’s muscle memory saved Harlan from poison.',
-            captionMy: 'ရန်ဆမ်က ဆေးပုလင်းတံဆိပ်များကို လဲလှယ်ထားခဲ့သော်လည်း မာတာက ဆေးအမှန်ကို တိုက်ခဲ့ကြောင်း စုံထောက်ဘလန့်က ဖော်ထုတ်လိုက်သည်။',
-          },
+          { time: '00:00', seconds: 0, titleEn: 'Sudden Death', titleMy: 'သေဆုံးမှု', captionEn: 'Harlan Thrombey is found dead after his birthday.', captionMy: 'မွေးနေ့ပွဲအပြီးတွင် ဟာလန် သေဆုံးလျက် တွေ့ရှိရသည်။' },
+          { time: '03:20', seconds: 200, titleEn: 'Marta’s Dilemma', titleMy: 'မာတာ၏ အခက်အခဲ', captionEn: 'Marta fears she gave the wrong dose.', captionMy: 'မာတာသည် ဆေးမှားတိုက်မိသည်ဟု စိုးရိမ်ခဲ့သည်။' },
+          { time: '07:40', seconds: 460, titleEn: 'The Will', titleMy: 'သေတမ်းစာ', captionEn: 'Marta inherits the estate, shocking the relatives.', captionMy: 'ပိုင်ဆိုင်မှုအားလုံး မာတာထံ ရောက်သွားသည်။' },
+          { time: '09:50', seconds: 590, titleEn: 'Ending Explained', titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်', captionEn: 'Blanc exposes Ransom’s label swap.', captionMy: 'ရန်ဆမ်က ဆေးတံဆိပ် လဲခဲ့ကြောင်း ဖော်ထုတ်နိုင်ခဲ့သည်။' },
         ],
-        scriptEn: [
-          'Hired anonymously to investigate Harlan Thrombey’s apparent suicide, detective Benoit Blanc teams up with Harlan’s kind-hearted nurse Marta Cabrera, who physically vomits whenever she tells a lie.',
-          'Thinking she injected Harlan with lethal morphine, Marta follows Harlan’s final instructions to create an alibi—unaware that Harlan’s grandson Ransom sabotaged the vials.',
-          'When Ransom’s blackmail plot unravels, Blanc pieces together every "donut hole" in the mystery.',
-        ],
-        scriptMy: [
-          'ဟာလန်၏ သေဆုံးမှုကို စုံစမ်းရန် ငှားရမ်းခံရသော စုံထောက် ဘနွားဘလန့်သည် လိမ်ပြောတိုင်း အန်တတ်သော သူနာပြု မာတာနှင့်အတူ အမှုကို စုံစမ်းခဲ့သည်။',
-          'မာတာသည် ဆေးမှားထိုးမိသည်ဟု ထင်မှတ်ကာ ဟာလန် မှာကြားခဲ့သည့်အတိုင်း သက်သေဖျောက်ရန် ကြိုးစားခဲ့သော်လည်း မြေးဖြစ်သူ ရန်ဆမ်က ဆေးပုလင်းများကို လဲထားခဲ့ခြင်းဖြစ်သည်။',
-          'နောက်ဆုံးတွင် ဘလန့်က အမှု၏ ကွင်းဆက်အားလုံးကို အတိအကျ ဖော်ထုတ်နိုင်ခဲ့သည်။',
-        ],
-        endingEn:
-          'Blanc proves Ransom swapped the labels to frame Marta and invalidate the will. However, Marta instinctively recognized the viscosity of the real medication and administered the safe dose anyway—meaning Harlan died only because he staged his suicide to protect her. Ransom is arrested, and Marta looks down from the mansion balcony holding Harlan’s "My House" mug.',
-        endingMy:
-          'ရန်ဆမ်သည် မာတာကို အမှုဆင်ရန် ဆေးပုလင်းတံဆိပ်များကို လဲလှယ်ခဲ့သော်လည်း မာတာသည် ဆေးရည်၏ အပျစ်အကျဲကို ကျွမ်းကျင်စွာ သိရှိသဖြင့် ဆေးအမှန်ကိုသာ တိုက်ခဲ့ကြောင်း စုံထောက်ဘလန့်က သက်သေပြခဲ့သည်။ နောက်ဆုံးတွင် ရန်ဆမ် အဖမ်းခံရပြီး မာတာသည် စံအိမ်ကြီး၏ ပိုင်ရှင်အဖြစ် ကျန်ရစ်ခဲ့သည်။',
-        cast: ['Daniel Craig', 'Ana de Armas', 'Chris Evans', 'Jamie Lee Curtis', 'Christopher Plummer'],
+        scriptEn: ['Blanc teams up with nurse Marta to investigate Harlan’s death.', 'Ransom sabotaged medicine vials to frame Marta.', 'Blanc reveals the full truth.'],
+        scriptMy: ['စုံထောက်ဘလန့်နှင့် မာတာတို့ အမှုကို စုံစမ်းခဲ့ကြသည်။', 'ရန်ဆမ်က ဆေးပုလင်းများကို လဲထားခဲ့သည်။', 'နောက်ဆုံးတွင် အမှန်တရား ပေါ်ပေါက်ခဲ့သည်။'],
+        endingEn: 'Marta actually gave the right medicine, and Ransom is arrested.',
+        endingMy: 'မာတာက ဆေးအမှန်ကိုသာ တိုက်ခဲ့ကြောင်း သိရှိရပြီး ရန်ဆမ် ဖမ်းဆီးခံရသည်။',
+        cast: ['Daniel Craig', 'Ana de Armas', 'Chris Evans'],
         director: 'Rian Johnson',
       },
       {
         id: 'get-out',
         featured: false,
         trending: false,
+        isVip: true,
         titleEn: 'Get Out',
         titleMy: 'ထွက်ပြေးလွတ်မြောက်ခြင်း',
         year: 2017,
@@ -1097,66 +1088,26 @@
         recapSeconds: 635,
         icon: '🍵',
         gradient: 'from-teal-800/80 via-neutral-950 to-[#0B0D12]',
-        accentColor: '#2DD4BF',
-        synopsisEn:
-          'A young photographer uncovers a disturbing secret when he meets his girlfriend’s seemingly welcoming family at their isolated estate.',
-        synopsisMy:
-          'ဓာတ်ပုံဆရာ လူငယ်တစ်ဦးသည် ချစ်သူမိန်းကလေး၏ မိသားစုအိမ်သို့ အလည်လိုက်သွားရာမှ ကြောက်မက်ဖွယ် လျှို့ဝှက်အကြံအစည်ကြီးကို သိရှိသွားပုံဖြစ်သည်။',
+        synopsisEn: 'A photographer uncovers a sinister secret at his girlfriend’s isolated family estate.',
+        synopsisMy: 'ချစ်သူ၏ မိသားစုအိမ်သို့ သွားရောက်ရာမှ ကြောက်မက်ဖွယ် လျှို့ဝှက်ချက်ကို သိရှိသွားပုံ။',
         chapters: [
-          {
-            time: '00:00',
-            seconds: 0,
-            titleEn: 'Weekend at the Armitage Estate',
-            titleMy: 'အာမီတေ့ချ် စံအိမ်သို့ ခရီးစဉ်',
-            captionEn: 'Chris visits Rose’s parents’ secluded home, noticing unsettling behavior from the estate’s workers.',
-            captionMy: 'ခရစ်စ်သည် ရို့စ်၏ မိဘများနေထိုင်ရာ တောတွင်းစံအိမ်သို့ ရောက်ရှိသွားပြီး အိမ်အကူများ၏ ထူးဆန်းသော အမူအရာများကို သတိပြုမိသည်။',
-          },
-          {
-            time: '03:15',
-            seconds: 195,
-            titleEn: 'The Sunken Place',
-            titleMy: 'စိတ်ညှို့ခံရခြင်းနှင့် နစ်မြုပ်ရာနေရာ',
-            captionEn: 'Rose’s mother Missy hypnotizes Chris using a silver teacup, trapping his consciousness in paralysis.',
-            captionMy: 'ရို့စ်၏ မိခင် မစ္စီသည် လက်ဖက်ရည်ပန်းကန်နှင့် ဇွန်းသံဖြင့် ခရစ်စ်ကို စိတ်ညှို့ကာ လှုပ်မရအောင် ချုပ်နှောင်လိုက်သည်။',
-          },
-          {
-            time: '06:50',
-            seconds: 410,
-            titleEn: 'The Silent Auction & Photo Box',
-            titleMy: 'လျှို့ဝှက်လေလံပွဲနှင့် ဓာတ်ပုံသေတ္တာ',
-            captionEn: 'Chris finds photos revealing Rose lured dozens of previous victims for brain-transplant rituals.',
-            captionMy: 'ရို့စ်သည် ယခင်ကလည်း လူအများအပြားကို လှည့်ဖျားခေါ်ဆောင်ခဲ့ကြောင်း ဓာတ်ပုံသေတ္တာထဲမှ တွေ့ရှိသွားသည်။',
-          },
-          {
-            time: '09:05',
-            seconds: 545,
-            titleEn: 'Ending Explained',
-            titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်',
-            captionEn: 'Stuffing cotton in his ears to block hypnosis, Chris escapes the estate just as his friend Rod arrives.',
-            captionMy: 'စိတ်ညှို့သံ မကြားရစေရန် နားထဲသို့ ဝါဂွမ်းစများ ထည့်ထားပြီး ခရစ်စ်သည် စံအိမ်ကြီးမှ လွတ်မြောက်နိုင်ခဲ့သည်။',
-          },
+          { time: '00:00', seconds: 0, titleEn: 'Estate Arrival', titleMy: 'စံအိမ်သို့ ရောက်ရှိခြင်း', captionEn: 'Chris notices eerie behavior at the estate.', captionMy: 'ခရစ်စ်သည် ထူးဆန်းသော အပြုအမူများကို သတိပြုမိသည်။' },
+          { time: '03:15', seconds: 195, titleEn: 'Hypnosis', titleMy: 'စိတ်ညှို့ခံရခြင်း', captionEn: 'Missy hypnotizes Chris with a teacup.', captionMy: 'မစ္စီသည် လက်ဖက်ရည်ပန်းကန်ဖြင့် ခရစ်စ်ကို စိတ်ညှို့ခဲ့သည်။' },
+          { time: '06:50', seconds: 410, titleEn: 'Photo Evidence', titleMy: 'ဓာတ်ပုံသက်သေ', captionEn: 'Old photos reveal past victims of brain transplants.', captionMy: 'ဓာတ်ပုံဟောင်းများမှတစ်ဆင့် လျှို့ဝှက်ချက်ကို သိရှိသွားသည်။' },
+          { time: '09:05', seconds: 545, titleEn: 'Ending Explained', titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်', captionEn: 'Chris escapes and Rod arrives to rescue him.', captionMy: 'ခရစ်စ် လွတ်မြောက်လာပြီး ရော့ဒ် ရောက်လာကယ်တင်သည်။' },
         ],
-        scriptEn: [
-          'Chris Washington reluctantly agrees to spend a weekend upstate with his girlfriend Rose Armitage’s parents, Dean and Missy. Strange garden party guests and camera-flash reactions quickly raise Chris’s suspicions.',
-          'When Chris discovers a box of photos showing Rose with Walter, Georgina, and Andre, he realizes the Armitage family conducts brain-transplantation procedures to achieve immortality.',
-          'Captured and strapped to a chair before surgery, Chris uses chair stuffing to block the hypnotic teacup audio.',
-        ],
-        scriptMy: [
-          'ခရစ်စ်သည် ချစ်သူ ရို့စ်၏ မိဘများအိမ်သို့ အလည်လိုက်သွားရာမှ ဧည့်သည်များ၏ ထူးဆန်းသော အပြုအမူများကြောင့် သံသယဝင်လာခဲ့သည်။',
-          'ရို့စ်၏ အခန်းတွင်းမှ ဓာတ်ပုံဟောင်းများကို တွေ့ရှိပြီးနောက် အာမီတေ့ချ်မိသားစုသည် လူငယ်များ၏ ခန္ဓာကိုယ်ထဲသို့ ဦးနှောက်အစားထိုးပြောင်းလဲနေကြောင်း သိရှိသွားသည်။',
-          'ခွဲစိတ်ခန်းထဲ၌ ချုပ်နှောင်ခံထားရစဉ် ခရစ်စ်သည် ထိုင်ခုံအတွင်းမှ ဝါဂွမ်းစများကို နားထဲသို့ ထည့်ကာ စိတ်ညှို့ခြင်းမှ လွတ်မြောက်အောင် ကြံဆောင်ခဲ့သည်။',
-        ],
-        endingEn:
-          'Chris breaks free, defeats the Armitage family, and uses his phone’s camera flash to temporarily awaken Walter’s original consciousness, causing Walter to turn on Rose. Moments later, flashing red-and-blue lights pull up—revealing not the police, but Chris’s loyal TSA friend Rod arriving to rescue him.',
-        endingMy:
-          'ခရစ်စ်သည် အာမီတေ့ချ်မိသားစုကို တိုက်ခိုက်အနိုင်ယူပြီး ဖုန်းကင်မရာမီးဖြင့် ဝေါ်လ်တာ၏ မူလစိတ်ကို ပြန်လည်နိုးထစေခဲ့သည်။ နောက်ဆုံးတွင် ရဲကားမီးရောင်များ ရောက်ရှိလာချိန်၌ ရဲမဟုတ်ဘဲ သူငယ်ချင်းဖြစ်သူ ရော့ဒ် လာရောက်ကယ်တင်ခြင်းဖြစ်ကြောင်း တွေ့ရှိရသည်။',
-        cast: ['Daniel Kaluuya', 'Allison Williams', 'Bradley Whitford', 'Catherine Keener', 'Lil Rel Howery'],
+        scriptEn: ['Chris visits Rose’s family and uncovers brain-swap rituals.', 'He blocks hypnosis using cotton stuffing.', 'Chris fights back and escapes.'],
+        scriptMy: ['ရို့စ်၏ မိသားစုအိမ်တွင် ဦးနှောက်အစားထိုးမှုကို တွေ့ရှိသည်။', 'ဝါဂွမ်းစများဖြင့် စိတ်ညှို့ခြင်းကို ခုခံခဲ့သည်။', 'ခရစ်စ်သည် အောင်မြင်စွာ ထွက်ပြေးလွတ်မြောက်ခဲ့သည်။'],
+        endingEn: 'Rod arrives in his TSA car to pick up Chris.',
+        endingMy: 'သူငယ်ချင်း ရော့ဒ်က ရောက်လာပြီး ကယ်တင်သွားသည်။',
+        cast: ['Daniel Kaluuya', 'Allison Williams', 'Lil Rel Howery'],
         director: 'Jordan Peele',
       },
       {
         id: 'inception',
         featured: false,
         trending: false,
+        isVip: true,
         titleEn: 'Inception',
         titleMy: 'အိပ်မက်သူခိုး',
         year: 2010,
@@ -1167,66 +1118,26 @@
         recapSeconds: 845,
         icon: '🌀',
         gradient: 'from-cyan-800/80 via-slate-900 to-[#0B0D12]',
-        accentColor: '#22D3EE',
-        synopsisEn:
-          'A skilled thief who steals secrets from within the subconscious is offered a chance at redemption if he can plant an idea inside a target’s mind.',
-        synopsisMy:
-          'အိပ်မက်ကမ္ဘာထဲသို့ ဝင်ရောက်ပြီး လျှို့ဝှက်ချက်များ ခိုးယူသူ ဒွမ်ကော့ဘ်သည် လူတစ်ဦး၏ စိတ်ထဲသို့ အတွေးသစ်တစ်ခု ထည့်သွင်းပေးရမည့် အခက်ခဲဆုံး စစ်ဆင်ရေးကို လက်ခံလိုက်ပုံဖြစ်သည်။',
+        synopsisEn: 'A thief who enters dreams is tasked with planting an idea inside a target’s subconscious.',
+        synopsisMy: 'အိပ်မက်ထဲ ဝင်ရောက်ပြီး အတွေးသစ် ထည့်သွင်းပေးရမည့် အခက်ခဲဆုံး စစ်ဆင်ရေး။',
         chapters: [
-          {
-            time: '00:00',
-            seconds: 0,
-            titleEn: 'Extraction & Saito’s Offer',
-            titleMy: 'အိပ်မက်ခိုးယူမှုနှင့် ဆိုင်တို၏ ကမ်းလှမ်းချက်',
-            captionEn: 'Dom Cobb agrees to perform "inception" on heir Robert Fischer in exchange for clearing his criminal record.',
-            captionMy: 'ဒွမ်ကော့ဘ်သည် ၎င်း၏ ပြစ်မှုမှတ်တမ်းများ ပယ်ဖျက်ပေးမည့် ကတိဖြင့် ရောဘတ်ဖစ်ရှာ၏ စိတ်ထဲသို့ အတွေးထည့်သွင်းရန် လက်ခံလိုက်သည်။',
-          },
-          {
-            time: '04:50',
-            seconds: 290,
-            titleEn: 'Three Layers of Dreams',
-            titleMy: 'အိပ်မက်အလွှာ သုံးထပ်',
-            captionEn: 'The team enters a rainy city, a rotating hotel corridor, and a snow fortress while time slows exponentially.',
-            captionMy: 'အဖွဲ့သားများသည် မိုးရွာနေသောမြို့၊ ဟိုတယ်စင်္ကြံနှင့် နှင်းခဲခံတပ် ဟူသော အိပ်မက်အလွှာ သုံးထပ်အတွင်းသို့ ဝင်ရောက်ကြသည်။',
-          },
-          {
-            time: '09:40',
-            seconds: 580,
-            titleEn: 'Limbo & Confronting Mal',
-            titleMy: 'လင်ဘိုကမ္ဘာနှင့် မဲလ်၏ အရိပ်',
-            captionEn: 'Cobb dives into Limbo to rescue Saito and finally lets go of his guilt over his late wife Mal.',
-            captionMy: 'ကော့ဘ်သည် ဆိုင်တိုကို ကယ်တင်ရန် လင်ဘိုကမ္ဘာသို့ ဆင်းသက်ပြီး ကွယ်လွန်သူဇနီး မဲလ်အပေါ် ထားရှိသော နောင်တစိတ်ကို လွှတ်ချနိုင်ခဲ့သည်။',
-          },
-          {
-            time: '12:30',
-            seconds: 750,
-            titleEn: 'Ending Explained',
-            titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်',
-            captionEn: 'Cobb reunites with his children while his spinning top wobbles just before cutting to black.',
-            captionMy: 'ကော့ဘ်သည် သားသမီးများနှင့် ပြန်လည်ဆုံစည်းခွင့်ရသွားပြီး ဂျင်လေး လည်ပတ်နေစဉ် ဇာတ်သိမ်းသွားသည်။',
-          },
+          { time: '00:00', seconds: 0, titleEn: 'Saito’s Offer', titleMy: 'ဆိုင်တို၏ ကမ်းလှမ်းချက်', captionEn: 'Cobb takes on an inception job to return home.', captionMy: 'အိမ်ပြန်ရန်အတွက် ကော့ဘ်က စစ်ဆင်ရေးကို လက်ခံခဲ့သည်။' },
+          { time: '04:50', seconds: 290, titleEn: 'Dream Layers', titleMy: 'အိပ်မက်အလွှာများ', captionEn: 'The crew navigates multiple dream levels.', captionMy: 'အဖွဲ့သားများ အိပ်မက်အလွှာများအတွင်း ဝင်ရောက်ကြသည်။' },
+          { time: '09:40', seconds: 580, titleEn: 'Limbo', titleMy: 'လင်ဘိုကမ္ဘာ', captionEn: 'Cobb rescues Saito from Limbo.', captionMy: 'ကော့ဘ်သည် ဆိုင်တိုကို လင်ဘိုထဲမှ ကယ်တင်ခဲ့သည်။' },
+          { time: '12:30', seconds: 750, titleEn: 'Ending Explained', titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်', captionEn: 'Cobb reunites with his children as the totem spins.', captionMy: 'ကော့ဘ်သည် သားသမီးများနှင့် ပြန်ဆုံခဲ့သည်။' },
         ],
-        scriptEn: [
-          'Unable to return home to his children in the U.S., dream-sharing extractor Dom Cobb recruits architect Ariadne, point man Arthur, forger Eames, and chemist Yusuf for a multi-layered dream heist.',
-          'Because Fischer’s subconscious is militarily trained against extractors, the team descends three dream levels deep, syncing synchronized "kicks" to wake up.',
-          'When Saito dies inside the dream and falls into unconstructed Limbo, Cobb stays behind to retrieve him.',
-        ],
-        scriptMy: [
-          'အမေရိကန်ရှိ သားသမီးများထံ မပြန်နိုင်သေးသော ဒွမ်ကော့ဘ်သည် အိပ်မက်ဗိသုကာ အာရီယဒ်နီနှင့် အဖွဲ့သားများကို စုစည်းကာ အိပ်မက်အလွှာသုံးထပ် စစ်ဆင်ရေးကို စတင်ခဲ့သည်။',
-          'ဖစ်ရှာ၏ မသိစိတ်က ခုခံတိုက်ခိုက်သဖြင့် အဖွဲ့သားများသည် အိပ်မက်အလွှာများအတွင်း အချိန်ကိုက် ပြန်လည်နိုးထနိုင်ရန် ကြိုးပမ်းကြရသည်။',
-          'ဆိုင်တိုသည် အိပ်မက်အတွင်း သေဆုံးပြီး လင်ဘိုကမ္ဘာသို့ ရောက်သွားသဖြင့် ကော့ဘ်က လိုက်လံကယ်တင်ခဲ့သည်။',
-        ],
-        endingEn:
-          'Cobb finds elderly Saito in Limbo, reminding him of their leap of faith so both wake up on the plane. Returning home to his children, Cobb spins his totem top—but walks away without watching whether it falls, showing he finally accepts his reality regardless of the totem.',
-        endingMy:
-          'ကော့ဘ်သည် လင်ဘိုကမ္ဘာတွင် အိုမင်းနေပြီဖြစ်သော ဆိုင်တိုကို ပြန်လည်တွေ့ရှိပြီး လေယာဉ်ပေါ်သို့ အတူပြန်လည်နိုးထလာကြသည်။ အိမ်ပြန်ရောက်ချိန်တွင် ကော့ဘ်သည် ဂျင်လေးကို လှည့်ထားခဲ့သော်လည်း လဲကျခြင်းရှိမရှိ မစောင့်ကြည့်တော့ဘဲ သားသမီးများထံ ပြေးသွားခြင်းဖြင့် မိမိဘဝလက်တွေ့ကို အပြည့်အဝ လက်ခံလိုက်ကြောင်း ပြသထားသည်။',
-        cast: ['Leonardo DiCaprio', 'Joseph Gordon-Levitt', 'Elliot Page', 'Tom Hardy', 'Ken Watanabe'],
+        scriptEn: ['Cobb assembles a team to plant an idea in Fischer’s mind.', 'Synchronized kicks pull the team back through dream layers.', 'Cobb lets go of guilt over Mal in Limbo.'],
+        scriptMy: ['ဖစ်ရှာ၏ စိတ်ထဲ အတွေးထည့်ရန် အဖွဲ့ဖွဲ့ခဲ့ကြသည်။', 'အချိန်ကိုက် ပြန်လည်နိုးထရန် ကြိုးပမ်းကြသည်။', 'လင်ဘိုကမ္ဘာတွင် မဲလ်အပေါ် နောင်တကို လွှတ်ချနိုင်ခဲ့သည်။'],
+        endingEn: 'Cobb walks away from the spinning top to be with his kids.',
+        endingMy: 'ဂျင်လေးကို မစောင့်ကြည့်တော့ဘဲ သားသမီးများထံ ပြေးသွားခဲ့သည်။',
+        cast: ['Leonardo DiCaprio', 'Joseph Gordon-Levitt', 'Tom Hardy'],
         director: 'Christopher Nolan',
       },
       {
         id: 'mad-max-fury-road',
         featured: false,
         trending: false,
+        isVip: true,
         titleEn: 'Mad Max: Fury Road',
         titleMy: 'မက်ဒ်မက်စ် ဒေါသလမ်းမ',
         year: 2015,
@@ -1237,66 +1148,26 @@
         recapSeconds: 650,
         icon: '🔥',
         gradient: 'from-amber-600/80 via-red-950 to-[#0B0D12]',
-        accentColor: '#F97316',
-        synopsisEn:
-          'In a post-apocalyptic wasteland, Imperator Furiosa rebels against a tyrannical ruler with the help of drifter Max Rockatansky.',
-        synopsisMy:
-          'ကမ္ဘာပျက်ပြီးနောက် သဲကန္တာရလွင်ပြင်ကြီးထဲတွင် စစ်သူကြီး ဖျူရီယိုဆာနှင့် မက်ဒ်မက်စ်တို့ ပူးပေါင်းကာ အာဏာရှင် အင်မော်တန်ဂျိုး၏ လိုက်လံဖမ်းဆီးမှုမှ လွတ်မြောက်အောင် တိုက်ပွဲဝင်ကြပုံဖြစ်သည်။',
+        synopsisEn: 'Furiosa and Max battle across a wasteland chase to overthrow a tyrant.',
+        synopsisMy: 'သဲကန္တာရလွင်ပြင်ကြီးထဲတွင် ဖျူရီယိုဆာနှင့် မက်စ်တို့ အာဏာရှင်ကို တော်လှန်ပုံ။',
         chapters: [
-          {
-            time: '00:00',
-            seconds: 0,
-            titleEn: 'Escape from the Citadel',
-            titleMy: 'ခံတပ်မြို့မှ ထွက်ပြေးခြင်း',
-            captionEn: 'Furiosa veers her armored War Rig off-route to smuggle Immortan Joe’s captive wives to the Green Place.',
-            captionMy: 'ဖျူရီယိုဆာသည် အာဏာရှင် ဂျိုး၏ အကျဉ်းချခံ အမျိုးသမီးများကို ကယ်တင်ရန် သံချပ်ကာကားကြီးဖြင့် လမ်းကြောင်းပြောင်း ထွက်ပြေးခဲ့သည်။',
-          },
-          {
-            time: '03:50',
-            seconds: 230,
-            titleEn: 'Toxic Storm & Canyon Chase',
-            titleMy: 'သဲမုန်တိုင်းနှင့် ချောက်ကမ်းပါးတိုက်ပွဲ',
-            captionEn: 'Freed from his shackles, Max joins forces with Furiosa and War Boy Nux across deadly desert convoys.',
-            captionMy: 'သံကြိုးများမှ လွတ်မြောက်လာသော မက်စ်သည် ဖျူရီယိုဆာနှင့် ပူးပေါင်းကာ သဲကန္တာရစစ်တပ်ကြီးကို ရင်ဆိုင်တိုက်ခိုက်သည်။',
-          },
-          {
-            time: '07:30',
-            seconds: 450,
-            titleEn: 'Turning Back to the Citadel',
-            titleMy: 'ခံတပ်မြို့သို့ ပြန်လည်ဦးတည်ခြင်း',
-            captionEn: 'Finding the Green Place turned into a poisoned swamp, Max convinces Furiosa to storm the unguarded Citadel.',
-            captionMy: 'အစိမ်းရောင်နယ်မြေ ပျက်စီးသွားပြီဖြစ်ကြောင်း သိရှိပြီးနောက် မက်စ်၏ အကြံပေးချက်ဖြင့် အစောင့်နည်းနေသော ခံတပ်မြို့ကို ပြန်လည်သိမ်းပိုက်ရန် ဆုံးဖြတ်ကြသည်။',
-          },
-          {
-            time: '09:35',
-            seconds: 575,
-            titleEn: 'Ending Explained',
-            titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်',
-            captionEn: 'Furiosa defeats Immortan Joe, liberating the Citadel’s water supply for the people as Max slips into the crowd.',
-            captionMy: 'ဖျူရီယိုဆာသည် အင်မော်တန်ဂျိုးကို အနိုင်ယူပြီး ပြည်သူများအတွက် ရေအရင်းအမြစ်ကို ပြန်လည်ဖွင့်ပေးနိုင်ခဲ့သည်။',
-          },
+          { time: '00:00', seconds: 0, titleEn: 'Citadel Escape', titleMy: 'ထွက်ပြေးခြင်း', captionEn: 'Furiosa flees the Citadel with captive wives.', captionMy: 'ဖျူရီယိုဆာသည် ခံတပ်မြို့မှ ထွက်ပြေးခဲ့သည်။' },
+          { time: '03:50', seconds: 230, titleEn: 'Wasteland Chase', titleMy: 'သဲကန္တာရတိုက်ပွဲ', captionEn: 'Max teams up with Furiosa amid relentless pursuit.', captionMy: 'မက်စ်သည် ဖျူရီယိုဆာနှင့် ပူးပေါင်းတိုက်ခိုက်ခဲ့သည်။' },
+          { time: '07:30', seconds: 450, titleEn: 'Return to Citadel', titleMy: 'ခံတပ်သို့ ပြန်လည်ဦးတည်ခြင်း', captionEn: 'They turn back to reclaim the Citadel.', captionMy: 'ခံတပ်မြို့ကို ပြန်လည်သိမ်းပိုက်ရန် ဆုံးဖြတ်ခဲ့ကြသည်။' },
+          { time: '09:35', seconds: 575, titleEn: 'Ending Explained', titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်', captionEn: 'Immortan Joe falls and water flows to the people.', captionMy: 'အင်မော်တန်ဂျိုး ကျဆုံးပြီး ပြည်သူများ ရေရရှိသွားသည်။' },
         ],
-        scriptEn: [
-          'Captured by War Boys and used as a living "blood bag," Max Rockatansky is strapped to the front of Nux’s pursuit car when Imperator Furiosa stages a daring rebellion.',
-          'After surviving the canyon ambush and meeting the Vuvalini elders, the survivors realize their promised homeland has perished.',
-          'Rather than crossing an endless salt flat, Max proposes riding straight back through Immortan Joe’s armada to claim the Citadel.',
-        ],
-        scriptMy: [
-          'စစ်သည်တော်များ၏ ဖမ်းဆီးခြင်းခံထားရသော မက်စ်သည် ဖျူရီယိုဆာ၏ ပုန်ကန်ထွက်ပြေးမှုနှင့်အတူ သဲကန္တာရတိုက်ပွဲကြီးအတွင်း ပါဝင်လာခဲ့သည်။',
-          'ရည်မှန်းထားသော အစိမ်းရောင်နယ်မြေ ပျက်စီးသွားပြီဖြစ်ကြောင်း သိရှိပြီးနောက် မက်စ်က အင်မော်တန်ဂျိုး၏ ခံတပ်မြို့ကြီးကို ပြန်လည်တိုက်ခိုက်သိမ်းပိုက်ရန် အကြံပြုခဲ့သည်။',
-          'အပြန်ခရီးတွင် အပြင်းထန်ဆုံး ကားတိုက်ပွဲကြီး ဆင်နွှဲပြီး ခံတပ်မြို့သို့ ဦးတည်ခဲ့ကြသည်။',
-        ],
-        endingEn:
-          'Nux sacrifices himself to block the canyon pass, allowing Furiosa to kill Immortan Joe. Returning to the Citadel with Joe’s body, Furiosa is lifted up to release the water valves to the cheering citizens, while Max shares a silent nod of respect and disappears into the crowd.',
-        endingMy:
-          'နပ်စ်သည် မိမိကိုယ်ကို စတေးပြီး ချောက်ကမ်းပါးလမ်းကို ပိတ်ဆို့ပေးခဲ့သဖြင့် ဖျူရီယိုဆာက အင်မော်တန်ဂျိုးကို သုတ်သင်နိုင်ခဲ့သည်။ ခံတပ်မြို့သို့ ပြန်ရောက်ချိန်တွင် ပြည်သူများအတွက် ရေတံခါးများကို ဖွင့်ပေးလိုက်ပြီး မက်စ်ကမူ လူအုပ်ကြားထဲ တိတ်တဆိတ် ပြန်လည်ထွက်ခွာသွားခဲ့သည်။',
-        cast: ['Tom Hardy', 'Charlize Theron', 'Nicholas Hoult', 'Hugh Keays-Byrne', 'Zoë Kravitz'],
+        scriptEn: ['Furiosa leads a daring escape across the desert.', 'Max aids Furiosa through intense road battles.', 'They strike back at the Citadel.'],
+        scriptMy: ['ဖျူရီယိုဆာသည် သဲကန္တာရကို ဖြတ်ကျော်ထွက်ပြေးခဲ့သည်။', 'မက်စ်က အကူအညီပေးပြီး ပြင်းထန်စွာ တိုက်ခိုက်ခဲ့ကြသည်။', 'ခံတပ်မြို့ကို ပြန်လည်တိုက်ခိုက်ခဲ့ကြသည်။'],
+        endingEn: 'Furiosa defeats Immortan Joe and opens the Citadel water supply.',
+        endingMy: 'အာဏာရှင်ကို အနိုင်ယူပြီး ပြည်သူများအတွက် ရေဖွင့်ပေးခဲ့သည်။',
+        cast: ['Tom Hardy', 'Charlize Theron', 'Nicholas Hoult'],
         director: 'George Miller',
       },
       {
         id: 'shutter-island',
         featured: false,
         trending: false,
+        isVip: true,
         titleEn: 'Shutter Island',
         titleMy: 'ရှပ်တာကျွန်းလျှို့ဝှက်ချက်',
         year: 2010,
@@ -1307,135 +1178,26 @@
         recapSeconds: 775,
         icon: '🏝️',
         gradient: 'from-slate-700/80 via-indigo-950 to-[#0B0D12]',
-        accentColor: '#818CF8',
-        synopsisEn:
-          'In 1954, a U.S. Marshal investigates the disappearance of a patient from a hospital for the criminally insane, uncovering a shocking truth about himself.',
-        synopsisMy:
-          '၁၉၅၄ ခုနှစ်တွင် ရှပ်တာကျွန်းရှိ စိတ်ကျန်းမာရေးဆေးရုံမှ လူနာတစ်ဦး ပျောက်ဆုံးမှုကို လာရောက်စုံစမ်းသော စုံထောက် တက်ဒီဒန်နီရယ်၏ ထိတ်လန့်ဖွယ် အမှန်တရား ဖော်ထုတ်မှုဖြစ်သည်။',
+        synopsisEn: 'A marshal investigating a missing patient uncovers a shocking truth about his own identity.',
+        synopsisMy: 'လူနာပျောက်ဆုံးမှုကို စုံစမ်းရင်း ကိုယ့်အကြောင်း အမှန်တရားကို သိရှိသွားပုံ။',
         chapters: [
-          {
-            time: '00:00',
-            seconds: 0,
-            titleEn: 'Ferry to Ashecliffe Hospital',
-            titleMy: 'အက်ရှ်ကလစ်ဖ် ဆေးရုံသို့ ခရီး',
-            captionEn: 'U.S. Marshal Teddy Daniels and partner Chuck arrive on Shutter Island to find missing patient Rachel Solando.',
-            captionMy: 'စုံထောက် တက်ဒီနှင့် ချပ်ခ်တို့သည် ပျောက်ဆုံးနေသော လူနာ ရေချယ်ဆိုလန်ဒိုကို ရှာဖွေရန် ရှပ်တာကျွန်းသို့ ရောက်ရှိလာကြသည်။',
-          },
-          {
-            time: '04:15',
-            seconds: 255,
-            titleEn: 'Hurricane & Ward C',
-            titleMy: 'မုန်တိုင်းညနှင့် အထူးဆောင် C',
-            captionEn: 'Cut off by a hurricane, Teddy investigates Ward C and becomes convinced the doctors are running mind experiments.',
-            captionMy: 'မုန်တိုင်းကြောင့် ကျွန်းပေါ်၌ ပိတ်မိနေစဉ် တက်ဒီသည် ဆရာဝန်များက စိတ်ပိုင်းဆိုင်ရာ စမ်းသပ်မှုများ ပြုလုပ်နေသည်ဟု သံသယဝင်လာသည်။',
-          },
-          {
-            time: '08:40',
-            seconds: 520,
-            titleEn: 'The Lighthouse Revelation',
-            titleMy: 'မီးပြတိုက်အတွင်းမှ အမှန်တရား',
-            captionEn: 'Inside the lighthouse, Dr. Cawley reveals Teddy is actually patient Andrew Laeddis in an elaborate role-play.',
-            captionMy: 'မီးပြတိုက်အတွင်း၌ ဒေါက်တာကော်လီက တက်ဒီဆိုသည်မှာ အမှန်တကယ်တွင် လူနာ အန်ဒရူးလေးဒစ် ဖြစ်ကြောင်း ဖွင့်ဟပြောပြလိုက်သည်။',
-          },
-          {
-            time: '11:20',
-            seconds: 680,
-            titleEn: 'Ending Explained',
-            titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်',
-            captionEn: 'Andrew regains his sanity—but pretends to relapse so he will be lobotomized rather than live with his guilt.',
-            captionMy: 'အန်ဒရူးသည် အမှန်တရားကို ပြန်လည်မှတ်မိသွားသော်လည်း နောင်တဝေဒနာကို မခံစားလိုတော့သဖြင့် ရူးချင်ယောင်ဆောင်ကာ ဦးနှောက်ခွဲစိတ်မှုကို ရွေးချယ်သွားခဲ့သည်။',
-          },
+          { time: '00:00', seconds: 0, titleEn: 'Ashecliffe Arrival', titleMy: 'ကျွန်းသို့ ရောက်ရှိခြင်း', captionEn: 'Teddy investigates a missing patient on the island.', captionMy: 'တက်ဒီသည် ပျောက်ဆုံးနေသော လူနာကို စုံစမ်းခဲ့သည်။' },
+          { time: '04:15', seconds: 255, titleEn: 'Ward C', titleMy: 'အထူးဆောင် C', captionEn: 'Suspicion grows amid a fierce storm.', captionMy: 'မုန်တိုင်းညတွင် သံသယများ ပိုမိုကြီးထွားလာသည်။' },
+          { time: '08:40', seconds: 520, titleEn: 'Lighthouse Truth', titleMy: 'မီးပြတိုက်မှ အမှန်တရား', captionEn: 'Teddy’s true identity as Andrew Laeddis is revealed.', captionMy: 'အန်ဒရူးလေးဒစ်ဖြစ်ကြောင်း ဖော်ထုတ်ပြသခဲ့သည်။' },
+          { time: '11:20', seconds: 680, titleEn: 'Ending Explained', titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်', captionEn: 'Andrew chooses lobotomy rather than living with guilt.', captionMy: 'နောင်တဝေဒနာကို မခံစားလိုတော့ဘဲ ခွဲစိတ်မှုကို ရွေးချယ်ခဲ့သည်။' },
         ],
-        scriptEn: [
-          'Suffering from migraines and haunting memories of his late wife Dolores, Teddy Daniels searches Ashecliffe Hospital for a killer named Andrew Laeddis.',
-          'Every clue—from missing files to eerie patient warnings—points toward a sinister conspiracy at the island’s lighthouse.',
-          'At the summit of the lighthouse, Dr. Cawley and Chuck (actually psychiatrist Dr. Sheehan) explain that the entire investigation was staged to help Andrew confront the trauma of his wife’s tragedy.',
-        ],
-        scriptMy: [
-          'ခေါင်းတစ်ခြမ်းကိုက်ဝေဒနာနှင့် ကွယ်လွန်သူဇနီး ဒိုလိုရက်စ်၏ အိပ်မက်ဆိုးများ ခံစားနေရသော တက်ဒီသည် ဆေးရုံအတွင်း လျှို့ဝှက်ပူးပေါင်းကြံစည်မှုရှိသည်ဟု ယုံကြည်နေခဲ့သည်။',
-          'သို့သော် မီးပြတိုက်သို့ ရောက်ရှိချိန်တွင် ဒေါက်တာကော်လီနှင့် ချပ်ခ်တို့က ဤစုံစမ်းမှုတစ်ခုလုံးသည် လူနာ အန်ဒရူး အမှန်တရားကို လက်ခံနိုင်စေရန် ဖန်တီးထားသော ကုထုံးဖြစ်ကြောင်း ရှင်းပြခဲ့သည်။',
-        ],
-        endingEn:
-          'The next morning, Andrew sits beside Dr. Sheehan and deliberately acts as if he is Teddy Daniels again—asking, "Which would be worse: to live as a monster, or to die as a good man?" This proves he is completely sane, yet chooses lobotomy to erase the unbearable pain of his past.',
-        endingMy:
-          'နောက်တစ်နေ့ နံနက်တွင် အန်ဒရူးသည် ဒေါက်တာရှီဟန်ဘေး၌ ထိုင်ရင်း စုံထောက်တက်ဒီအဖြစ် ပြန်လည်ဟန်ဆောင်ပြောဆိုကာ "မကောင်းဆိုးဝါးတစ်ယောက်အဖြစ် အသက်ရှင်နေတာနဲ့ လူကောင်းတစ်ယောက်အဖြစ် သေဆုံးသွားတာ ဘယ်ဟာပိုဆိုးမလဲ" ဟု မေးမြန်းခဲ့သည်။ ၎င်းသည် စိတ်ပြန်ကောင်းလာသော်လည်း အတိတ်နောင်တကို မေ့ပျောက်လိုသဖြင့် ဦးနှောက်ခွဲစိတ်ခံရန် ရွေးချယ်လိုက်ခြင်းဖြစ်သည်။',
-        cast: ['Leonardo DiCaprio', 'Mark Ruffalo', 'Ben Kingsley', 'Michelle Williams', 'Emily Mortimer'],
+        scriptEn: ['Teddy searches for a missing patient at Ashecliffe.', 'Clues point to the lighthouse.', 'Doctors reveal the role-play treatment for Andrew.'],
+        scriptMy: ['ပျောက်ဆုံးလူနာကို လိုက်လံစုံစမ်းခဲ့သည်။', 'မီးပြတိုက်ဆီသို့ သဲလွန်စများ ရောက်ရှိသွားသည်။', 'ကုထုံးတစ်ခုအဖြစ် ဖန်တီးထားခြင်းဖြစ်ကြောင်း သိရှိရသည်။'],
+        endingEn: 'Andrew feigns relapse to accept lobotomy and forget his trauma.',
+        endingMy: 'အတိတ်နောင်တကို မေ့ပျောက်လိုသဖြင့် ခွဲစိတ်ခံရန် ရွေးချယ်ခဲ့သည်။',
+        cast: ['Leonardo DiCaprio', 'Mark Ruffalo', 'Ben Kingsley'],
         director: 'Martin Scorsese',
-      },
-      {
-        id: 'a-quiet-place',
-        featured: false,
-        trending: false,
-        titleEn: 'A Quiet Place',
-        titleMy: 'တိတ်ဆိတ်ခြင်းကမ္ဘာ',
-        year: 2018,
-        genre: 'Horror',
-        rating: '7.5',
-        fullRuntime: '1h 30m',
-        recapDuration: '09:50',
-        recapSeconds: 590,
-        icon: '🤫',
-        gradient: 'from-stone-700/80 via-neutral-950 to-[#0B0D12]',
-        accentColor: '#A8A29E',
-        synopsisEn:
-          'In a post-apocalyptic world overrun by blind extraterrestrial predators with ultra-sensitive hearing, a family must live in absolute silence.',
-        synopsisMy:
-          'အသံကြားရုံဖြင့် လိုက်လံတိုက်ခိုက်တတ်သော ဂြိုဟ်သားသတ္တဝါများ ကြီးစိုးနေသည့် ကမ္ဘာတွင် မိသားစုတစ်စု အသံတိတ်နေထိုင်ရင်း အသက်ရှင်ရန် ရုန်းကန်ရပုံဖြစ်သည်။',
-        chapters: [
-          {
-            time: '00:00',
-            seconds: 0,
-            titleEn: 'Rules of Silence',
-            titleMy: 'တိတ်ဆိတ်မှု စည်းမျဉ်းများ',
-            captionEn: 'The Abbott family communicates via sign language and walks barefoot on sand paths to avoid attracting predators.',
-            captionMy: 'အက်ဘော့တ်မိသားစုသည် သတ္တဝါများ မကြားစေရန် လက်ဟန်ခြေဟန်ဖြင့် ဆက်သွယ်ပြီး သဲခင်းလမ်းများပေါ် ခြေဗလာဖြင့် လျှောက်လှမ်းကြသည်။',
-          },
-          {
-            time: '03:10',
-            seconds: 190,
-            titleEn: 'Labor in the Basement',
-            titleMy: 'မြေအောက်ခန်းအတွင်း မီးဖွားခြင်း',
-            captionEn: 'Evelyn steps on an exposed nail just as she goes into labor while creatures stalk the farmhouse.',
-            captionMy: 'အီဗလင်းသည် သံချွန်နင်းမိပြီးနောက် ကလေးမီးဖွားချိန် ရောက်ရှိလာစဉ် အိမ်အတွင်းသို့ ဂြိုဟ်သားသတ္တဝါများ ဝင်ရောက်လာသည်။',
-          },
-          {
-            time: '06:30',
-            seconds: 390,
-            titleEn: 'Father’s Sacrifice',
-            titleMy: 'ဖခင်၏ စွန့်လွှတ်အနစ်နာခံမှု',
-            captionEn: 'Trapped in a truck with his children, Lee signs "I have always loved you" and screams to draw the creature away.',
-            captionMy: 'သားသမီးများ ကားအတွင်း ပိတ်မိနေစဉ် ဖခင်ဖြစ်သူ လီက သတ္တဝါကို အာရုံလွှဲရန် အော်ဟစ်၍ မိမိကိုယ်ကို စတေးခဲ့သည်။',
-          },
-          {
-            time: '08:25',
-            seconds: 505,
-            titleEn: 'Ending Explained',
-            titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်',
-            captionEn: 'Regan amplifies her cochlear implant’s high-frequency feedback through a microphone, exposing the aliens’ weakness.',
-            captionMy: 'ရေဂန်၏ နားကြားကိရိယာမှ ထွက်ပေါ်လာသော ကြိမ်နှုန်းမြင့်အသံလှိုင်းက သတ္တဝါများ၏ အားနည်းချက်ဖြစ်ကြောင်း တွေ့ရှိသွားသည်။',
-          },
-        ],
-        scriptEn: [
-          'Over a year after sightless creatures wipe out most of humanity, Lee and Evelyn Abbott protect their deaf daughter Regan and son Marcus on an isolated farm.',
-          'Lee tirelessly builds amplifiers to help Regan hear, unaware that the device’s feedback emits a frequency agonizing to the creatures’ sensitive ears.',
-          'After Lee sacrifices himself to save Regan and Marcus, the survivors regroup inside the basement.',
-        ],
-        scriptMy: [
-          'အသံအာရုံခံနိုင်စွမ်း အလွန်မြင့်မားသော ဂြိုဟ်သားသတ္တဝါများ ဝင်ရောက်လာပြီးနောက် အက်ဘော့တ်မိသားစုသည် လယ်တောအိမ်လေးတွင် အသံတိတ် နေထိုင်ခဲ့ကြသည်။',
-          'ဖခင် လီသည် သမီးဖြစ်သူ ရေဂန်အတွက် နားကြားကိရိယာ ပြုလုပ်ပေးခဲ့ရာ ထိုကိရိယာမှ ထွက်သော အသံလှိုင်းက သတ္တဝါများကို နာကျင်စေကြောင်း မထင်မှတ်ဘဲ တွေ့ရှိသွားသည်။',
-          'ဖခင်ဖြစ်သူ အသက်စွန့် ကယ်တင်ပေးပြီးနောက် မိသားစုဝင်များ မြေအောက်ခန်းထဲ၌ ပြန်လည်ဆုံစည်းကြသည်။',
-        ],
-        endingEn:
-          'When a creature corners them in the basement, Regan places her cochlear implant against a radio microphone, amplifying the piercing frequency and forcing the monster’s armored head plates open so Evelyn can blast it with a shotgun. Seeing two more creatures racing toward the house on the security monitors, Evelyn cocks the shotgun with a determined smile.',
-        endingMy:
-          'မြေအောက်ခန်းအတွင်း သတ္တဝါတစ်ကောင် ဝင်ရောက်လာချိန်တွင် ရေဂန်က နားကြားကိရိယာကို မိုက်ခရိုဖုန်းနှင့် ကပ်လိုက်ရာ အသံလှိုင်းကြောင့် သတ္တဝါ၏ ဦးခေါင်းအကာ ပွင့်သွားပြီး အီဗလင်းက သေနတ်ဖြင့် ပစ်သတ်နိုင်ခဲ့သည်။ နောက်ထပ် သတ္တဝါနှစ်ကောင် ပြေးလာသည်ကို မြင်တွေ့ရချိန်တွင် အီဗလင်းက သေနတ်ကို မောင်းတင်ကာ ရင်ဆိုင်ရန် အသင့်ပြင်လိုက်သည်။',
-        cast: ['Emily Blunt', 'John Krasinski', 'Millicent Simmonds', 'Noah Jupe'],
-        director: 'John Krasinski',
       },
       {
         id: 'whiplash',
         featured: false,
         trending: false,
+        isVip: true,
         titleEn: 'Whiplash',
         titleMy: 'စည်းချက်ပြင်းပြင်း',
         year: 2014,
@@ -1446,161 +1208,44 @@
         recapSeconds: 670,
         icon: '🥁',
         gradient: 'from-yellow-700/80 via-stone-950 to-[#0B0D12]',
-        accentColor: '#EAB308',
-        synopsisEn:
-          'A promising young jazz drummer enrolls at a cutthroat music conservatory where his dreams of greatness are mentored by an abusive instructor.',
-        synopsisMy:
-          'ဂျက်ဇ်ဒရမ်တီးခတ်သူ လူငယ်တစ်ဦးသည် အလွန်တင်းကျပ်ရက်စက်သော ဂီတဆရာကြီး၏ လက်အောက်တွင် ကမ္ဘာကျော်ပညာရှင်ဖြစ်ရန် သွေးထွက်သံယို ကြိုးစားရပုံဖြစ်သည်။',
+        synopsisEn: 'A young jazz drummer faces ruthless mentorship in pursuit of musical greatness.',
+        synopsisMy: 'ရက်စက်တင်းကျပ်သော ဂီတဆရာကြီးအောက်တွင် ကြိုးစားရုန်းကန်ရသည့် လူငယ်ဒရမ်တီးခတ်သူ။',
         chapters: [
-          {
-            time: '00:00',
-            seconds: 0,
-            titleEn: 'Not Quite My Tempo',
-            titleMy: 'စည်းချက်မမှန်သေးဘူး',
-            captionEn: 'Terence Fletcher recruits freshman drummer Andrew Neiman—and immediately unleashes psychological warfare.',
-            captionMy: 'ဆရာကြီး ဖလက်ချာသည် ပထမနှစ်ကျောင်းသား အန်ဒရူးကို တီးဝိုင်းထဲ ရွေးချယ်လိုက်ပြီး ပြင်းထန်သော ဖိအားများဖြင့် စတင်လေ့ကျင့်ပေးသည်။',
-          },
-          {
-            time: '04:00',
-            seconds: 240,
-            titleEn: 'Bleeding Hands & Car Crash',
-            titleMy: 'သွေးထွက်နေသော လက်များနှင့် ယာဉ်တိုက်မှု',
-            captionEn: 'Obsessed with perfection, Andrew practices until his hands bleed and rushes to a competition after a car wreck.',
-            captionMy: 'အကောင်းဆုံးဖြစ်လိုစိတ် ပြင်းပြသော အန်ဒရူးသည် လက်များသွေးထွက်သည်အထိ လေ့ကျင့်ပြီး ယာဉ်တိုက်မှုဖြစ်ပြီးနောက်ပင် ပြိုင်ပွဲသို့ အရောက်သွားခဲ့သည်။',
-          },
-          {
-            time: '07:45',
-            seconds: 465,
-            titleEn: 'Carnegie Hall Ambush',
-            titleMy: 'ကာနက်ဂျီခန်းမမှ ထောင်ချောက်',
-            captionEn: 'Fired from the school, Fletcher invites Andrew to play at JVC Festival—only to cue the wrong sheet music on stage.',
-            captionMy: 'ကျောင်းမှ ထုတ်ပယ်ခံရသော ဖလက်ချာသည် အန်ဒရူးကို ဖျော်ဖြေပွဲသို့ ဖိတ်ခေါ်ပြီး စင်ပေါ်၌ သီချင်းစာရွက်အမှားဖြင့် အရှက်ခွဲရန် ကြံစည်ခဲ့သည်။',
-          },
-          {
-            time: '09:30',
-            seconds: 570,
-            titleEn: 'Ending Explained',
-            titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်',
-            captionEn: 'Andrew storms back on stage, hijacks the band with "Caravan," and earns Fletcher’s rare nod of approval.',
-            captionMy: 'အန်ဒရူးသည် စင်ပေါ်သို့ ပြန်တက်ကာ "Caravan" သီချင်းကို ကိုယ်တိုင်ဦးဆောင်တီးခတ်ပြလိုက်သဖြင့် ဖလက်ချာ၏ အသိအမှတ်ပြုမှုကို ရရှိသွားသည်။',
-          },
+          { time: '00:00', seconds: 0, titleEn: 'Fletcher’s Band', titleMy: 'ဖလက်ချာ၏ တီးဝိုင်း', captionEn: 'Andrew enters Fletcher’s intense studio band.', captionMy: 'အန်ဒရူးသည် ပြင်းထန်သော လေ့ကျင့်မှုများ စတင်ရသည်။' },
+          { time: '04:00', seconds: 240, titleEn: 'Obsession & Crash', titleMy: 'ကြိုးစားမှုနှင့် ယာဉ်တိုက်မှု', captionEn: 'Relentless practice leads to a severe accident.', captionMy: 'အပြင်းအထန် လေ့ကျင့်ရင်း ယာဉ်တိုက်မှု ဖြစ်ခဲ့သည်။' },
+          { time: '07:45', seconds: 465, titleEn: 'Stage Sabotage', titleMy: 'စင်ပေါ်မှ ထောင်ချောက်', captionEn: 'Fletcher cues the wrong music at the festival.', captionMy: 'ဖျော်ဖြေပွဲတွင် သီချင်းစာရွက်အမှားဖြင့် စမ်းသပ်ခဲ့သည်။' },
+          { time: '09:30', seconds: 570, titleEn: 'Ending Explained', titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်', captionEn: 'Andrew takes control with "Caravan" and earns a nod.', captionMy: 'အန်ဒရူးသည် စင်ပေါ်တွင် အကောင်းဆုံး တီးခတ်ပြနိုင်ခဲ့သည်။' },
         ],
-        scriptEn: [
-          'Driven to become one of the greats like Buddy Rich, 19-year-old Andrew Neiman pushes away his girlfriend Nicole and isolates himself to survive Terence Fletcher’s studio band.',
-          'After a brutal car crash ruins his performance and gets him expelled, Andrew testifies anonymously against Fletcher, getting the instructor fired.',
-          'Months later, Fletcher lures Andrew to a Carnegie Hall showcase with wrong sheet music as revenge.',
-        ],
-        scriptMy: [
-          'ဂန္ထဝင်ဒရမ်ပညာရှင်တစ်ဦး ဖြစ်လာရန် ရည်မှန်းထားသော အန်ဒရူးသည် ဆရာကြီး ဖလက်ချာ၏ တီးဝိုင်းတွင် နေရာမြဲစေရန် အရာအားလုံးကို စွန့်လွှတ်ကြိုးစားခဲ့သည်။',
-          'ယာဉ်တိုက်မှုဖြစ်ပြီး ဖျော်ဖြေပွဲပျက်သွားချိန်တွင် အန်ဒရူးက ဖလက်ချာ၏ ရက်စက်မှုများကို တိုင်ကြားခဲ့သဖြင့် ဆရာကြီး အလုပ်ပြုတ်သွားခဲ့သည်။',
-          'လအနည်းငယ်အကြာတွင် ဖလက်ချာက လက်စားချေရန် အန်ဒရူးကို ဖျော်ဖြေပွဲကြီးသို့ ဖိတ်ခေါ်ပြီး သီချင်းစာရွက်အမှား ပေးခဲ့သည်။',
-        ],
-        endingEn:
-          'Instead of slinking away in humiliation, Andrew returns to the drum kit, interrupts Fletcher’s speech by launching into "Caravan," and delivers an electrifying solo. Fletcher drops his resentment, conducts Andrew through the climax, and smiles—showing both have achieved obsessive greatness at the cost of everything else.',
-        endingMy:
-          'အရှက်တကွဲ ထွက်ပြေးမည့်အစား အန်ဒရူးသည် စင်ပေါ်သို့ ပြန်တက်ပြီး "Caravan" သီချင်းကို စတင်တီးခတ်ကာ တီးဝိုင်းတစ်ခုလုံးကို ဦးဆောင်သွားခဲ့သည်။ ဖလက်ချာသည် ဒေါသပြေသွားပြီး အန်ဒရူးနှင့် အပေးအယူမျှစွာ ဂီတဖျော်ဖြေမှုကို အဆုံးသတ်နိုင်ခဲ့သည်။',
-        cast: ['Miles Teller', 'J.K. Simmons', 'Paul Reiser', 'Melissa Benoist'],
+        scriptEn: ['Andrew pushes himself to extremes under Fletcher.', 'A car crash disrupts his big performance.', 'A tense showdown unfolds on stage.'],
+        scriptMy: ['အန်ဒရူးသည် အစွမ်းကုန် ကြိုးစားခဲ့သည်။', 'ယာဉ်တိုက်မှုကြောင့် အခက်အခဲ ဖြစ်ခဲ့သည်။', 'စင်ပေါ်တွင် အပြင်းအထန် ယှဉ်ပြိုင်ခဲ့ရသည်။'],
+        endingEn: 'Andrew leads the band through a fierce solo and Fletcher nods in approval.',
+        endingMy: 'အန်ဒရူး၏ တီးခတ်မှုကို ဆရာကြီးက အသိအမှတ်ပြုခဲ့သည်။',
+        cast: ['Miles Teller', 'J.K. Simmons', 'Paul Reiser'],
         director: 'Damien Chazelle',
-      },
-      {
-        id: 'blade-runner-2049',
-        featured: false,
-        trending: false,
-        titleEn: 'Blade Runner 2049',
-        titleMy: 'ဘလိတ်ရန်းနား ၂၀၄၉',
-        year: 2017,
-        genre: 'Sci-Fi',
-        rating: '8.0',
-        fullRuntime: '2h 44m',
-        recapDuration: '13:30',
-        recapSeconds: 810,
-        icon: '🌆',
-        gradient: 'from-cyan-700/80 via-fuchsia-950 to-[#0B0D12]',
-        accentColor: '#06B6D4',
-        synopsisEn:
-          'Young Blade Runner K’s discovery of a long-buried secret leads him to track down former Blade Runner Rick Deckard, missing for thirty years.',
-        synopsisMy:
-          '၂၀၄၉ ခုနှစ်တွင် ဘလိတ်ရန်းနား ကေ သည် လျှို့ဝှက်ချက်ဟောင်းတစ်ခုကို ရှာဖွေတွေ့ရှိပြီးနောက် နှစ်ပေါင်း ၃၀ ကြာ ပျောက်ဆုံးနေသော ရစ်ခ်ဒက်ကတ်ကို လိုက်လံရှာဖွေရပုံဖြစ်သည်။',
-        chapters: [
-          {
-            time: '00:00',
-            seconds: 0,
-            titleEn: 'Sapper Morton’s Farm & The Box',
-            titleMy: 'လယ်တောစစ်ဆင်ရေးနှင့် လျှို့ဝှက်သေတ္တာ',
-            captionEn: 'Replicant Blade Runner K retires Sapper Morton and unearths remains proving a replicant gave birth.',
-            captionMy: 'ဘလိတ်ရန်းနား ကေ သည် ဆက်ပါမော်တန်ကို ရှင်းလင်းပြီးနောက် စက်ရုပ်လူသားတစ်ဦး ကလေးမွေးဖွားခဲ့ဖူးသည့် အထောက်အထားကို တွေ့ရှိသွားသည်။',
-          },
-          {
-            time: '04:30',
-            seconds: 270,
-            titleEn: 'Wooden Horse Memory',
-            titleMy: 'သစ်သားမြင်းရုပ် မှတ်ဉာဏ်',
-            captionEn: 'K’s childhood memory of hiding a toy horse matches the buried tree, leading him to believe he is the child.',
-            captionMy: 'ကေ ငယ်စဉ်က သစ်သားမြင်းရုပ်လေး ဝှက်ထားခဲ့သည့် မှတ်ဉာဏ်နှင့် တူညီနေသဖြင့် မိမိကိုယ်ကို ထိုကလေးဟု ထင်မှတ်လာသည်။',
-          },
-          {
-            time: '09:10',
-            seconds: 550,
-            titleEn: 'Las Vegas & Deckard',
-            titleMy: 'လာ့စ်ဗီးဂတ်စ်နှင့် ဒက်ကတ်',
-            captionEn: 'K tracks Rick Deckard to irradiated Las Vegas before Wallace’s enforcer Luv abducts Deckard.',
-            captionMy: 'ကေ သည် ရောင်ခြည်သင့်နေသော လာ့စ်ဗီးဂတ်စ်မြို့တွင် ဒက်ကတ်ကို ရှာတွေ့ခဲ့သော်လည်း ဝေါလေ့စ်၏ လူယုံ လပ်ဗ်က ဒက်ကတ်ကို ဖမ်းဆီးသွားသည်။',
-          },
-          {
-            time: '11:45',
-            seconds: 705,
-            titleEn: 'Ending Explained',
-            titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်',
-            captionEn: 'Learning Ana Stelline is the true daughter, K rescues Deckard and reunites father and child in the snow.',
-            captionMy: 'အန်နာ စတယ်လင်းသည်သာ သမီးအစစ်ဖြစ်ကြောင်း သိရှိပြီးနောက် ကေ သည် ဒက်ကတ်ကို ကယ်တင်ကာ သားအဖနှစ်ဦးကို ပြန်လည်ဆုံစည်းပေးခဲ့သည်။',
-          },
-        ],
-        scriptEn: [
-          'Ordered by Lieutenant Joshi to erase all evidence of a replicant-born child to prevent war, LAPD Officer K traces the birth records to a massive orphan factory.',
-          'Believing he might be Rick Deckard and Rachael’s miraculous child, K travels to Las Vegas and meets Deckard, only for Niander Wallace’s assassin Luv to destroy K’s AI companion Joi and capture Deckard.',
-          'Rescued by the replicant freedom movement, K learns the memories were implanted by memory-maker Dr. Ana Stelline—who is Deckard’s actual daughter.',
-        ],
-        scriptMy: [
-          'စက်ရုပ်လူသားနှင့် လူသားကြား စစ်ပွဲမဖြစ်စေရန် ကလေးမွေးဖွားမှု သက်သေအားလုံးကို ဖျောက်ဖျက်ရန် အမိန့်ရထားသော ကေ သည် မှတ်တမ်းဟောင်းများကို လိုက်လံစုံစမ်းခဲ့သည်။',
-          'လာ့စ်ဗီးဂတ်စ်မြို့တွင် ဒက်ကတ်နှင့် တွေ့ဆုံစဉ် လပ်ဗ် ရောက်ရှိလာပြီး ကေ ၏ AI အဖော် ဂျွိုင်းကို ဖျက်ဆီးကာ ဒက်ကတ်ကို ဖမ်းဆီးသွားခဲ့သည်။',
-          'နောက်ပိုင်းတွင် မှတ်ဉာဏ်ဖန်တီးသူ ဒေါက်တာ အန်နာ စတယ်လင်းသည်သာ ဒက်ကတ်၏ သမီးအစစ်ဖြစ်ကြောင်း ကေ သိရှိသွားခဲ့သည်။',
-        ],
-        endingEn:
-          'K intercepts Luv’s convoy along the seawall, defeats Luv, and fakes Deckard’s death so Wallace will stop hunting him. K brings Deckard to Ana Stelline’s glass lab so they can finally meet, then lies back on the snowy steps—having chosen a deeply human act of selflessness despite not being "the chosen one."',
-        endingMy:
-          'ကေ သည် ပင်လယ်ရေကာတာတစ်လျှောက် လပ်ဗ်ကို လိုက်လံတိုက်ခိုက်အနိုင်ယူပြီး ဒက်ကတ် သေဆုံးသွားပြီဟု လှည့်စားကာ ကယ်တင်နိုင်ခဲ့သည်။ ဒက်ကတ်ကို သမီးဖြစ်သူ အန်နာ စတယ်လင်းရှိရာ ဓာတ်ခွဲခန်းသို့ ပို့ဆောင်ပေးပြီးနောက် ကေ သည် နှင်းမှုန်များကျနေသော လှေကားထစ်ပေါ်၌ အေးချမ်းစွာ လဲလျောင်းကျန်ရစ်ခဲ့သည်။',
-        cast: ['Ryan Gosling', 'Harrison Ford', 'Ana de Armas', 'Sylvia Hoeks', 'Jared Leto'],
-        director: 'Denis Villeneuve',
       },
     ];
 
-    // Persistent State & Runtime Variables
-    const WATCHLIST_STORAGE_KEY = 'dunarecap_watchlist_v1';
-    const FEEDBACK_STORAGE_KEY = 'dunarecap_feedback_v1';
-
-    const state = {
-      lang: 'my', // 'my' | 'en'
-      activeTab: 'home', // 'home' | 'trending' | 'genres' | 'watchlist'
-      selectedGenre: 'All',
-      searchQuery: '',
-      watchlist: loadJson(WATCHLIST_STORAGE_KEY, ['dune-part-two', 'parasite']),
-      feedback: loadJson(FEEDBACK_STORAGE_KEY, {
-        'dune-part-two': {
-          rating: 5,
-          comments: [
-            { author: 'Aung Kyaw', text: 'အသံပိုင်းဆိုင်ရာနဲ့ ဇာတ်လမ်းအကျဉ်း ရှင်းပြချက် အရမ်းကောင်းပါတယ်။' },
-          ],
-        },
-      }),
-      activeMovieId: null,
-      modalTab: 'script', // 'script' | 'ending' | 'cast'
-      player: {
-        isPlaying: false,
-        currentSeconds: 0,
-        speed: 1,
-        timerId: null,
-      },
+    const STORAGE_KEYS = {
+      movies: 'dunarecap_movies_v2',
+      keys: 'dunarecap_keys_v2',
+      session: 'dunarecap_vip_session_v2',
+      device: 'dunarecap_device_id_v2',
+      watchlist: 'dunarecap_watchlist_v2',
+      feedback: 'dunarecap_feedback_v2',
     };
+
+    function getOrCreateDeviceId() {
+      try {
+        let id = localStorage.getItem(STORAGE_KEYS.device);
+        if (!id) {
+          id = 'DEV-' + Math.random().toString(36).substring(2, 8).toUpperCase() + '-' + Date.now().toString(36).toUpperCase();
+          localStorage.setItem(STORAGE_KEYS.device, id);
+        }
+        return id;
+      } catch {
+        return 'DEV-LOCAL-SESSION';
+      }
+    }
 
     function loadJson(key, fallback) {
       try {
@@ -1615,11 +1260,43 @@
       try {
         localStorage.setItem(key, JSON.stringify(value));
       } catch {
-        // Ignore storage quota errors
+        // Ignore storage errors
       }
     }
 
-    // Toast notification helper
+    const DEFAULT_KEYS = [
+      { key_code: 'DUNA-1M-2026', duration_days: 30, status: 'unused', device_id: null, activated_at: null, expires_at: null },
+      { key_code: 'DUNA-2M-8842', duration_days: 60, status: 'unused', device_id: null, activated_at: null, expires_at: null },
+      { key_code: 'DUNA-3M-9999', duration_days: 90, status: 'unused', device_id: null, activated_at: null, expires_at: null },
+    ];
+
+    const state = {
+      lang: 'my',
+      activeTab: 'home',
+      selectedGenre: 'All',
+      searchQuery: '',
+      deviceId: getOrCreateDeviceId(),
+      movies: loadJson(STORAGE_KEYS.movies, INITIAL_MOVIES),
+      keys: loadJson(STORAGE_KEYS.keys, DEFAULT_KEYS),
+      vipSession: loadJson(STORAGE_KEYS.session, null),
+      watchlist: loadJson(STORAGE_KEYS.watchlist, ['dune-part-two', 'parasite']),
+      feedback: loadJson(STORAGE_KEYS.feedback, {
+        'dune-part-two': {
+          rating: 5,
+          comments: [{ author: 'Aung Kyaw', text: 'ဇာတ်လမ်းအကျဉ်း ရှင်းပြချက် အရမ်းကောင်းပါတယ်။' }],
+        },
+      }),
+      revealActiveVipKey: false,
+      activeMovieId: null,
+      modalTab: 'script',
+      player: {
+        isPlaying: false,
+        currentSeconds: 0,
+        speed: 1,
+        timerId: null,
+      },
+    };
+
     let toastTimer = null;
     function showToast(msg) {
       const banner = document.getElementById('toast-banner');
@@ -1632,10 +1309,235 @@
       toastTimer = setTimeout(() => {
         banner.classList.remove('opacity-100', 'translate-y-0');
         banner.classList.add('opacity-0', 'translate-y-4');
-      }, 2400);
+      }, 2500);
     }
 
-    // Format seconds to MM:SS
+    function maskSecretValue(val, revealed) {
+      const str = String(val || '');
+      if (!str) return '••••••••';
+      if (revealed) return str;
+      if (str.length <= 6) return '•'.repeat(str.length);
+      return `${str.slice(0, 4)}${'•'.repeat(Math.min(12, str.length - 6))}${str.slice(-2)}`;
+    }
+
+    function hasActiveVipKey() {
+      if (!state.vipSession || !state.vipSession.expires_at) return false;
+      const exp = new Date(state.vipSession.expires_at).getTime();
+      if (Date.now() >= exp) {
+        state.vipSession = null;
+        saveJson(STORAGE_KEYS.session, null);
+        return false;
+      }
+      return true;
+    }
+
+    function formatRemaining(expiresAtIso) {
+      const diffMs = Math.max(0, new Date(expiresAtIso).getTime() - Date.now());
+      const totalSec = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      return `${days}d ${hours}h ${mins}m`;
+    }
+
+    // Supabase REST helpers
+    async function sbFetch(path, options = {}) {
+      if (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.anonKey) return null;
+      const endpoint = `${SUPABASE_CONFIG.url.replace(/\/+$/, '')}/rest/v1/${path}`;
+      const res = await fetch(endpoint, {
+        ...options,
+        headers: {
+          apikey: SUPABASE_CONFIG.anonKey,
+          Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=representation',
+          ...(options.headers || {}),
+        },
+      });
+      if (!res.ok) {
+        throw new Error(`Supabase HTTP ${res.status}`);
+      }
+      const txt = await res.text();
+      return txt ? JSON.parse(txt) : [];
+    }
+
+    async function syncFromSupabase() {
+      try {
+        const remoteMovies = await sbFetch('movies?select=*&order=created_at.desc');
+        if (Array.isArray(remoteMovies) && remoteMovies.length > 0) {
+          const mapped = remoteMovies.map((row) => ({
+            id: row.id,
+            featured: false,
+            trending: true,
+            isVip: row.is_vip !== false,
+            titleEn: row.title,
+            titleMy: row.title_my || row.title,
+            year: row.year || 2026,
+            genre: row.genre || 'Sci-Fi',
+            rating: row.rating || '8.5',
+            fullRuntime: '2h 15m',
+            recapDuration: row.duration || '12:30',
+            recapSeconds: 750,
+            icon: row.poster || '🎬',
+            gradient: 'from-amber-700/80 via-stone-900 to-[#0B0D12]',
+            synopsisEn: row.description || '',
+            synopsisMy: row.description_my || row.description || '',
+            chapters: [
+              { time: '00:00', seconds: 0, titleEn: 'Opening Recap', titleMy: 'အစပိုင်း အကျဉ်း', captionEn: row.description || 'Recap chapter 1', captionMy: row.description_my || row.description || 'အခန်း (၁)' },
+              { time: '05:00', seconds: 300, titleEn: 'Ending Explained', titleMy: 'ဇာတ်သိမ်းရှင်းလင်းချက်', captionEn: row.ending_explained || 'Ending breakdown', captionMy: row.ending_explained_my || row.ending_explained || 'ဇာတ်သိမ်းရှင်းလင်းချက်' },
+            ],
+            scriptEn: [row.description || 'Recap script.'],
+            scriptMy: [row.description_my || row.description || 'ဇာတ်လမ်းအကျဉ်း။'],
+            endingEn: row.ending_explained || 'Ending summary.',
+            endingMy: row.ending_explained_my || row.ending_explained || 'ဇာတ်သိမ်းရှင်းလင်းချက်။',
+            cast: ['Featured Cast'],
+            director: 'DunaRecap Studio',
+          }));
+
+          const existingIds = new Set(mapped.map((m) => m.id));
+          state.movies = [...mapped, ...state.movies.filter((m) => !existingIds.has(m.id))];
+          saveJson(STORAGE_KEYS.movies, state.movies);
+        }
+
+        const remoteKeys = await sbFetch('access_keys?select=*');
+        if (Array.isArray(remoteKeys) && remoteKeys.length > 0) {
+          state.keys = remoteKeys;
+          saveJson(STORAGE_KEYS.keys, state.keys);
+        }
+
+        const pill = document.getElementById('cloud-sync-pill');
+        if (pill) {
+          pill.textContent = 'SUPABASE LIVE';
+          pill.className = 'rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300';
+        }
+        return true;
+      } catch {
+        const pill = document.getElementById('cloud-sync-pill');
+        if (pill) {
+          pill.textContent = 'LOCAL + CLOUD READY';
+          pill.className = 'rounded-full border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-300';
+        }
+        return false;
+      }
+    }
+
+    // Activate 1M (30d), 2M (60d), or 3M (90d) Key with Device Lock
+    async function activateSubscriptionKey(rawCode) {
+      const code = String(rawCode || '').trim().toUpperCase();
+      const gateErrEl = document.getElementById('gate-login-error');
+      const modalErrEl = document.getElementById('vip-key-error');
+      gateErrEl.classList.add('hidden');
+      modalErrEl.classList.add('hidden');
+
+      const showAuthError = (msg) => {
+        gateErrEl.textContent = msg;
+        gateErrEl.classList.remove('hidden');
+        modalErrEl.textContent = msg;
+        modalErrEl.classList.remove('hidden');
+      };
+
+      if (!code) {
+        showAuthError('Please enter a valid VIP subscription key and click Login.');
+        return;
+      }
+
+      const keyObj = state.keys.find((k) => k.key_code.toUpperCase() === code);
+      if (!keyObj) {
+        showAuthError('Key not found. Check your key or generate one in Admin Studio.');
+        return;
+      }
+
+      if (keyObj.status === 'revoked') {
+        showAuthError('This subscription key has been revoked.');
+        return;
+      }
+
+      if (keyObj.status === 'active') {
+        if (keyObj.device_id && keyObj.device_id !== state.deviceId) {
+          showAuthError('Key bound to another device.');
+          return;
+        }
+        if (keyObj.expires_at && Date.now() >= new Date(keyObj.expires_at).getTime()) {
+          showAuthError('This subscription key has expired.');
+          return;
+        }
+      }
+
+      const now = new Date();
+      const days = Number(keyObj.duration_days) || 30;
+      const activatedAt = keyObj.activated_at || now.toISOString();
+      const expiresAt = keyObj.expires_at || new Date(now.getTime() + days * 86400000).toISOString();
+
+      keyObj.status = 'active';
+      keyObj.device_id = state.deviceId;
+      keyObj.activated_at = activatedAt;
+      keyObj.expires_at = expiresAt;
+
+      state.vipSession = {
+        key_code: keyObj.key_code,
+        duration_days: days,
+        device_id: state.deviceId,
+        expires_at: expiresAt,
+      };
+
+      saveJson(STORAGE_KEYS.keys, state.keys);
+      saveJson(STORAGE_KEYS.session, state.vipSession);
+      document.getElementById('vip-key-input').value = '';
+      document.getElementById('gate-key-input').value = '';
+
+      try {
+        await sbFetch(`access_keys?key_code=eq.${encodeURIComponent(keyObj.key_code)}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            status: 'active',
+            device_id: keyObj.device_id,
+            activated_at: keyObj.activated_at,
+            expires_at: keyObj.expires_at,
+          }),
+        });
+      } catch {
+        // Local session remains active even if offline
+      }
+
+      showToast(`Login successful (${days} days VIP)`);
+      closeVipModal();
+      renderAll();
+      renderVipModal();
+    }
+
+    function openVipModal() {
+      state.revealActiveVipKey = false;
+      const vipInput = document.getElementById('vip-key-input');
+      vipInput.type = 'password';
+      document.getElementById('toggle-vip-key-visibility').textContent = 'Show';
+      renderVipModal();
+      const m = document.getElementById('vip-key-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeVipModal() {
+      state.revealActiveVipKey = false;
+      document.getElementById('vip-key-input').type = 'password';
+      const m = document.getElementById('vip-key-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function renderVipModal() {
+      const activeBox = document.getElementById('vip-active-session-box');
+      if (hasActiveVipKey()) {
+        activeBox.classList.remove('hidden');
+        document.getElementById('vip-plan-tag').textContent = `${state.vipSession.duration_days} DAYS`;
+        document.getElementById('vip-active-code').textContent = maskSecretValue(state.vipSession.key_code, state.revealActiveVipKey);
+        document.getElementById('toggle-active-key-reveal-btn').textContent = state.revealActiveVipKey ? 'Hide' : 'Show';
+        document.getElementById('vip-countdown-text').textContent = `Time Remaining: ${formatRemaining(state.vipSession.expires_at)}`;
+        document.getElementById('vip-device-text').textContent = `Device ID: ${state.deviceId}`;
+      } else {
+        activeBox.classList.add('hidden');
+      }
+    }
+
     function formatTime(totalSec) {
       const sec = Math.max(0, Math.floor(totalSec));
       const m = String(Math.floor(sec / 60)).padStart(2, '0');
@@ -1643,7 +1545,6 @@
       return `${m}:${s}`;
     }
 
-    // Toggle movie in persistent Watchlist
     function toggleWatchlist(movieId) {
       const t = I18N[state.lang];
       const idx = state.watchlist.indexOf(movieId);
@@ -1654,14 +1555,11 @@
         state.watchlist.push(movieId);
         showToast(t.toastAdded);
       }
-      saveJson(WATCHLIST_STORAGE_KEY, state.watchlist);
+      saveJson(STORAGE_KEYS.watchlist, state.watchlist);
       renderAll();
-      if (state.activeMovieId === movieId) {
-        updateModalWatchlistButton();
-      }
+      if (state.activeMovieId === movieId) updateModalWatchlistButton();
     }
 
-    // Open Watchlist Slide-Over Drawer
     function openWatchlistDrawer() {
       renderWatchlistDrawer();
       document.getElementById('watchlist-drawer-backdrop').classList.remove('hidden');
@@ -1673,12 +1571,45 @@
       document.getElementById('watchlist-drawer').classList.add('translate-x-full');
     }
 
-    // Render Header & Localized Labels
     function renderHeader() {
       const t = I18N[state.lang];
+      const authorized = hasActiveVipKey();
       document.getElementById('brand-tagline').textContent = t.tagline;
       document.getElementById('search-input').placeholder = t.searchPlaceholder;
       document.getElementById('lang-toggle-label').textContent = t.langButton;
+
+      const gateEl = document.getElementById('entry-login-gate');
+      const mainEl = document.getElementById('top');
+      const navEl = document.querySelector('header nav');
+      const searchEl = document.getElementById('search-input')?.parentElement;
+
+      if (authorized) {
+        gateEl?.classList.add('hidden');
+        mainEl?.classList.remove('hidden');
+        navEl?.classList.remove('hidden');
+        searchEl?.classList.remove('hidden');
+      } else {
+        closeRecapModal();
+        closeWatchlistDrawer();
+        gateEl?.classList.remove('hidden');
+        mainEl?.classList.add('hidden');
+        navEl?.classList.add('hidden');
+        searchEl?.classList.add('hidden');
+      }
+
+      if (gateEl) {
+        document.getElementById('gate-heading').textContent = t.gateHeading;
+        document.getElementById('gate-subtitle').textContent = t.gateSubtitle;
+        document.getElementById('gate-key-label').textContent = t.gateKeyLabel;
+        document.getElementById('gate-login-submit-btn').textContent = t.gateLoginBtn;
+      }
+
+      const vipBtnLabel = document.getElementById('vip-key-btn-label');
+      if (authorized) {
+        vipBtnLabel.textContent = `${state.vipSession.duration_days}d VIP • ${formatRemaining(state.vipSession.expires_at)}`;
+      } else {
+        vipBtnLabel.textContent = 'Key Login';
+      }
 
       const navLabels = {
         home: t.navHome,
@@ -1694,111 +1625,73 @@
         } else {
           document.getElementById('nav-watchlist-label').textContent = t.navWatchlist;
         }
-
-        if (active) {
-          btn.className =
-            'nav-tab-btn shrink-0 rounded-xl bg-[#F59E0B] px-3.5 py-2 text-xs font-bold text-[#0B0D12] shadow-md transition sm:text-sm flex items-center gap-2';
-        } else {
-          btn.className =
-            'nav-tab-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold text-gray-300 transition hover:bg-white/5 hover:text-white sm:text-sm flex items-center gap-2';
-        }
+        btn.className = active
+          ? 'nav-tab-btn shrink-0 rounded-xl bg-[#F59E0B] px-3.5 py-2 text-xs font-bold text-[#0B0D12] shadow-md transition sm:text-sm flex items-center gap-2'
+          : 'nav-tab-btn shrink-0 rounded-xl px-3.5 py-2 text-xs font-semibold text-gray-300 transition hover:bg-white/5 hover:text-white sm:text-sm flex items-center gap-2';
       });
 
       document.getElementById('watchlist-count-badge').textContent = state.watchlist.length;
     }
 
-    // Render Hero Spotlight Banner
     function renderHero() {
       const t = I18N[state.lang];
       const heroContainer = document.getElementById('hero-spotlight');
-
-      // Show Hero on Home tab when no search query is active
       if (state.activeTab !== 'home' || state.searchQuery.trim() !== '') {
         heroContainer.classList.add('hidden');
         return;
       }
       heroContainer.classList.remove('hidden');
 
-      const featured = MOVIES.find((m) => m.featured) || MOVIES[0];
+      const featured = state.movies.find((m) => m.featured) || state.movies[0];
       const inWatchlist = state.watchlist.includes(featured.id);
       const title = state.lang === 'my' ? `${featured.titleEn} — ${featured.titleMy}` : featured.titleEn;
       const synopsis = state.lang === 'my' ? featured.synopsisMy : featured.synopsisEn;
 
       heroContainer.innerHTML = `
         <div class="relative overflow-hidden rounded-3xl border border-[#F59E0B]/30 bg-gradient-to-br ${featured.gradient} p-6 shadow-2xl dune-glow sm:p-9 lg:p-11">
-          <!-- Decorative Radial Glow & Cinema Grid -->
-          <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#F59E0B]/20 blur-3xl"></div>
-          <div class="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl"></div>
-
           <div class="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <!-- Left Content -->
             <div class="space-y-5 lg:col-span-8">
               <div class="flex flex-wrap items-center gap-2.5">
-                <span class="rounded-full border border-[#F59E0B]/50 bg-black/50 px-3.5 py-1 text-xs font-bold tracking-wide text-[#F59E0B] backdrop-blur-md">
+                <span class="rounded-full border border-[#F59E0B]/50 bg-black/50 px-3.5 py-1 text-xs font-bold tracking-wide text-[#F59E0B]">
                   ${t.featuredBadge}
                 </span>
-                <span class="rounded-full bg-black/50 px-3 py-1 text-xs font-semibold text-amber-300">
-                  ★ ${featured.rating} IMDb
-                </span>
-                <span class="rounded-full bg-black/50 px-3 py-1 text-xs font-medium text-gray-200">
-                  ${featured.year} • ${featured.genre}
-                </span>
+                <span class="rounded-full bg-black/50 px-3 py-1 text-xs font-semibold text-amber-300">★ ${featured.rating}</span>
+                <span class="rounded-full bg-black/50 px-3 py-1 text-xs font-medium text-gray-200">${featured.year} • ${featured.genre}</span>
               </div>
 
-              <h1 class="mm-text text-2xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[42px] lg:leading-tight">
+              <h1 class="mm-text text-2xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[42px]">
                 ${escapeHtml(title)}
               </h1>
 
-              <p class="mm-text max-w-2xl text-sm text-gray-200/95 sm:text-base">
-                ${escapeHtml(synopsis)}
-              </p>
+              <p class="mm-text max-w-2xl text-sm text-gray-200/95 sm:text-base">${escapeHtml(synopsis)}</p>
 
-              <!-- Runtime Badges -->
               <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
-                <div class="flex items-center gap-2 rounded-xl border border-white/15 bg-black/45 px-3.5 py-2 text-gray-200">
-                  <span>🎞️</span>
-                  <span>${t.fullRuntime}: <strong class="text-white">${featured.fullRuntime}</strong></span>
+                <div class="rounded-xl border border-white/15 bg-black/45 px-3.5 py-2 text-gray-200">
+                  🎞️ ${t.fullRuntime}: <strong class="text-white">${featured.fullRuntime}</strong>
                 </div>
-                <div class="flex items-center gap-2 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-3.5 py-2 text-amber-300">
-                  <span>⚡</span>
-                  <span>${t.recapLength}: <strong>${featured.recapDuration} Recap</strong></span>
+                <div class="rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-3.5 py-2 text-amber-300">
+                  ⚡ ${t.recapLength}: <strong>${featured.recapDuration} Recap</strong>
                 </div>
               </div>
 
-              <!-- Action CTA Buttons -->
               <div class="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  data-open-recap="${featured.id}"
-                  class="flex items-center gap-2.5 rounded-2xl bg-[#F59E0B] px-6 py-3.5 text-sm font-bold text-[#0B0D12] shadow-lg shadow-amber-500/20 transition hover:bg-amber-400 active:scale-[0.99]"
-                >
+                <button type="button" data-open-recap="${featured.id}" class="flex items-center gap-2 rounded-2xl bg-[#F59E0B] px-6 py-3.5 text-sm font-bold text-[#0B0D12] transition hover:bg-amber-400">
                   <span>▶</span>
                   <span>${t.watchRecap}</span>
                 </button>
-
-                <button
-                  type="button"
-                  data-toggle-watchlist="${featured.id}"
-                  class="flex items-center gap-2 rounded-2xl border px-5 py-3.5 text-sm font-bold transition ${
-                    inWatchlist
-                      ? 'border-[#F59E0B] bg-[#F59E0B]/20 text-amber-300'
-                      : 'border-white/20 bg-black/50 text-white hover:border-[#F59E0B] hover:text-amber-300'
-                  }"
-                >
+                <button type="button" data-toggle-watchlist="${featured.id}" class="flex items-center gap-2 rounded-2xl border px-5 py-3.5 text-sm font-bold transition ${
+                  inWatchlist ? 'border-[#F59E0B] bg-[#F59E0B]/20 text-amber-300' : 'border-white/20 bg-black/50 text-white hover:border-[#F59E0B]'
+                }">
                   <span>${inWatchlist ? t.inWatchlist : t.addWatchlist}</span>
                 </button>
               </div>
             </div>
 
-            <!-- Right Poster Showcase Card -->
             <div class="lg:col-span-4">
-              <div
-                data-open-recap="${featured.id}"
-                class="group relative mx-auto flex aspect-[4/3] max-w-sm cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-black/45 p-6 backdrop-blur-md transition hover:border-[#F59E0B]"
-              >
+              <div data-open-recap="${featured.id}" class="group relative mx-auto flex aspect-[4/3] max-w-sm cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-black/45 p-6 transition hover:border-[#F59E0B]">
                 <div class="flex items-center justify-between text-xs font-bold text-amber-300">
-                  <span>DUNARECAP EXCLUSIVE</span>
-                  <span class="rounded-lg bg-[#F59E0B] px-2 py-0.5 text-[#0B0D12]">4K STORY</span>
+                  <span>DUNARECAP</span>
+                  <span class="rounded-lg bg-[#F59E0B] px-2 py-0.5 text-[#0B0D12]">RECAP</span>
                 </div>
                 <div class="my-auto flex flex-col items-center text-center">
                   <span class="text-6xl transition-transform duration-300 group-hover:scale-110">${featured.icon}</span>
@@ -1806,7 +1699,7 @@
                   <span class="mt-0.5 text-xs text-amber-300/90">${featured.titleMy}</span>
                 </div>
                 <div class="flex items-center justify-between border-t border-white/10 pt-3 text-xs text-gray-300">
-                  <span>4 Interactive Chapters</span>
+                  <span>${featured.chapters.length} Chapters</span>
                   <span class="font-bold text-[#F59E0B]">Play →</span>
                 </div>
               </div>
@@ -1816,7 +1709,6 @@
       `;
     }
 
-    // Render Category Filter Pills & Section Headings
     function renderFiltersAndHeadings() {
       const t = I18N[state.lang];
       const headingEl = document.getElementById('section-heading');
@@ -1838,61 +1730,46 @@
         const active = state.selectedGenre === g.id;
         const label = state.lang === 'my' ? `${g.my} (${g.en})` : g.en;
         return `
-          <button
-            type="button"
-            role="tab"
-            aria-selected="${active}"
-            data-genre-pill="${g.id}"
-            class="shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition sm:text-sm ${
-              active
-                ? 'border-[#F59E0B] bg-[#F59E0B] text-[#0B0D12] shadow-md'
-                : 'border-white/10 bg-[#141821] text-gray-300 hover:border-[#F59E0B]/50 hover:text-white'
-            }"
-          >
+          <button type="button" role="tab" aria-selected="${active}" data-genre-pill="${g.id}" class="shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition sm:text-sm ${
+            active
+              ? 'border-[#F59E0B] bg-[#F59E0B] text-[#0B0D12] shadow-md'
+              : 'border-white/10 bg-[#141821] text-gray-300 hover:border-[#F59E0B]/50 hover:text-white'
+          }">
             ${escapeHtml(label)}
           </button>
         `;
       }).join('');
     }
 
-    // Compute Filtered Movies List
     function getFilteredMovies() {
       const q = state.searchQuery.trim().toLowerCase();
-      return MOVIES.filter((m) => {
+      return state.movies.filter((m) => {
         if (state.activeTab === 'trending' && !m.trending) return false;
         if (state.selectedGenre !== 'All' && m.genre !== state.selectedGenre) return false;
         if (q) {
-          const haystack = `${m.titleEn} ${m.titleMy} ${m.genre} ${m.year} ${m.director}`.toLowerCase();
+          const haystack = `${m.titleEn} ${m.titleMy} ${m.genre} ${m.year} ${m.director || ''}`.toLowerCase();
           if (!haystack.includes(q)) return false;
         }
         return true;
       });
     }
 
-    // Render Movie Recap Grid
     function renderMovieGrid() {
       const t = I18N[state.lang];
       const movies = getFilteredMovies();
       const grid = document.getElementById('movie-grid');
       const counter = document.getElementById('results-counter');
+      const vipUnlocked = hasActiveVipKey();
 
       counter.textContent =
-        state.lang === 'my'
-          ? `ရုပ်ရှင်စုစုပေါင်း ${movies.length} ကား ပြသထားသည်`
-          : `Showing ${movies.length} movie recaps`;
+        state.lang === 'my' ? `ရုပ်ရှင်စုစုပေါင်း ${movies.length} ကား` : `Showing ${movies.length} movie recaps`;
 
       if (movies.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full flex flex-col items-center justify-center rounded-3xl border border-white/10 bg-[#141821] px-6 py-16 text-center">
             <span class="text-4xl">🎞️</span>
             <p class="mm-text mt-3 text-sm font-medium text-gray-300">${t.noResults}</p>
-            <button
-              id="reset-filters-btn"
-              type="button"
-              class="mt-4 rounded-xl bg-[#F59E0B] px-4 py-2 text-xs font-bold text-[#0B0D12] hover:bg-amber-400"
-            >
-              ${t.resetFilters}
-            </button>
+            <button id="reset-filters-btn" type="button" class="mt-4 rounded-xl bg-[#F59E0B] px-4 py-2 text-xs font-bold text-[#0B0D12]">${t.resetFilters}</button>
           </div>
         `;
         document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
@@ -1909,29 +1786,21 @@
         .map((m) => {
           const inWatchlist = state.watchlist.includes(m.id);
           const summary = state.lang === 'my' ? m.synopsisMy : m.synopsisEn;
+          const locked = Boolean(m.isVip) && !vipUnlocked;
 
           return `
             <article class="movie-card group flex flex-col justify-between overflow-hidden rounded-2xl">
               <div>
-                <!-- Custom Gradient Poster Artwork -->
-                <div
-                  data-open-recap="${m.id}"
-                  class="relative flex h-44 cursor-pointer flex-col justify-between bg-gradient-to-br ${m.gradient} p-4"
-                >
+                <div data-open-recap="${m.id}" class="relative flex h-44 cursor-pointer flex-col justify-between bg-gradient-to-br ${m.gradient} p-4">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="rounded-lg border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-bold text-gray-100 backdrop-blur-md">
-                      ${escapeHtml(m.genre)}
-                    </span>
-                    <span class="rounded-lg bg-[#F59E0B] px-2.5 py-1 text-[11px] font-extrabold text-[#0B0D12] shadow">
-                      ⚡ ${m.recapDuration} Recap
+                    <span class="rounded-lg border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-bold text-gray-100">${escapeHtml(m.genre)}</span>
+                    <span class="rounded-lg ${locked ? 'bg-red-500 text-white' : 'bg-[#F59E0B] text-[#0B0D12]'} px-2.5 py-1 text-[11px] font-extrabold">
+                      ${locked ? '🔒 VIP KEY' : `⚡ ${m.recapDuration}`}
                     </span>
                   </div>
 
-                  <!-- Center Artwork Icon -->
                   <div class="my-auto flex items-center justify-center">
-                    <span class="text-5xl drop-shadow-lg transition-transform duration-300 group-hover:scale-110">
-                      ${m.icon}
-                    </span>
+                    <span class="text-5xl transition-transform duration-300 group-hover:scale-110">${m.icon}</span>
                   </div>
 
                   <div class="flex items-center justify-between text-xs font-semibold">
@@ -1940,44 +1809,21 @@
                   </div>
                 </div>
 
-                <!-- Card Details -->
                 <div class="p-4">
-                  <h3
-                    data-open-recap="${m.id}"
-                    class="cursor-pointer text-base font-bold text-white transition group-hover:text-[#F59E0B]"
-                  >
-                    ${escapeHtml(m.titleEn)}
-                  </h3>
-                  <p class="mm-text mt-0.5 text-xs font-medium text-amber-300/90">
-                    ${escapeHtml(m.titleMy)}
-                  </p>
-                  <p class="mm-text mt-2.5 line-clamp-2 text-xs text-gray-400">
-                    ${escapeHtml(summary)}
-                  </p>
+                  <h3 data-open-recap="${m.id}" class="cursor-pointer text-base font-bold text-white transition group-hover:text-[#F59E0B]">${escapeHtml(m.titleEn)}</h3>
+                  <p class="mm-text mt-0.5 text-xs font-medium text-amber-300/90">${escapeHtml(m.titleMy)}</p>
+                  <p class="mm-text mt-2.5 line-clamp-2 text-xs text-gray-400">${escapeHtml(summary)}</p>
                 </div>
               </div>
 
-              <!-- Quick Actions Footer -->
               <div class="flex items-center gap-2 border-t border-white/10 bg-[#0B0D12]/50 p-3.5">
-                <button
-                  type="button"
-                  data-open-recap="${m.id}"
-                  class="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#F59E0B] px-3 py-2 text-xs font-bold text-[#0B0D12] transition hover:bg-amber-400"
-                >
-                  <span>▶</span>
-                  <span>${t.watchRecap}</span>
+                <button type="button" data-open-recap="${m.id}" class="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#F59E0B] px-3 py-2 text-xs font-bold text-[#0B0D12] transition hover:bg-amber-400">
+                  <span>${locked ? '🔑' : '▶'}</span>
+                  <span>${locked ? 'Unlock VIP' : t.watchRecap}</span>
                 </button>
-                <button
-                  type="button"
-                  data-toggle-watchlist="${m.id}"
-                  aria-label="Bookmark ${escapeHtml(m.titleEn)}"
-                  title="${inWatchlist ? t.inWatchlist : t.addWatchlist}"
-                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition ${
-                    inWatchlist
-                      ? 'border-[#F59E0B] bg-[#F59E0B]/20 text-[#F59E0B]'
-                      : 'border-white/15 bg-[#141821] text-gray-300 hover:border-[#F59E0B] hover:text-amber-300'
-                  }"
-                >
+                <button type="button" data-toggle-watchlist="${m.id}" aria-label="Bookmark ${escapeHtml(m.titleEn)}" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition ${
+                  inWatchlist ? 'border-[#F59E0B] bg-[#F59E0B]/20 text-[#F59E0B]' : 'border-white/15 bg-[#141821] text-gray-300 hover:border-[#F59E0B]'
+                }">
                   ${inWatchlist ? '★' : '☆'}
                 </button>
               </div>
@@ -1987,30 +1833,19 @@
         .join('');
     }
 
-    // Render Watchlist Slide-Over Drawer
     function renderWatchlistDrawer() {
       const t = I18N[state.lang];
       document.getElementById('drawer-title').textContent = t.drawerTitle;
       document.getElementById('drawer-subtitle').textContent = t.drawerSubtitle;
       document.getElementById('clear-watchlist-btn').textContent = t.clearAll;
 
-      const savedMovies = state.watchlist
-        .map((id) => MOVIES.find((m) => m.id === id))
-        .filter(Boolean);
-
+      const savedMovies = state.watchlist.map((id) => state.movies.find((m) => m.id === id)).filter(Boolean);
       document.getElementById('drawer-total-text').textContent =
-        state.lang === 'my'
-          ? `စုစုပေါင်း ${savedMovies.length} ကား`
-          : `${savedMovies.length} movies saved`;
+        state.lang === 'my' ? `စုစုပေါင်း ${savedMovies.length} ကား` : `${savedMovies.length} movies saved`;
 
       const container = document.getElementById('watchlist-items-container');
       if (savedMovies.length === 0) {
-        container.innerHTML = `
-          <div class="flex h-full flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0B0D12]/60 p-6 text-center">
-            <span class="text-4xl">🔖</span>
-            <p class="mm-text mt-3 text-xs text-gray-400">${t.emptyWatchlist}</p>
-          </div>
-        `;
+        container.innerHTML = `<div class="rounded-2xl border border-white/10 bg-[#0B0D12]/60 p-6 text-center text-xs text-gray-400">${t.emptyWatchlist}</div>`;
         return;
       }
 
@@ -2019,42 +1854,28 @@
           (m) => `
           <div class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0B0D12] p-3.5">
             <div data-open-recap="${m.id}" class="flex min-w-0 flex-1 cursor-pointer items-center gap-3">
-              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${m.gradient} text-2xl">
-                ${m.icon}
-              </div>
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${m.gradient} text-2xl">${m.icon}</div>
               <div class="min-w-0">
-                <div class="truncate text-sm font-bold text-white hover:text-[#F59E0B]">${escapeHtml(m.titleEn)}</div>
+                <div class="truncate text-sm font-bold text-white">${escapeHtml(m.titleEn)}</div>
                 <div class="truncate text-xs text-amber-300/90">${escapeHtml(m.titleMy)}</div>
-                <div class="mt-0.5 text-[11px] text-gray-400">${m.recapDuration} Recap • ★ ${m.rating}</div>
               </div>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button
-                type="button"
-                data-open-recap="${m.id}"
-                class="rounded-xl bg-[#F59E0B] px-3 py-1.5 text-xs font-bold text-[#0B0D12] hover:bg-amber-400"
-              >
-                ▶
-              </button>
-              <button
-                type="button"
-                data-toggle-watchlist="${m.id}"
-                aria-label="Remove from watchlist"
-                class="rounded-xl border border-white/10 bg-[#141821] px-2.5 py-1.5 text-xs text-gray-400 hover:border-red-500/40 hover:text-red-300"
-              >
-                ✕
-              </button>
-            </div>
+            <button type="button" data-toggle-watchlist="${m.id}" class="rounded-xl border border-white/10 bg-[#141821] px-2.5 py-1.5 text-xs text-gray-400 hover:text-red-300">✕</button>
           </div>
         `
         )
         .join('');
     }
 
-    // 5. Interactive Recap Player & Story Breakdown Modal Logic
     function openRecapModal(movieId) {
-      const movie = MOVIES.find((m) => m.id === movieId);
+      const movie = state.movies.find((m) => m.id === movieId);
       if (!movie) return;
+
+      if (Boolean(movie.isVip) && !hasActiveVipKey()) {
+        showToast(I18N[state.lang].vipRequired);
+        openVipModal();
+        return;
+      }
 
       closeWatchlistDrawer();
       stopPlayback();
@@ -2101,13 +1922,10 @@
       const btn = document.getElementById('modal-watchlist-btn');
       const saved = state.watchlist.includes(state.activeMovieId);
       btn.textContent = saved ? t.inWatchlist : t.addWatchlist;
-      btn.className = saved
-        ? 'flex items-center gap-1.5 rounded-xl border border-[#F59E0B] bg-[#F59E0B]/20 px-3 py-1.5 text-xs font-bold text-amber-300'
-        : 'flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#1B202C] px-3 py-1.5 text-xs font-semibold text-gray-200 hover:border-[#F59E0B] hover:text-amber-300';
     }
 
     function startPlayback() {
-      const movie = MOVIES.find((m) => m.id === state.activeMovieId);
+      const movie = state.movies.find((m) => m.id === state.activeMovieId);
       if (!movie) return;
       if (state.player.currentSeconds >= movie.recapSeconds) {
         state.player.currentSeconds = 0;
@@ -2134,65 +1952,38 @@
     }
 
     function syncPlayerUI() {
-      const movie = MOVIES.find((m) => m.id === state.activeMovieId);
+      const movie = state.movies.find((m) => m.id === state.activeMovieId);
       if (!movie) return;
 
       const t = I18N[state.lang];
       const cur = state.player.currentSeconds;
 
-      // Update Play/Pause button
       document.getElementById('player-play-icon').textContent = state.player.isPlaying ? '⏸' : '▶';
-      document.getElementById('player-play-label').textContent = state.player.isPlaying
-        ? t.pauseRecap
-        : t.playRecap;
-
-      const dot = document.getElementById('player-live-dot');
-      if (state.player.isPlaying) {
-        dot.classList.add('animate-ping');
-      } else {
-        dot.classList.remove('animate-ping');
-      }
-
-      // Update Scrubber & Time
+      document.getElementById('player-play-label').textContent = state.player.isPlaying ? t.pauseRecap : t.playRecap;
       document.getElementById('player-scrubber').value = cur;
       document.getElementById('player-time-display').textContent = `${formatTime(cur)} / ${movie.recapDuration}`;
 
-      // Determine active chapter based on current timestamp
-      let activeChapterIdx = 0;
+      let activeIdx = 0;
       for (let i = 0; i < movie.chapters.length; i++) {
-        if (cur >= movie.chapters[i].seconds) {
-          activeChapterIdx = i;
-        }
+        if (cur >= movie.chapters[i].seconds) activeIdx = i;
       }
 
-      const activeChapter = movie.chapters[activeChapterIdx];
-      const chapTitle = state.lang === 'my' ? activeChapter.titleMy : activeChapter.titleEn;
-      const caption = state.lang === 'my' ? activeChapter.captionMy : activeChapter.captionEn;
+      const ch = movie.chapters[activeIdx];
+      document.getElementById('player-chapter-indicator').textContent = `${ch.time} • ${state.lang === 'my' ? ch.titleMy : ch.titleEn}`;
+      document.getElementById('player-caption-text').textContent = state.lang === 'my' ? ch.captionMy : ch.captionEn;
 
-      document.getElementById('player-chapter-indicator').textContent = `${activeChapter.time} • ${chapTitle}`;
-      document.getElementById('player-caption-text').textContent = caption;
-
-      // Highlight active chapter button
       document.querySelectorAll('[data-chapter-idx]').forEach((btn) => {
         const idx = Number(btn.getAttribute('data-chapter-idx'));
-        if (idx === activeChapterIdx) {
-          btn.className =
-            'flex flex-col rounded-xl border border-[#F59E0B] bg-[#F59E0B]/15 p-2.5 text-left transition';
-        } else {
-          btn.className =
-            'flex flex-col rounded-xl border border-white/10 bg-[#141821] p-2.5 text-left transition hover:border-[#F59E0B]/50';
-        }
+        btn.className =
+          idx === activeIdx
+            ? 'flex flex-col rounded-xl border border-[#F59E0B] bg-[#F59E0B]/15 p-2.5 text-left transition'
+            : 'flex flex-col rounded-xl border border-white/10 bg-[#141821] p-2.5 text-left transition hover:border-[#F59E0B]/50';
       });
     }
 
     function renderChapterButtons() {
-      const movie = MOVIES.find((m) => m.id === state.activeMovieId);
+      const movie = state.movies.find((m) => m.id === state.activeMovieId);
       if (!movie) return;
-
-      const t = I18N[state.lang];
-      document.getElementById('chapters-heading').textContent = t.chaptersHeading;
-      document.getElementById('chapters-hint').textContent = t.chaptersHint;
-
       const container = document.getElementById('chapter-buttons');
       container.innerHTML = movie.chapters
         .map((ch, idx) => {
@@ -2217,87 +2008,49 @@
     function renderSpeedButtons() {
       document.querySelectorAll('.speed-btn').forEach((btn) => {
         const spd = Number(btn.getAttribute('data-speed'));
-        if (spd === state.player.speed) {
-          btn.className = 'speed-btn rounded-lg bg-[#F59E0B] px-2 py-1 text-xs font-bold text-[#0B0D12]';
-        } else {
-          btn.className = 'speed-btn rounded-lg px-2 py-1 text-xs font-semibold text-gray-300 hover:text-white';
-        }
+        btn.className =
+          spd === state.player.speed
+            ? 'speed-btn rounded-lg bg-[#F59E0B] px-2 py-1 text-xs font-bold text-[#0B0D12]'
+            : 'speed-btn rounded-lg px-2 py-1 text-xs font-semibold text-gray-300 hover:text-white';
       });
     }
 
     function renderModalTabs() {
-      const movie = MOVIES.find((m) => m.id === state.activeMovieId);
+      const movie = state.movies.find((m) => m.id === state.activeMovieId);
       if (!movie) return;
-
       const t = I18N[state.lang];
-      const labels = {
-        script: t.tabScript,
-        ending: t.tabEnding,
-        cast: t.tabCast,
-      };
+      const labels = { script: t.tabScript, ending: t.tabEnding, cast: t.tabCast };
 
       document.querySelectorAll('.modal-tab-btn').forEach((btn) => {
         const tab = btn.getAttribute('data-modal-tab');
         btn.textContent = labels[tab];
-        if (tab === state.modalTab) {
-          btn.className =
-            'modal-tab-btn rounded-xl bg-[#F59E0B] px-4 py-2 text-xs font-bold text-[#0B0D12] sm:text-sm';
-        } else {
-          btn.className =
-            'modal-tab-btn rounded-xl bg-[#1B202C] px-4 py-2 text-xs font-semibold text-gray-300 hover:text-white sm:text-sm';
-        }
+        btn.className =
+          tab === state.modalTab
+            ? 'modal-tab-btn rounded-xl bg-[#F59E0B] px-4 py-2 text-xs font-bold text-[#0B0D12] sm:text-sm'
+            : 'modal-tab-btn rounded-xl bg-[#1B202C] px-4 py-2 text-xs font-semibold text-gray-300 hover:text-white sm:text-sm';
       });
 
       const contentEl = document.getElementById('modal-tab-content');
-
       if (state.modalTab === 'script') {
-        const paragraphs = state.lang === 'my' ? movie.scriptMy : movie.scriptEn;
-        contentEl.innerHTML = `
-          <div class="space-y-3.5 mm-text">
-            ${paragraphs.map((p) => `<p class="text-gray-200">${escapeHtml(p)}</p>`).join('')}
-          </div>
-        `;
+        const lines = state.lang === 'my' ? movie.scriptMy : movie.scriptEn;
+        contentEl.innerHTML = `<div class="space-y-3 mm-text">${lines.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}</div>`;
       } else if (state.modalTab === 'ending') {
-        const endingText = state.lang === 'my' ? movie.endingMy : movie.endingEn;
-        contentEl.innerHTML = `
-          <div class="space-y-3 mm-text">
-            <div class="inline-flex items-center gap-2 rounded-lg bg-[#F59E0B]/15 px-3 py-1 text-xs font-bold text-[#F59E0B]">
-              <span>💡</span>
-              <span>${state.lang === 'my' ? 'ဇာတ်သိမ်းပိုင်း အနှစ်ချုပ်သုံးသပ်ချက်' : 'Key Ending Breakdown'}</span>
-            </div>
-            <p class="text-gray-200">${escapeHtml(endingText)}</p>
-          </div>
-        `;
+        const txt = state.lang === 'my' ? movie.endingMy : movie.endingEn;
+        contentEl.innerHTML = `<div class="mm-text"><p>${escapeHtml(txt)}</p></div>`;
       } else {
         contentEl.innerHTML = `
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <div class="text-xs font-semibold uppercase tracking-wider text-gray-400">Director</div>
-              <div class="mt-1 text-sm font-bold text-white">${escapeHtml(movie.director)}</div>
-              <div class="mt-3 text-xs font-semibold uppercase tracking-wider text-gray-400">Runtime &amp; Release</div>
-              <div class="mt-1 text-sm text-gray-200">${movie.year} • ${movie.fullRuntime} (${movie.recapDuration} Recap)</div>
-            </div>
-            <div>
-              <div class="text-xs font-semibold uppercase tracking-wider text-gray-400">Featured Cast</div>
-              <div class="mt-2 flex flex-wrap gap-2">
-                ${movie.cast
-                  .map(
-                    (actor) =>
-                      `<span class="rounded-xl border border-white/10 bg-[#141821] px-3 py-1 text-xs font-medium text-gray-200">${escapeHtml(actor)}</span>`
-                  )
-                  .join('')}
-              </div>
-            </div>
+          <div class="space-y-2 text-xs">
+            <div><strong class="text-amber-300">Director:</strong> ${escapeHtml(movie.director || 'DunaRecap')}</div>
+            <div><strong class="text-amber-300">Cast:</strong> ${escapeHtml((movie.cast || []).join(', '))}</div>
+            ${movie.videoUrl ? `<div class="break-all"><strong class="text-amber-300">Stream Source:</strong> ${escapeHtml(movie.videoUrl)}</div>` : ''}
           </div>
         `;
       }
     }
 
-    // User Rating & Comments inside Modal
     function renderFeedbackSection() {
       const movieId = state.activeMovieId;
       if (!movieId) return;
-
       const t = I18N[state.lang];
       document.getElementById('feedback-heading').textContent = t.feedbackHeading;
       document.getElementById('feedback-sub').textContent = t.feedbackSub;
@@ -2305,26 +2058,13 @@
       document.getElementById('comment-submit-btn').textContent = t.postBtn;
 
       const entry = state.feedback[movieId] || { rating: 0, comments: [] };
-
-      // Render 5 star buttons
       const starContainer = document.getElementById('user-star-rating');
       starContainer.innerHTML = [1, 2, 3, 4, 5]
         .map((star) => {
           const filled = star <= entry.rating;
-          return `
-            <button
-              type="button"
-              data-rate-star="${star}"
-              aria-label="Rate ${star} stars"
-              class="flex h-8 w-8 items-center justify-center rounded-lg border text-base transition ${
-                filled
-                  ? 'border-[#F59E0B] bg-[#F59E0B]/20 text-[#F59E0B]'
-                  : 'border-white/10 bg-[#141821] text-gray-500 hover:border-[#F59E0B]/50 hover:text-amber-300'
-              }"
-            >
-              ★
-            </button>
-          `;
+          return `<button type="button" data-rate-star="${star}" class="flex h-8 w-8 items-center justify-center rounded-lg border text-base ${
+            filled ? 'border-[#F59E0B] bg-[#F59E0B]/20 text-[#F59E0B]' : 'border-white/10 bg-[#141821] text-gray-500'
+          }">★</button>`;
         })
         .join('');
 
@@ -2333,29 +2073,16 @@
           const val = Number(btn.getAttribute('data-rate-star'));
           if (!state.feedback[movieId]) state.feedback[movieId] = { rating: 0, comments: [] };
           state.feedback[movieId].rating = val;
-          saveJson(FEEDBACK_STORAGE_KEY, state.feedback);
+          saveJson(STORAGE_KEYS.feedback, state.feedback);
           renderFeedbackSection();
           showToast(t.toastRated);
         });
       });
 
-      // Render Comments List
       const listEl = document.getElementById('comments-list');
-      if (!entry.comments || entry.comments.length === 0) {
-        listEl.innerHTML = `<p class="text-xs text-gray-500">${
-          state.lang === 'my' ? 'မှတ်ချက်များ မရှိသေးပါ။ ပထမဆုံး မှတ်ချက်ပေးလိုက်ပါ!' : 'No comments yet. Be the first to share your thoughts!'
-        }</p>`;
-        return;
-      }
-
-      listEl.innerHTML = entry.comments
+      listEl.innerHTML = (entry.comments || [])
         .map(
-          (c) => `
-          <div class="rounded-xl border border-white/10 bg-[#141821] px-4 py-2.5">
-            <div class="text-[11px] font-bold text-[#F59E0B]">${escapeHtml(c.author)}</div>
-            <p class="mm-text mt-0.5 text-xs text-gray-200">${escapeHtml(c.text)}</p>
-          </div>
-        `
+          (c) => `<div class="rounded-xl border border-white/10 bg-[#141821] px-4 py-2.5"><div class="text-[11px] font-bold text-[#F59E0B]">${escapeHtml(c.author)}</div><p class="mm-text mt-0.5 text-xs text-gray-200">${escapeHtml(c.text)}</p></div>`
         )
         .join('');
     }
@@ -2377,11 +2104,18 @@
       renderWatchlistDrawer();
     }
 
-    // Event Delegation & Initialization
     document.addEventListener('DOMContentLoaded', () => {
       renderAll();
+      syncFromSupabase().then(() => renderAll());
 
-      // Navigation tabs
+      // Periodic countdown refresh
+      setInterval(() => {
+        renderHeader();
+        if (!document.getElementById('vip-key-modal').classList.contains('hidden')) {
+          renderVipModal();
+        }
+      }, 30000);
+
       document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const tab = btn.getAttribute('data-nav-tab');
@@ -2394,7 +2128,6 @@
         });
       });
 
-      // Brand logo resets to Home
       document.getElementById('brand-home-link')?.addEventListener('click', (e) => {
         e.preventDefault();
         state.activeTab = 'home';
@@ -2404,32 +2137,80 @@
         renderAll();
       });
 
-      // Language toggle (မြန်မာ / English)
       document.getElementById('lang-toggle-btn')?.addEventListener('click', () => {
         state.lang = state.lang === 'my' ? 'en' : 'my';
         renderAll();
-        if (state.activeMovieId) {
-          const movie = MOVIES.find((m) => m.id === state.activeMovieId);
-          if (movie) {
-            document.getElementById('modal-movie-title').textContent =
-              state.lang === 'my' ? `${movie.titleEn} (${movie.titleMy})` : movie.titleEn;
-          }
-          updateModalWatchlistButton();
-          renderChapterButtons();
-          syncPlayerUI();
-          renderModalTabs();
-          renderFeedbackSection();
-        }
       });
 
-      // Real-time search
       document.getElementById('search-input')?.addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
         renderHero();
         renderMovieGrid();
       });
 
-      // Delegated clicks for Genre pills, Movie cards, and Watchlist toggles
+      // Mandatory Entry Gate events
+      document.getElementById('toggle-gate-key-visibility')?.addEventListener('click', () => {
+        const inp = document.getElementById('gate-key-input');
+        const btn = document.getElementById('toggle-gate-key-visibility');
+        const nextIsText = inp.type === 'password';
+        inp.type = nextIsText ? 'text' : 'password';
+        btn.textContent = nextIsText ? 'Hide' : 'Show';
+      });
+
+      document.querySelectorAll('[data-gate-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('gate-key-input').value = btn.getAttribute('data-gate-preset');
+        });
+      });
+
+      document.getElementById('gate-login-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        activateSubscriptionKey(document.getElementById('gate-key-input').value);
+      });
+
+      document.getElementById('gate-open-admin-btn')?.addEventListener('click', openAdminModal);
+
+      // VIP Key Gate events & masking toggles
+      document.getElementById('vip-key-btn')?.addEventListener('click', openVipModal);
+      document.getElementById('close-vip-modal-btn')?.addEventListener('click', closeVipModal);
+      document.getElementById('vip-key-modal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'vip-key-modal') closeVipModal();
+      });
+
+      document.getElementById('toggle-vip-key-visibility')?.addEventListener('click', () => {
+        const inp = document.getElementById('vip-key-input');
+        const btn = document.getElementById('toggle-vip-key-visibility');
+        const nextIsText = inp.type === 'password';
+        inp.type = nextIsText ? 'text' : 'password';
+        btn.textContent = nextIsText ? 'Hide' : 'Show';
+      });
+
+      document.getElementById('toggle-active-key-reveal-btn')?.addEventListener('click', () => {
+        state.revealActiveVipKey = !state.revealActiveVipKey;
+        renderVipModal();
+      });
+
+      document.querySelectorAll('[data-fill-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('vip-key-input').value = btn.getAttribute('data-fill-key');
+        });
+      });
+
+      document.getElementById('vip-key-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        activateSubscriptionKey(document.getElementById('vip-key-input').value);
+      });
+
+      document.getElementById('vip-logout-btn')?.addEventListener('click', () => {
+        state.vipSession = null;
+        state.revealActiveVipKey = false;
+        saveJson(STORAGE_KEYS.session, null);
+        renderAll();
+        renderVipModal();
+        showToast('Signed out — Key Login required to enter');
+      });
+
+      // Delegated clicks
       document.body.addEventListener('click', (e) => {
         const genreBtn = e.target.closest('[data-genre-pill]');
         if (genreBtn) {
@@ -2452,7 +2233,6 @@
         }
       });
 
-      // Modal controls
       document.getElementById('close-modal-btn')?.addEventListener('click', closeRecapModal);
       document.getElementById('recap-modal')?.addEventListener('click', (e) => {
         if (e.target.id === 'recap-modal') closeRecapModal();
@@ -2462,13 +2242,9 @@
         if (state.activeMovieId) toggleWatchlist(state.activeMovieId);
       });
 
-      // Player Play/Pause, Restart, Scrubber, Speed
       document.getElementById('player-play-btn')?.addEventListener('click', () => {
-        if (state.player.isPlaying) {
-          stopPlayback();
-        } else {
-          startPlayback();
-        }
+        if (state.player.isPlaying) stopPlayback();
+        else startPlayback();
       });
 
       document.getElementById('player-restart-btn')?.addEventListener('click', () => {
@@ -2485,13 +2261,10 @@
         btn.addEventListener('click', () => {
           state.player.speed = Number(btn.getAttribute('data-speed'));
           renderSpeedButtons();
-          if (state.player.isPlaying) {
-            startPlayback();
-          }
+          if (state.player.isPlaying) startPlayback();
         });
       });
 
-      // Modal story tabs
       document.querySelectorAll('.modal-tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.modalTab = btn.getAttribute('data-modal-tab');
@@ -2499,44 +2272,40 @@
         });
       });
 
-      // Modal comment submission
       document.getElementById('comment-form')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const input = document.getElementById('comment-input');
         const text = input.value.trim();
         if (!text || !state.activeMovieId) return;
-
-        if (!state.feedback[state.activeMovieId]) {
-          state.feedback[state.activeMovieId] = { rating: 0, comments: [] };
-        }
+        if (!state.feedback[state.activeMovieId]) state.feedback[state.activeMovieId] = { rating: 0, comments: [] };
         state.feedback[state.activeMovieId].comments.unshift({
           author: state.lang === 'my' ? 'DunaRecap ကြည့်ရှုသူ' : 'DunaRecap Viewer',
           text,
         });
-        saveJson(FEEDBACK_STORAGE_KEY, state.feedback);
+        saveJson(STORAGE_KEYS.feedback, state.feedback);
         input.value = '';
         renderFeedbackSection();
         showToast(I18N[state.lang].toastComment);
       });
 
-      // Watchlist drawer controls
       document.getElementById('close-drawer-btn')?.addEventListener('click', closeWatchlistDrawer);
       document.getElementById('watchlist-drawer-backdrop')?.addEventListener('click', closeWatchlistDrawer);
       document.getElementById('clear-watchlist-btn')?.addEventListener('click', () => {
         state.watchlist = [];
-        saveJson(WATCHLIST_STORAGE_KEY, state.watchlist);
+        saveJson(STORAGE_KEYS.watchlist, state.watchlist);
         renderAll();
         showToast(I18N[state.lang].toastCleared);
       });
 
-      // Escape key closes modal or drawer
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeRecapModal();
           closeWatchlistDrawer();
+          closeVipModal();
         }
       });
     });
   </script>
 </body>
 </html>
+```
